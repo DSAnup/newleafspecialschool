@@ -1,0 +1,586 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if page_label == 'add' %}Add{% else %}Edit{% endif %} {{ model_name|capfirst }}{% endblock %}
+
+{% block content %}
+{% load static %}
+{% load active_tags %}
+{% load form_filters %}
+
+<style>
+  /* ── Variables ─────────────────────────────────────────── */
+  :root {
+    --form-accent:       #3b6ef8;
+    --form-accent-light: #eef2ff;
+    --form-accent-glow:  rgba(59,110,248,0.15);
+    --form-bg:           #f8f9fc;
+    --card-bg:           #ffffff;
+    --border:            #e4e8f0;
+    --border-focus:      #3b6ef8;
+    --text-primary:      #111827;
+    --text-secondary:    #6b7280;
+    --text-muted:        #9ca3af;
+    --success:           #10b981;
+    --danger:            #ef4444;
+    --radius:            12px;
+    --radius-sm:         8px;
+    --shadow-card:       0 1px 3px rgba(0,0,0,.06), 0 4px 24px rgba(0,0,0,.05);
+    --shadow-hover:      0 8px 32px rgba(59,110,248,.12);
+    --transition:        all .2s cubic-bezier(.4,0,.2,1);
+  }
+/* ── Custom checkbox ────────────────────────────────────── */
+.checkbox-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  background: #fdfdff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: var(--transition);
+  position: relative;
+}
+
+.checkbox-row input[type="checkbox"]:checked {
+  background: var(--form-accent);
+  border-color: var(--form-accent);
+}
+
+.checkbox-row input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 6px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.checkbox-row input[type="checkbox"]:hover {
+  border-color: var(--form-accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.checkbox-row input[type="checkbox"]:focus {
+  outline: none;
+  border-color: var(--form-accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+  /* ── Page wrapper ──────────────────────────────────────── */
+  .form-page-body {
+    background: var(--form-bg);
+    min-height: 100vh;
+    padding: 2rem 0 4rem;
+  }
+
+  /* ── Breadcrumb ────────────────────────────────────────── */
+  .form-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .8rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .form-breadcrumb a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition);
+  }
+  .form-breadcrumb a:hover { color: var(--form-accent); }
+  .form-breadcrumb .sep { color: var(--border); }
+  .form-breadcrumb .current { color: var(--text-primary); font-weight: 500; }
+
+  /* ── Page header ───────────────────────────────────────── */
+  .form-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .form-page-header-left {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+  }
+  .form-page-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--form-accent-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .form-page-icon svg { color: var(--form-accent); }
+  .form-page-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -.02em;
+    margin: 0;
+  }
+  .form-page-subtitle {
+    font-size: .82rem;
+    color: var(--text-muted);
+    margin: .1rem 0 0;
+  }
+
+  /* ── Main card ─────────────────────────────────────────── */
+  .form-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  /* ── Section header inside card ────────────────────────── */
+  .form-section-header {
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #fafbff 0%, #f5f7ff 100%);
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .form-section-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--form-accent);
+    box-shadow: 0 0 0 3px var(--form-accent-glow);
+    flex-shrink: 0;
+  }
+  .form-section-title {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+  }
+  .form-section-desc {
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin: .1rem 0 0;
+  }
+
+  /* ── Form body ─────────────────────────────────────────── */
+  .form-body {
+    padding: 1.75rem;
+  }
+
+  /* ── Field groups ──────────────────────────────────────── */
+  
+  .form-field-label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: .45rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .form-field-label .required-star {
+    color: var(--danger);
+    margin-left: 2px;
+  }
+
+  /* ── Override Django widget styles ─────────────────────── */
+  .form-body input[type="text"],
+  .form-body input[type="email"],
+  .form-body input[type="password"],
+  .form-body input[type="number"],
+  .form-body input[type="date"],
+  .form-body input[type="url"],
+  .form-body input[type="tel"],
+  .form-body select,
+  .form-body textarea {
+    width: 100%;
+    padding: .65rem .9rem;
+    font-size: .9rem;
+    color: var(--text-primary);
+    background: #fdfdff;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,.03);
+  }
+  .form-body select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right .75rem center;
+    padding-right: 2.25rem;
+  }
+  .form-body input:focus,
+  .form-body select:focus,
+  .form-body textarea:focus {
+    border-color: var(--border-focus);
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--form-accent-glow);
+  }
+  .form-body input:hover,
+  .form-body select:hover,
+  .form-body textarea:hover {
+    border-color: #c7d0e8;
+  }
+  .form-body textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+  .form-body input[type="file"] {
+    padding: .5rem .75rem;
+    font-size: .85rem;
+    background: #fdfdff;
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    width: 100%;
+    transition: var(--transition);
+  }
+  .form-body input[type="file"]:hover {
+    border-color: var(--form-accent);
+    background: var(--form-accent-light);
+  }
+
+  /* Checkbox */
+  .form-body input[type="checkbox"] {
+    width: 17px; height: 17px;
+    accent-color: var(--form-accent);
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .65rem .9rem;
+    background: #fdfdff;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .checkbox-row label {
+    font-size: .88rem;
+    color: var(--text-secondary);
+    margin: 0;
+    cursor: pointer;
+  }
+
+  /* Error text */
+  .form-body .errorlist {
+    list-style: none;
+    padding: 0;
+    margin: .35rem 0 0;
+  }
+  .form-body .errorlist li {
+    font-size: .78rem;
+    color: var(--danger);
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+  }
+  .form-body .errorlist li::before {
+    content: '⚠';
+    font-size: .7rem;
+  }
+
+  /* Help text */
+  .field-help {
+    font-size: .75rem;
+    color: var(--text-muted);
+    margin-top: .3rem;
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+  }
+
+  /* ── Divider between field rows ─────────────────────────── */
+  .form-row-divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+    margin: .25rem 0 1.35rem;
+  }
+
+  /* ── Card footer ───────────────────────────────────────── */
+  .form-card-footer {
+    padding: 1.1rem 1.75rem;
+    border-top: 1px solid var(--border);
+    background: #fafbfc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+  }
+  .form-footer-hint {
+    font-size: .78rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+  }
+
+  /* ── Buttons ───────────────────────────────────────────── */
+  .btn-form-cancel {
+    padding: .55rem 1.25rem;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .btn-form-cancel:hover {
+    background: #f3f4f6;
+    border-color: #c7d0e8;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .btn-form-submit {
+    padding: .6rem 1.6rem;
+    font-size: .875rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--form-accent);
+    border: none;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 2px 8px rgba(59,110,248,.3);
+    letter-spacing: .01em;
+  }
+  .btn-form-submit:hover {
+    background: #2d5de0;
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+  .btn-form-submit:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(59,110,248,.2);
+  }
+
+  /* ── Flash messages ────────────────────────────────────── */
+  .form-alerts { margin-bottom: 1.25rem; }
+  .form-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .75rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: .85rem;
+    margin-bottom: .5rem;
+    border: 1px solid transparent;
+  }
+  .form-alert.success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .form-alert.error   { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+  .form-alert.warning { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+  .form-alert.info    { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+
+  /* ── Field enter animation ──────────────────────────────── */
+  @keyframes fieldIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .form-field-group {
+    animation: fieldIn .25s ease both;
+  }
+  {% for i in "123456789012" %}
+  .form-field-group:nth-child({{ forloop.counter }}) { animation-delay: {{ forloop.counter0 }}0ms; }
+  {% endfor %}
+</style>
+
+<div class="page">
+  {% include 'include/layout.html' %}
+
+  <div class="page-wrapper form-page-body">
+    <div class="page-body">
+      <div class="container-xl">
+
+        <!-- Flash messages -->
+        {% include 'include/flash_message.html' %}
+
+        <!-- Breadcrumb -->
+        <div class="form-breadcrumb">
+          <a href="/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Home
+          </a>
+          <span class="sep">›</span>
+          <a href="{% url 'list_'|add:model_name %}">List</a>
+          <span class="sep">›</span>
+          <span class="current">{% if page_label == 'add' %}Add New{% else %}Edit{% endif %}</span>
+        </div>
+
+        <!-- Page header -->
+        <div class="form-page-header">
+          <div class="form-page-header-left">
+            <div class="form-page-icon">
+              {% if page_label == 'add' %}
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              {% else %}
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              {% endif %}
+            </div>
+            <div>
+              <h1 class="form-page-title">
+                {% if page_label == 'add' %}Add{% else %}Edit{% endif %} {{ add_caption|capfirst }}
+              </h1>
+              <p class="form-page-subtitle">
+                {% if page_label == 'add' %}Fill in the details below to create a new record.{% else %}Update the fields below to save your changes.{% endif %}
+              </p>
+            </div>
+          </div>
+
+          <!-- Back button -->
+          <a href="{% url 'list_'|add:model_name %}" class="btn-form-cancel">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            Back to list
+          </a>
+        </div>
+
+        <!-- Form card -->
+        <div class="form-card">
+
+          <!-- Section header -->
+          <div class="form-section-header">
+            <div class="form-section-dot"></div>
+            <div>
+              <p class="form-section-title">{{ add_caption|capfirst }} Details</p>
+              <p class="form-section-desc">Fields marked <span style="color:var(--danger)">*</span> are required.</p>
+            </div>
+          </div>
+
+          <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            <div class="form-body">
+              <div class="row g-3">
+                {% for field in form %}
+                  <div class="col-md-6">
+                    <div class="form-field-group">
+
+                      {% if field.field.widget.input_type == 'checkbox' %}
+                        <!-- Checkbox style -->
+                        <label class="form-field-label">
+                          {{ field.label }}
+                          {% if field.field.required %}<span class="required-star">*</span>{% endif %}
+                        </label>
+                        <div class="checkbox-row">
+                          {% if field.name == "is_staff" and not request.user.is_staff %}
+                            <input type="checkbox" name="{{ field.name }}" id="{{ field.id_for_label }}"
+                              {% if field.value %}checked{% endif %} disabled>
+                          {% else %}
+                            {{ field }}
+                          {% endif %}
+                          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        </div>
+
+                      {% else %}
+                        <!-- Standard field -->
+                        <label class="form-field-label" for="{{ field.id_for_label }}">
+                          {{ field.label }}
+                          {% if field.field.required %}<span class="required-star">*</span>{% endif %}
+                        </label>
+                        {% if field.name == "is_staff" and not request.user.is_staff %}
+                          <input type="checkbox" name="{{ field.name }}" {% if field.value %}checked{% endif %} disabled>
+                        {% else %}
+                          {{ field }}
+                        {% endif %}
+                      {% endif %}
+
+                      <!-- Errors -->
+                      {% if field.errors %}
+                        <ul class="errorlist">
+                          {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+
+                      <!-- Help text -->
+                      {% if field.help_text %}
+                        <div class="field-help">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                          {{ field.help_text }}
+                        </div>
+                      {% endif %}
+
+                    </div>
+                  </div>
+
+                  <!-- Divider after every pair -->
+                  {% if forloop.counter|divisibleby:2 and not forloop.last %}
+                    <!-- <div class="col-12"><div class="form-row-divider"></div></div> -->
+                  {% endif %}
+                {% endfor %}
+
+                <!-- Non-field errors -->
+                {% if form.non_field_errors %}
+                  <div class="col-12">
+                    {% for error in form.non_field_errors %}
+                      <div class="form-alert error">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                        {{ error }}
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="form-card-footer">
+              <span class="form-footer-hint">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Your data is saved securely.
+              </span>
+              <div style="display:flex;gap:.65rem;align-items:center;">
+                <a href="{% url 'list_'|add:model_name %}" class="btn-form-cancel">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  Cancel
+                </a>
+                <button type="submit" class="btn-form-submit">
+                  {% if page_label == 'add' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    Save Record
+                  {% else %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    Save Changes
+                  {% endif %}
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+        <!-- /form-card -->
+
+      </div>
+    </div>
+    {% include 'include/footer.html' %}
+  </div>
+</div>
+
+{% if form|has_select_field %}
+  <script src="{% static 'dist/js/custom_select.js' %}?v=1.1.3"></script>
+{% endif %}
+<script src="{% static 'dist/libs/tinymce/tinymce.min.js' %}"></script>
+<script src="{% static 'dist/js/custom_tinymce.js' %}"></script>
+
+{% endblock %}

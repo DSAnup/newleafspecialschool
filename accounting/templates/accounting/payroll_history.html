@@ -1,0 +1,534 @@
+{% extends 'base.html' %}
+{% block title %}Payroll History — {{ employee.user.get_full_name }}{% endblock %}
+
+{% block content %}
+{% load static %}
+
+<style>
+/* ── Design tokens ────────────────────────────────────────── */
+  :root {
+    --accent:        #3b6ef8;
+    --accent-light:  #eef2ff;
+    --accent-glow:   rgba(59,110,248,.12);
+    --bg:            #f8f9fc;
+    --card:          #ffffff;
+    --border:        #e4e8f0;
+    --radius:        12px;
+    --radius-sm:     8px;
+    --text:          #111827;
+    --muted:         #6b7280;
+    --faint:         #9ca3af;
+    --success:       #10b981;
+    --success-bg:    #d1fae5;
+    --success-text:  #065f46;
+    --warning:       #f59e0b;
+    --warning-bg:    #fef3c7;
+    --warning-text:  #92400e;
+    --danger:        #ef4444;
+    --shadow:        0 1px 3px rgba(0,0,0,.06), 0 4px 20px rgba(0,0,0,.04);
+    --tr:            all .18s ease;
+  }
+
+  body { background: var(--bg); }
+
+  /* ── Page wrapper ─────────────────────────────────────────── */
+  .ph-page { padding: 1.75rem 0 5rem; }
+
+  /* ── Breadcrumb ──────────────────────────────────────────── */
+  .ph-breadcrumb {
+    display:flex; align-items:center; gap:.4rem;
+    font-size:.78rem; color:var(--faint); margin-bottom:1.4rem;
+  }
+  .ph-breadcrumb a { color:var(--muted); text-decoration:none; transition:var(--tr); }
+  .ph-breadcrumb a:hover { color:var(--accent); }
+  .ph-breadcrumb .sep { color:var(--border); }
+  .ph-breadcrumb .cur { color:var(--text); font-weight:500; }
+
+  /* ── Employee header card ────────────────────────────────── */
+  .emp-header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .emp-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem; font-weight: 700; color: var(--accent);
+    flex-shrink: 0;
+  }
+  .emp-info { flex: 1; min-width: 0; }
+  .emp-name  { font-size: 1.2rem; font-weight: 700; color: var(--text); margin: 0; }
+  .emp-meta  { font-size: .8rem; color: var(--muted); margin: .2rem 0 0; }
+  .emp-badge {
+    display: inline-flex; align-items: center; gap: .3rem;
+    padding: .22rem .65rem; border-radius: 20px; font-size: .72rem; font-weight: 600;
+  }
+  .emp-badge.active   { background: var(--success-bg); color: var(--success-text); }
+  .emp-badge.inactive { background: #fee2e2; color: #991b1b; }
+
+  /* ── Summary stat cards ──────────────────────────────────── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .stat-label {
+    font-size: .68rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--faint); margin-bottom: .3rem;
+  }
+  .stat-value {
+    font-size: 1.1rem; font-weight: 700; color: var(--text);
+  }
+  .stat-card.accent .stat-value { color: var(--accent); }
+  .stat-card.success .stat-value { color: var(--success); }
+
+  /* ── Salary structure mini card ──────────────────────────── */
+  .salary-strip {
+    background: linear-gradient(135deg, #f5f7ff, #eef2ff);
+    border: 1px solid #d4ddff;
+    border-radius: var(--radius-sm);
+    padding: .85rem 1.25rem;
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+    margin-bottom: 1.75rem;
+    align-items: center;
+  }
+  .salary-strip-label {
+    font-size: .72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--accent); white-space: nowrap;
+  }
+  .salary-strip-item { font-size: .83rem; color: var(--muted); }
+  .salary-strip-item strong { color: var(--text); }
+
+  /* ── Year accordion ──────────────────────────────────────── */
+  .year-block { margin-bottom: 1.25rem; }
+
+  .year-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .75rem 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    user-select: none;
+    transition: var(--tr);
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  .year-header:hover { border-color: #c4cfee; background: #fafbff; }
+  .year-header.open  { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-color: transparent; }
+
+  .year-title {
+    display: flex; align-items: center; gap: .65rem;
+    font-size: .95rem; font-weight: 700; color: var(--text);
+  }
+  .year-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .year-meta {
+    font-size: .75rem; color: var(--muted); font-weight: 400; margin-left: .25rem;
+  }
+  .year-right {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .year-total {
+    font-size: .85rem; font-weight: 700; color: var(--accent);
+  }
+  .chevron {
+    width: 18px; height: 18px; color: var(--faint); transition: transform .22s ease;
+  }
+  .year-header.open .chevron { transform: rotate(180deg); }
+
+  /* ── Payroll table ───────────────────────────────────────── */
+  .year-body {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    overflow: auto;
+  }
+  .year-body.open { display: block; }
+
+  .ph-table {
+    width: 100%; border-collapse: collapse; font-size: .83rem;
+  }
+  .ph-table thead th {
+    padding: .6rem .85rem;
+    text-align: right;
+    font-size: .68rem; font-weight: 700; color: var(--faint);
+    text-transform: uppercase; letter-spacing: .05em;
+    background: #fafbfe;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .ph-table thead th:first-child { text-align: left; }
+  .ph-table tbody tr {
+    border-bottom: 1px solid #f0f2f8;
+    transition: background .1s;
+  }
+  .ph-table tbody tr:last-child { border-bottom: none; }
+  .ph-table tbody tr:hover { background: #f9fbff; }
+  .ph-table tbody td {
+    padding: .65rem .85rem;
+    color: var(--text);
+    text-align: right;
+    vertical-align: middle;
+  }
+  .ph-table tbody td:first-child { text-align: left; }
+
+  .month-pill {
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-weight: 600; color: var(--text);
+  }
+  .month-num {
+    font-size: .7rem; color: var(--faint); font-weight: 400;
+  }
+
+  /* currency helper */
+  .cur { font-variant-numeric: tabular-nums; }
+  .cur-zero { color: var(--faint); }
+
+  /* status badges */
+  .badge {
+    display: inline-block; padding: .22rem .65rem; border-radius: 20px;
+    font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  }
+  .badge-paid    { background: var(--success-bg); color: var(--success-text); }
+  .badge-pending { background: var(--warning-bg); color: var(--warning-text); }
+
+  /* year summary footer row */
+  .year-summary-row td {
+    background: #f5f7ff;
+    font-weight: 700;
+    border-top: 2px solid #d4ddff !important;
+    color: var(--accent);
+  }
+  .year-summary-row td:first-child { color: var(--muted); font-size: .75rem; text-transform:uppercase; letter-spacing:.04em; }
+
+  /* ── No data ─────────────────────────────────────────────── */
+  .no-history {
+    text-align: center; padding: 3.5rem 1rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .no-history svg { color: var(--faint); opacity:.5; margin-bottom: .75rem; }
+  .no-history p { color: var(--muted); font-size: .9rem; margin: 0; }
+
+  /* ── Back button ─────────────────────────────────────────── */
+  .btn-back {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .5rem 1.1rem; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm); font-size: .85rem; font-weight: 500;
+    color: var(--muted); text-decoration: none; background: transparent;
+    transition: var(--tr);
+  }
+  .btn-back:hover { background: #f3f4f6; color: var(--text); border-color: #c7d0e8; text-decoration: none; }
+
+  /* Print overrides */
+  @media print {
+    .ph-breadcrumb, .btn-back, .year-header { cursor: default; }
+    .year-body { display: block !important; }
+    .year-header .chevron { display: none; }
+  }
+</style>
+
+<div class="page">
+  {% include 'include/layout.html' %}
+
+  <div class="page-wrapper ph-page">
+    <div class="page-body">
+      <div class="container-xl">
+
+        {% include 'include/flash_message.html' %}
+
+        <!-- Breadcrumb -->
+        <nav class="ph-breadcrumb">
+          <a href="/">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            Home
+          </a>
+          <span class="sep">›</span>
+          <a href="{% url 'list_payroll' %}">Payroll</a>
+          <span class="sep">›</span>
+          <span class="cur">{{ employee.user.get_full_name }} — History</span>
+        </nav>
+
+        <!-- Employee header card -->
+        <div class="emp-header">
+          <div style="display:flex;align-items:center;gap:1rem">
+            <div class="emp-avatar">
+              {{ employee.user.first_name|first|upper }}{{ employee.user.last_name|first|upper }}
+            </div>
+            <div class="emp-info">
+              <h1 class="emp-name">{{ employee.user.get_full_name }}</h1>
+              <p class="emp-meta">
+                #{{ employee.user_id }}
+                {% if employee.user.profile %}{% if employee.user.profile.designation %} &nbsp;·&nbsp; {{ employee.user.profile.designation }}{% endif %}
+                {% if employee.user.profile.department %} &nbsp;·&nbsp; {{ employee.user.profile.department }}{% endif %}{% endif %}
+              </p>
+              <div style="margin-top:.45rem">
+                {% if employee.is_active %}
+                  <span class="emp-badge active">● Active</span>
+                {% else %}
+                  <span class="emp-badge inactive">● Inactive</span>
+                {% endif %}
+                {% if employee.user.profile and employee.user.profile.joining_date %}
+                  <span style="font-size:.75rem;color:var(--muted);margin-left:.65rem">
+                    Joined {{ employee.user.profile.joining_date|date:"d M Y" }}
+                  </span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          <a href="{% url 'list_payroll' %}" class="btn-back">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Back to Payroll
+          </a>
+        </div>
+
+        <!-- Summary stat cards -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">Total Months</div>
+            <div class="stat-value">{{ summary.count|default:"0" }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Gross Paid</div>
+            <div class="stat-value cur">৳{{ summary.total_gross|floatformat:2|default:"0.00" }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Overtime</div>
+            <div class="stat-value cur">৳{{ summary.total_ot|floatformat:2|default:"0.00" }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Deductions</div>
+            <div class="stat-value cur">৳{% with d=summary.total_advance|add:summary.total_other %}{{ d|floatformat:2 }}{% endwith %}</div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-label">Total Net Paid</div>
+            <div class="stat-value cur">৳{{ summary.total_net|floatformat:2|default:"0.00" }}</div>
+          </div>
+        </div>
+
+        <!-- Current salary structure strip -->
+        {% if latest_salary %}
+        <div class="salary-strip">
+          <span class="salary-strip-label">Current Structure</span>
+          <span class="salary-strip-item">Basic <strong>৳{{ latest_salary.basic_salary|floatformat:2 }}</strong></span>
+          <span class="salary-strip-item">House <strong>৳{{ latest_salary.house_allowance|floatformat:2 }}</strong></span>
+          <span class="salary-strip-item">Medical <strong>৳{{ latest_salary.medical_allowance|floatformat:2 }}</strong></span>
+          <span class="salary-strip-item">Transport <strong>৳{{ latest_salary.transport_allowance|floatformat:2 }}</strong></span>
+          <span class="salary-strip-item">Gross <strong>৳{{ latest_salary.gross_salary|floatformat:2 }}</strong></span>
+          {% if latest_salary.has_overtime_eligibility %}
+            <span class="salary-strip-item">OT Rate <strong>৳{{ latest_salary.overtime_hourly_rate|floatformat:2 }}/hr</strong></span>
+          {% endif %}
+          {% if latest_salary.effective_date %}
+            <span class="salary-strip-item" style="margin-left:auto;color:var(--faint)">
+              Effective {{ latest_salary.effective_date|date:"d M Y" }}
+            </span>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Year-by-year accordions -->
+        {% if years %}
+          {% for year, payroll_list in years.items %}
+
+            {# Per-year totals for the accordion header #}
+            {% with yr_net=0 yr_gross=0 %}
+            <div class="year-block">
+              <div class="year-header {% if forloop.first %}open{% endif %}"
+                   onclick="toggleYear(this)">
+                <div class="year-title">
+                  <span class="year-dot"></span>
+                  {{ year }}
+                  <span class="year-meta">&mdash; {{ payroll_list|length }} month{{ payroll_list|length|pluralize }}</span>
+                </div>
+                <div class="year-right">
+                  <svg class="chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="year-body {% if forloop.first %}open{% endif %}">
+                <table class="ph-table">
+                  <thead>
+                    <tr>
+                      <th style="text-align:left">Month</th>
+                      <th>Basic</th>
+                      <th>House A.</th>
+                      <th>Medical A.</th>
+                      <th>Transport A.</th>
+                      <th>Gross</th>
+                      <th>OT Hrs</th>
+                      <th>OT Amt</th>
+                      <th>Adv. Ded.</th>
+                      <th>Other Ded.</th>
+                      <th>Net Salary</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for p in payroll_list %}
+                    <tr>
+                      <!-- Month -->
+                      <td>
+                        <span class="month-pill">
+                          {{ p.month_name }}
+                          <span class="month-num">({{ p.month }})</span>
+                        </span>
+                      </td>
+
+                      <!-- Salary breakdown -->
+                      <td class="cur">৳{{ p.basic_salary|floatformat:2 }}</td>
+                      <td class="cur">
+                        {% if p.house_allowance %}৳{{ p.house_allowance|floatformat:2 }}
+                        {% else %}<span class="cur-zero">—</span>{% endif %}
+                      </td>
+                      <td class="cur">
+                        {% if p.medical_allowance %}৳{{ p.medical_allowance|floatformat:2 }}
+                        {% else %}<span class="cur-zero">—</span>{% endif %}
+                      </td>
+                      <td class="cur">
+                        {% if p.transport_allowance %}৳{{ p.transport_allowance|floatformat:2 }}
+                        {% else %}<span class="cur-zero">—</span>{% endif %}
+                      </td>
+                      <td class="cur">৳{{ p.gross_salary|floatformat:2 }}</td>
+
+                      <!-- Overtime -->
+                      <td class="cur">
+                        {% if p.overtime_hours %}{{ p.overtime_hours }}h
+                        {% else %}<span class="cur-zero">—</span>{% endif %}
+                      </td>
+                      <td class="cur">
+                        {% if p.overtime_amount %}৳{{ p.overtime_amount|floatformat:2 }}
+                        {% else %}<span class="cur-zero">—</span>{% endif %}
+                      </td>
+
+                      <!-- Deductions -->
+                      <td class="cur">
+                        {% if p.advance_deduction %}
+                          <span style="color:var(--danger)">-৳{{ p.advance_deduction|floatformat:2 }}</span>
+                        {% else %}<span class="cur-zero">—</span>{% endif %}
+                      </td>
+                      <td class="cur">
+                        {% if p.other_deductions %}
+                          <span style="color:var(--danger)">-৳{{ p.other_deductions|floatformat:2 }}</span>
+                        {% else %}<span class="cur-zero">—</span>{% endif %}
+                      </td>
+
+                      <!-- Net -->
+                      <td class="cur" style="font-weight:700;color:var(--accent)">
+                        ৳{{ p.net_salary|floatformat:2 }}
+                      </td>
+
+                      <!-- Status -->
+                      <td style="text-align:center">
+                        {% if p.payment_status == 'PAID' %}
+                          <span class="badge badge-paid">Paid</span>
+                        {% else %}
+                          <span class="badge badge-pending">Pending</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                    {% endfor %}
+
+                    <!-- Year subtotal row -->
+                    <tr class="year-summary-row">
+                      <td>{{ year }} Total</td>
+                      <td></td><td></td><td></td><td></td>
+                      <td class="cur">
+                        ৳{% with t=0 %}
+                          {# Django template can't sum in loop easily — we use a filter workaround #}
+                          {{ payroll_list|length }}×
+                        {% endwith %}
+                      </td>
+                      <td></td><td></td><td></td><td></td>
+                      <td class="cur">
+                        {# JS will fill this #}
+                        <span class="yr-net-total" data-year="{{ year }}">—</span>
+                      </td>
+                      <td></td><td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div><!-- /year-body -->
+            </div><!-- /year-block -->
+            {% endwith %}
+          {% endfor %}
+
+        {% else %}
+          <div class="no-history">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.5" display="block" style="margin:0 auto .75rem">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <p>No payroll records found for this employee.</p>
+          </div>
+        {% endif %}
+
+      </div><!-- /container -->
+    </div><!-- /page-body -->
+    {% include 'include/footer.html' %}
+  </div>
+</div>
+
+<script>
+/* ── Accordion toggle ──────────────────────────────────── */
+function toggleYear(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  header.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+/* ── Calculate year net totals from table data ─────────── */
+document.querySelectorAll('.yr-net-total').forEach(function(span) {
+  const year     = span.dataset.year;
+  const yearBody = span.closest('.year-body');
+  if (!yearBody) return;
+
+  let total = 0;
+  yearBody.querySelectorAll('tbody tr:not(.year-summary-row)').forEach(function(row) {
+    // Net Salary is the 11th <td> (index 10)
+    const cells = row.querySelectorAll('td');
+    if (cells[10]) {
+      const raw = cells[10].textContent.replace(/[৳,\s]/g, '');
+      const n   = parseFloat(raw);
+      if (!isNaN(n)) total += n;
+    }
+  });
+
+  span.textContent = '৳' + total.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+});
+</script>
+{% endblock %}

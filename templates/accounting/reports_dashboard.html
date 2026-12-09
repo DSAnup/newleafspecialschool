@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block title %}Accounting Reports{% endblock %}
+{% block content %}
+{% load static %}
+
+<div class="page">
+  {% include 'include/layout.html' %}
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+
+        <!-- Flash messages -->
+        {% include 'include/flash_message.html' %}
+
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="breadcrumb d-flex justify-content-end margin_bottom_33">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'accounting_dashboard' %}">Accounting</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Reports</li>
+          </ol>
+        </nav>
+
+        <!-- Quick Links Section -->
+        <div class="card mb-4">
+          <div class="card-header d-flex align-items-center">
+            <h3 class="card-title mb-0">Quick Links - List Views</h3>
+          </div>
+          <div class="card-body">
+            <div class="row row-deck row-cards">
+              <div class="col-sm-6 col-lg-3">
+                <a href="{% url 'list_expensecategory' %}" class="card border-success text-success bg-success-lt hover-shadow">
+                  <div class="card-body bg-success-lt">
+                    <div class="subheader mb-1">Expense Categories</div>
+                    <div class="h1 mb-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                      <span class="text-success">List</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <a href="{% url 'list_expense' %}" class="card border-info text-info bg-info-lt hover-shadow">
+                  <div class="card-body bg-info-lt">
+                    <div class="subheader mb-1">Expenses</div>
+                    <div class="h1 mb-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M12 5l6 6H6z"/></svg>
+                      <span class="text-info">View</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <a href="{% url 'list_employee' %}" class="card border-primary text-primary bg-primary-lt hover-shadow">
+                  <div class="card-body bg-primary-lt">
+                    <div class="subheader mb-1">Employees</div>
+                    <div class="h1 mb-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      <span class="text-primary">View</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <a href="{% url 'list_salarystructure' %}" class="card border-warning text-warning bg-warning-lt hover-shadow">
+                  <div class="card-body bg-warning-lt">
+                    <div class="subheader mb-1">Salary Structures</div>
+                    <div class="h1 mb-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v10l4 2"/></svg>
+                      <span class="text-warning">View</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <a href="{% url 'list_employeeadvance' %}" class="card border-danger text-danger bg-danger-lt hover-shadow">
+                  <div class="card-body bg-danger-lt">
+                    <div class="subheader mb-1">Employee Advances</div>
+                    <div class="h1 mb-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" x2="12" y2="23"/><path d="M8 7l4 4 4-4"/></svg>
+                      <span class="text-danger">View</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <a href="{% url 'list_payroll' %}" class="card border-secondary text-secondary bg-secondary-lt hover-shadow">
+                  <div class="card-body bg-secondary-lt">
+                    <div class="subheader mb-1">Payroll</div>
+                    <div class="h1 mb-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 3H8v4h8V3z"/></svg>
+                      <span class="text-secondary">View</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header d-flex align-items-center">
+            <h3 class="card-title mb-0">Accounting Reports</h3>
+          </div>
+          <div class="card-body">
+            <div class="row row-deck row-cards">
+              <div class="col-sm-6 col-lg-4">
+                <a href="{% url 'reports_expense' %}" class="card border-primary text-primary bg-primary-lt hover-shadow">
+                  <div class="card-body bg-primary-lt">
+                    <div class="subheader mb-1">Expense Report</div>
+                    <div class="h1 mb-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      <span class="text-primary">View</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-sm-6 col-lg-4">
+                <a href="{% url 'reports_payroll_summary' %}" class="card border-info text-info bg-info-lt hover-shadow">
+                  <div class="card-body bg-info-lt">
+                    <div class="subheader mb-1">Payroll Summary</div>
+                    <div class="h1 mb-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 3H8v4h8V3z"/></svg>
+                      <span class="text-info">View</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-sm-6 col-lg-4">
+                <a href="{% url 'reports_advance' %}" class="card border-success text-success bg-success-lt hover-shadow">
+                  <div class="card-body bg-success-lt">
+                    <div class="subheader mb-1">Advance Report</div>
+                    <div class="h1 mb-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M8 7l4 4 4-4"/></svg>
+                      <span class="text-success">View</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-sm-6 col-lg-4">
+                <a href="{% url 'reports_salary_structure' %}" class="card border-warning text-warning bg-warning-lt hover-shadow">
+                  <div class="card-body bg-warning-lt">
+                    <div class="subheader mb-1">Salary Structure Report</div>
+                    <div class="h1 mb-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v10l4 2"/></svg>
+                      <span class="text-warning">View</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    {% include 'include/footer.html' %}
+  </div>
+</div>
+{% endblock %}

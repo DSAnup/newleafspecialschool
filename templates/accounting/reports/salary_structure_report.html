@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}Salary Structure Report{% endblock %}
+{% block content %}
+{% load static %}
+
+<div class="page">
+  {% include 'include/layout.html' %}
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+
+        <!-- Flash messages -->
+        {% include 'include/flash_message.html' %}
+
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="breadcrumb d-flex justify-content-end margin_bottom_33">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            {% for crumb in breadcrumbs %}
+              {% if crumb.url %}
+                <li class="breadcrumb-item"><a href="{{ crumb.url }}">{{ crumb.label }}</a></li>
+              {% else %}
+                <li class="breadcrumb-item active" aria-current="page">{{ crumb.label }}</li>
+              {% endif %}
+            {% endfor %}
+          </ol>
+        </nav>
+
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h3 class="card-title mb-0">Salary Structure Report</h3>
+            <div class="d-flex gap-2">
+              <a href="{% url 'accounting_reports' %}" class="btn btn-outline-secondary btn-sm">Back to Reports</a>
+              <a href="?export=csv{% if filters.q %}&q={{ filters.q }}{% endif %}" class="btn btn-success btn-sm">
+                <i class="bi bi-download me-1"></i> CSV
+              </a>
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i> Print
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- Filters -->
+            <form method="get" class="row g-3 mb-4">
+              <div class="col-md-4">
+                <input type="text" name="q" class="form-control" placeholder="Search employee name..." value="{{ filters.q }}">
+              </div>
+              <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Search</button>
+              </div>
+              <div class="col-md-2">
+                <a href="{% url 'reports_salary_structure' %}" class="btn btn-outline-secondary w-100">Reset</a>
+              </div>
+            </form>
+
+            <!-- Summary -->
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <div class="card bg-primary-lt">
+                  <div class="card-body text-center">
+                    <div class="subheader">Total Gross Salary</div>
+                    <div class="h3">{{ company_settings.company_currency }}{{ total_gross }}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card bg-info-lt">
+                  <div class="card-body text-center">
+                    <div class="subheader">Active Salary Structures</div>
+                    <div class="h3">{{ structures|length }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-vcenter card-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Basic Salary</th>
+                    <th>H/A</th>
+                    <th>M/A</th>
+                    <th>T/A</th>
+                    <th>Gross Salary</th>
+                    <th>Overtime Rate</th>
+                    <th>Effective Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for structure in structures %}
+                  <tr>
+                    <td>{{ structure.employee.get_full_name|default:structure.employee.username }}</td>
+                    <td class="text-end">{{ company_settings.company_currency }}{{ structure.basic_salary }}</td>
+                    <td class="text-end">{{ company_settings.company_currency }}{{ structure.house_allowance }}</td>
+                    <td class="text-end">{{ company_settings.company_currency }}{{ structure.medical_allowance }}</td>
+                    <td class="text-end">{{ company_settings.company_currency }}{{ structure.transport_allowance }}</td>
+                    <td class="text-end fw-semibold">{{ company_settings.company_currency }}{{ structure.gross_salary }}</td>
+                    <td class="text-end">{{ company_settings.company_currency }}{{ structure.overtime_hourly_rate }}</td>
+                    <td>{{ structure.effective_date|date:"d M Y"|default:"-" }}</td>
+                  </tr>
+                  {% empty %}
+                  <tr>
+                    <td colspan="8" class="text-center py-4">No salary structures found</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+                <tfoot>
+                  <tr class="fw-bold">
+                    <td>Total Gross</td>
+                    <td colspan="5" class="text-end">{{ company_settings.company_currency }}{{ total_gross }}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    {% include 'include/footer.html' %}
+  </div>
+</div>
+
+<style>
+@media print {
+  .page-header, .breadcrumb, .card-header .btn, nav.breadcrumb { display: none !important; }
+  body { padding: 0; }
+  .container-xl { max-width: 100%; }
+}
+</style>
+{% endblock %}

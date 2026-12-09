@@ -1,0 +1,456 @@
+{% load generic_tags %}
+{% load action_tags %}
+
+{% for obj in object_list %}
+    <tr>
+        {% if show_bulk_actions %}
+        <td>
+        <input type="checkbox" class="form-check-input row-checkbox"
+                value="{{ obj.pk }}"
+                data-name="{{ obj|str_default:'—' }}"
+                {% if show_qr_print %}
+                data-qr="{% if obj.profile.qr_code %}{{ obj.profile.qr_code.url }}{% endif %}"
+                data-student-id="{{ obj.profile.student_id|default:'' }}"
+                {% endif %}>
+        </td>
+        {% endif %}
+
+        <td class="text-muted">
+        {% if page_obj %}
+            {{ page_obj.start_index|add:forloop.counter0 }}.
+        {% else %}
+            {{ forloop.counter }}.
+        {% endif %}
+        </td>
+
+        {% for col in table_columns %}
+        <td>
+        {% if col.type == 'avatar' %}
+            <div class="d-flex align-items-center gap-2">
+            {% with img=obj|get_nested_attr:col.image_field %}
+            <span class="avatar avatar-sm rounded"
+                    style="{% if img %}background-image: url('{{ img }}');{% else %}background-color: #e9ecef;{% endif %}">
+                {% if not img %}{{ obj|get_nested_attr:col.field|first|upper }}{% endif %}
+            </span>
+            {% endwith %}
+            <div>
+                <div class="fw-semibold">{{ obj|get_nested_attr:col.field|default:'—' }}</div>
+                {% if col.subtitle_field %}
+                <div class="text-muted small">{{ obj|get_nested_attr:col.subtitle_field|default:'' }}</div>
+                {% endif %}
+            </div>
+            </div>
+        {% elif col.type == 'badge' %}
+            {% with val=obj|get_nested_attr:col.field %}
+            {% if val %}
+                <span class="badge {{ col.badge_class|default:'bg-blue-lt' }}">{{ val }}</span>
+            {% else %}
+                <span class="text-muted">—</span>
+            {% endif %}
+            {% endwith %}
+        
+        {% elif col.type == 'badge_list' %}
+            {% with related=obj|get_nested_attr:col.field %}
+            {% for item in related.all %}
+                <span class="badge {{ col.badge_class|default:'bg-blue-lt' }}">
+                {{ item|get_nested_attr:col.badge_field|default:'—' }}
+                </span>
+            {% empty %}
+                <span class="text-muted">{{ col.empty_label|default:'—' }}</span>
+            {% endfor %}
+            {% endwith %}
+
+        {% elif col.type == 'status' %}
+            {% with val=obj|get_nested_attr:col.field %}
+
+                {% if col.field == 'is_low_stock' %}
+                    {% if val %}
+                        <span class="badge bg-warning-lt text-warning">
+                            Low Stock
+                        </span>
+                    {% else %}
+                        <span class="badge bg-success-lt text-success">
+                            Available
+                        </span>
+                    {% endif %}
+
+                {% else %}
+                    {% if val %}
+                        <span class="badge bg-success-lt text-success">
+                            Active
+                        </span>
+                    {% else %}
+                        <span class="badge bg-danger-lt text-danger">
+                            Inactive
+                        </span>
+                    {% endif %}
+                {% endif %}
+
+            {% endwith %}
+
+        {% elif col.type == 'change_status' %}
+                {% with val=obj|get_nested_attr:col.field %}
+                {% if val %}
+                    <span data-active-badge
+                        class="badge {% if obj.is_active %}bg-success-lt text-success{% else %}bg-danger-lt text-danger{% endif %}">
+                    {% if obj.is_active %}Active{% else %}Inactive{% endif %}
+                    </span>
+                    
+                    <!-- The toggle button -->
+                    <button type="button"
+                            class="btn btn-sm btn-ghost-secondary"
+                            data-toggle-active
+                            data-app-label="{{col.app_label}}"
+                            data-model-name="{{col.model_name}}"
+                            data-pk="{{ obj.pk }}"
+                            data-is-active="{{ obj.is_active|yesno:'true,false' }}"
+                            data-object-name="{{ obj.name }}"
+                            title="{% if obj.is_active %}Deactivate{% else %}Activate{% endif %}">
+                    {% if obj.is_active %}
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24" height="24"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                        <path d="M5 12l5 5L20 7"/>
+                        </svg>
+                    {% else %}
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24" height="24"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    {% endif %}
+                    </button>
+                {% else %}
+                    <span class="badge bg-danger-lt text-danger">Inactive</span>
+                {% endif %}
+                {% endwith %}
+
+        {% elif col.type == 'expense_status' %}
+            {% with val=obj|get_nested_attr:col.field %}
+            {% if val == 'DRAFT' %}
+                <span class="badge bg-secondary-lt expense-status-badge" data-pk="{{ obj.pk }}">Draft</span>
+            {% elif val == 'APPROVED' %}
+                <span class="badge bg-success-lt expense-status-badge" data-pk="{{ obj.pk }}">Approved</span>
+            {% elif val == 'PAID' %}
+                <span class="badge bg-blue-lt expense-status-badge" data-pk="{{ obj.pk }}">Paid</span>
+            {% elif val == 'CANCELLED' %}
+                <span class="badge bg-danger-lt expense-status-badge" data-pk="{{ obj.pk }}">Cancelled</span>
+            {% else %}
+                <span class="badge bg-secondary-lt expense-status-badge" data-pk="{{ obj.pk }}">{{ val|default:'—' }}</span>
+            {% endif %}
+            <button type="button"
+                    class="btn btn-sm btn-ghost-warning ms-1 expense-status-btn"
+                    data-pk="{{ obj.pk }}"
+                    data-current="{{ val }}"
+                    title="Change Status">
+                <i class="bi bi-arrow-repeat"></i>
+            </button>
+            {% endwith %}
+
+        {% elif col.type == 'email' %}
+            {% with val=obj|get_nested_attr:col.field %}
+            {% if val %}
+                <a href="mailto:{{ val }}" class="text-muted">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm me-1" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/>
+                </svg>{{ val }}
+                </a>
+            {% else %}<span class="text-muted">—</span>{% endif %}
+            {% endwith %}
+
+        {% elif col.type == 'phone' %}
+            {% with val=obj|get_nested_attr:col.field %}
+            {% if val %}
+                <span class="text-muted">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm me-1" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>
+                </svg>{{ val }}
+                </span>
+            {% else %}<span class="text-muted">—</span>{% endif %}
+            {% endwith %}
+
+        {% elif col.type == 'code' %}
+            {% with val=obj|get_nested_attr:col.field %}
+            {% if val %}<code class="text-muted">{{ val }}</code>
+            {% else %}<span class="text-muted">—</span>{% endif %}
+            {% endwith %}
+
+        {% elif col.type == 'date' %}
+            {% with val=obj|get_nested_attr:col.field %}
+            {% if val %}<span class="text-muted small">{{ val|date:"d M Y" }}</span>
+            {% else %}<span class="text-muted">—</span>{% endif %}
+            {% endwith %}
+
+        {% elif col.type == 'currency' %}
+            {% with val=obj|get_nested_attr:col.field %}
+            {% if val %}
+                <span class="text-muted d-block">{{ company_settings.company_currency }}{{ val }}</span>
+            {% else %}
+                <span class="text-muted">—</span>
+            {% endif %}
+            {% endwith %}
+        {% elif col.type == 'phone' %}
+            {% with val=obj|get_nested_attr:col.field %}
+                <span class="text-muted">
+                    {% if val %}
+                        <a href="tel:{{ val }}" class="text-muted text-decoration-none">
+                            <i class="bi bi-telephone-fill me-1"></i>{{ val }}
+                        </a>
+                    {% else %}
+                        —
+                    {% endif %}
+                </span>
+            {% endwith %}
+
+        {% elif col.type == 'email' %}
+            {% with val=obj|get_nested_attr:col.field %}
+                <span class="text-muted">
+                    {% if val %}
+                        <a href="mailto:{{ val }}" class="text-muted text-decoration-none">
+                            <i class="bi bi-envelope-fill me-1"></i>{{ val }}
+                        </a>
+                    {% else %}
+                        —
+                    {% endif %}
+                </span>
+            {% endwith %}
+
+        {% elif col.type == 'due_amount' %}
+            {% with val=obj|get_nested_attr:col.field %}
+            {% if val and val > 0 %}
+                <span class="fw-semibold text-danger">{{ company_settings.company_currency }}{{ val }}</span>
+            {% elif val is not None %}
+                <span class="text-muted">—</span>
+            {% else %}
+                <span class="text-muted">—</span>
+            {% endif %}
+            {% endwith %}
+
+        {% elif col.type == 'unallocated' %}
+            {% with val=obj|get_nested_attr:col.field %}
+            {% if val and val > 0 %}
+                <span class="badge bg-warning-lt text-warning fw-semibold">{{ company_settings.company_currency }}{{ val }}</span>
+            {% else %}
+                <span class="text-muted">—</span>
+            {% endif %}
+            {% endwith %}
+
+        {% elif col.type == 'qr' %}
+            {% with val=obj|get_nested_attr:col.field %}
+            {% if val %}
+                <button class="btn btn-sm btn-ghost-secondary"
+                        onclick="printSingleQR('{{ val }}', '{{ obj }}', '')"
+                        title="Print QR">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <path d="M14 14h.01M18 14h.01M14 18h.01M18 18h.01M14 14v4h4v-4h-4z"/>
+                </svg>
+                QR
+                </button>
+            {% else %}<span class="text-muted">—</span>{% endif %}
+            {% endwith %}
+        {% elif col.type == 'month' %}
+            {% with val=obj|get_nested_attr:col.field %}
+                {% if val == 1 %}
+                    January
+                {% elif val == 2 %}
+                    February
+                {% elif val == 3 %}
+                    March
+                {% elif val == 4 %}
+                    April
+                {% elif val == 5 %}
+                    May
+                {% elif val == 6 %}
+                    June
+                {% elif val == 7 %}
+                    July
+                {% elif val == 8 %}
+                    August
+                {% elif val == 9 %}
+                    September
+                {% elif val == 10 %}
+                    October
+                {% elif val == 11 %}
+                    November
+                {% elif val == 12 %}
+                    December
+                {% else %}
+                    <span class="text-muted">—</span>
+                {% endif %}
+            {% endwith %}
+
+        {% elif col.type == 'html' %}
+            {% with val=obj|get_nested_attr:col.field %}
+                {{ val|safe|default:'—' }}
+            {% endwith %}
+
+        {% else %}
+            {% with val=obj|get_nested_attr:col.field %}
+                {{ val|default:'—' }}
+            {% endwith %}
+        {% endif %}
+        </td>
+        {% endfor %}
+
+        <!-- Actions -->
+        {% if show_actions %}
+        <td>
+        <div class="btn-list flex-nowrap">
+            {% for action in row_actions %}
+            {% check_action_permission request.user action obj as allowed %}
+            {% if allowed %}
+                {% if action.type == 'edit' %}
+                {% if action.url_name %}
+                    <a href="{% url action.url_name obj.pk app_name model_name columns  %}"
+                    class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-info' }}" title="Edit">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                        <path d="M4 20h4l10.5-10.5a1.5 1.5 0 0 0-4-4L4 16v4"/><line x1="13.5" y1="6.5" x2="17.5" y2="10.5"/>
+                    </svg>
+                    </a>
+
+                {% endif %}
+                {% elif action.type == 'quick_change' %}
+                    <!-- Use the 'change' url name and pass the 4 required arguments -->
+                    <button type="button" 
+                            class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-info' }} quick-edit-btn" 
+                            data-url="{% url 'change' obj.pk app_name model_name columns %}" 
+                            title="Quick Edit">
+                        <i class="bi bi-lightning-charge"></i>
+                    </button>
+                    
+                {% elif action.type == 'delete' %}
+                <button class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-danger' }}"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteModal"
+                        data-url="{% url 'delete' obj.pk app_name model_name %}"
+                        title="Delete">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                    <path d="M10 11v6M14 11v6"/>
+                    </svg>
+                </button>
+                {% elif action.type == 'custom_delete' %}
+                <button class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-danger' }}"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteModal"
+                        data-url="{% url 'custom_delete' obj.pk action.custom_app_name action.custom_model_name action.custom_redirect %}"
+                        title="Delete">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                    <path d="M10 11v6M14 11v6"/>
+                    </svg>
+                </button>
+
+                {% elif action.type == 'custom' %}
+                    {% if action.condition_field %}
+                        {% with cond=obj|get_nested_attr:action.condition_field %}
+                            {% if cond and cond != '0' and cond != '0.00' %}
+                                {% if action.add_url %}
+                                    <a href="{{ action.add_url }}?{{ action.fk_field }}={{ obj.pk }}"
+                                        class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-secondary' }}"
+                                        title="{{ action.label }}"
+                                        {% if action.data_attrs %}{{ action.data_attrs }}{% endif %}
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#genericModal"
+                                        data-modal-url="{{ action.add_url }}?{{ action.fk_field }}={{ obj.pk }}">
+                                        <i class="{{ action.icon }}"></i>
+                                    </a>
+                                {% elif action.url_args %}
+                                    <a href="{% url action.url_name action.url_args.0 action.url_args.1 action.url_args.2 %}?{{ action.fk_field }}={{ obj.pk }}"
+                                    class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-secondary' }}"
+                                    title="{{ action.label }}"
+                                    {% if action.data_attrs %}{{ action.data_attrs }}{% endif %}>
+                                    <i class="{{ action.icon }}"></i>
+                                    </a>
+                                {% elif action.extra_field %}
+                                    {% with extra=obj|get_nested_attr:action.extra_field %}
+                                        <a href="{% url action.url_name extra obj.pk %}"
+                                        class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-secondary' }}"
+                                        title="{{ action.label }}">
+                                        <i class="{{ action.icon }}"></i>
+                                        </a>
+                                    {% endwith %}
+                                {% else %}
+                                    <a href="{% url action.url_name obj.pk %}"
+                                        class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-secondary' }}"
+                                        title="{{ action.label }}"
+                                        {% if action.data_attrs %}{{ action.data_attrs }}{% endif %}
+                                        {% if action.modal_url %}data-modal-url="{% url action.modal_url obj.pk %}"{% endif %}>
+                                        <i class="{{ action.icon }}"></i>
+                                    </a>
+                                {% endif %}
+                            {% endif %}
+                        {% endwith %}
+                    {% else %}
+                        {% if action.add_url %}
+                            <a href="{{ action.add_url }}?{{ action.fk_field }}={{ obj.pk }}"
+                                class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-secondary' }}"
+                                title="{{ action.label }}"
+                                {% if action.data_attrs %}{{ action.data_attrs }}{% endif %}
+                                data-bs-toggle="modal"
+                                data-bs-target="#genericModal"
+                                data-modal-url="{{ action.add_url }}?{{ action.fk_field }}={{ obj.pk }}">
+                                <i class="{{ action.icon }}"></i>
+                            </a>
+                        {% elif action.extra_field %}
+                            {% with extra=obj|get_nested_attr:action.extra_field %}
+                                <a href="{% url action.url_name extra obj.pk %}"
+                                class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-secondary' }}"
+                                title="{{ action.label }}">
+                                <i class="{{ action.icon }}"></i>
+                                </a>
+                            {% endwith %}
+                        {% elif action.url_args and action.fk_field %}
+                            <a href="{% url action.url_name action.url_args.0 action.url_args.1 action.url_args.2 %}?{{ action.fk_field }}={{ obj.pk }}"
+                            class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-secondary' }}"
+                            title="{{ action.label }}"
+                            {% if action.data_attrs %}{{ action.data_attrs }}{% endif %}>
+                                <i class="{{ action.icon }}"></i>
+                            </a>
+                        {% elif action.fk_field %}
+                            <a href="{% url action.url_name %}?{{ action.fk_field }}={{ obj.pk }}"
+                            class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-secondary' }}"
+                            title="{{ action.label }}"
+                            {% if action.data_attrs %}{{ action.data_attrs }}{% endif %}>
+                                <i class="{{ action.icon }}"></i>
+                            </a>
+                        {% else %}
+                            <a href="{% url action.url_name obj.pk %}"
+                                class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-secondary' }}"
+                                title="{{ action.label }}"
+                                {% if action.data_attrs %}{{ action.data_attrs }}{% endif %}
+                                {% if action.modal_url %}data-modal-url="{% url action.modal_url obj.pk %}"{% endif %}>
+                                <i class="{{ action.icon }}"></i>
+                            </a>
+                        {% endif %}
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+            {% endfor %}
+        </div>
+        </td>
+        {% endif %}
+
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="20" class="text-center py-5">
+        <div class="empty">
+            <div class="empty-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-lg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                <circle cx="12" cy="7" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/>
+            </svg>
+            </div>
+            <p class="empty-title">No {{ model_name }} records found</p>
+            <p class="empty-subtitle text-muted">Try adjusting your filters or add a new record.</p>
+            {% if add_url %}
+            <div class="empty-action">
+            <a href="{{ add_url }}" class="btn btn-primary">Add {{ model_name|capfirst }}</a>
+            </div>
+            {% endif %}
+        </div>
+        </td>
+    </tr>
+{% endfor %}

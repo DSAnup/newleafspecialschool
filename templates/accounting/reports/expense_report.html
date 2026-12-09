@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block title %}Expense Report{% endblock %}
+{% block content %}
+{% load static %}
+
+<div class="page">
+  {% include 'include/layout.html' %}
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+
+        <!-- Flash messages -->
+        {% include 'include/flash_message.html' %}
+
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="breadcrumb d-flex justify-content-end margin_bottom_33">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            {% for crumb in breadcrumbs %}
+              {% if crumb.url %}
+                <li class="breadcrumb-item"><a href="{{ crumb.url }}">{{ crumb.label }}</a></li>
+              {% else %}
+                <li class="breadcrumb-item active" aria-current="page">{{ crumb.label }}</li>
+              {% endif %}
+            {% endfor %}
+          </ol>
+        </nav>
+
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h3 class="card-title mb-0">Expense Report</h3>
+            <div class="d-flex gap-2">
+              <a href="{% url 'accounting_reports' %}" class="btn btn-outline-secondary btn-sm">Back to Reports</a>
+              <a href="?export=csv{% if filters.q %}&q={{ filters.q }}{% endif %}{% if filters.category %}&category={{ filters.category }}{% endif %}{% if filters.status %}&status={{ filters.status }}{% endif %}{% if filters.start_date %}&start_date={{ filters.start_date }}{% endif %}{% if filters.end_date %}&end_date={{ filters.end_date }}{% endif %}" class="btn btn-success btn-sm">
+                <i class="bi bi-download me-1"></i> CSV
+              </a>
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i> Print
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- Filters -->
+            <form method="get" class="row g-3 mb-4">
+              <div class="col-md-3">
+                <input type="text" name="q" class="form-control" placeholder="Search title, notes..." value="{{ filters.q }}">
+              </div>
+              <div class="col-md-3">
+                <select name="category" class="form-select">
+                  <option value="">All Categories</option>
+                  {% for cat in categories %}
+                    <option value="{{ cat.id }}" {% if filters.category == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col-md-2">
+                <select name="status" class="form-select">
+                  <option value="">All Statuses</option>
+                  {% for value, label in status_choices %}
+                    <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col-md-2">
+                <input type="date" name="start_date" class="form-control" placeholder="Start Date" value="{{ filters.start_date }}">
+              </div>
+              <div class="col-md-2">
+                <input type="date" name="end_date" class="form-control" placeholder="End Date" value="{{ filters.end_date }}">
+              </div>
+              <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+              </div>
+            </form>
+
+            <div class="table-responsive">
+              <table class="table table-vcenter card-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for expense in expenses %}
+                  <tr>
+                    <td>{{ expense.expense_date|date:"d M Y" }}</td>
+                    <td>{{ expense.category.name }}</td>
+                    <td>{{ expense.title }}</td>
+                    <td class="text-end">{{ company_settings.company_currency }}{{ expense.amount }}</td>
+                    <td><span class="badge {% if expense.status == 'PAID' %}bg-green-lt{% elif expense.status == 'APPROVED' %}bg-blue-lt{% else %}bg-secondary-lt{% endif %}">{{ expense.get_status_display }}</span></td>
+                    <td>{{ expense.notes|default:"-"|truncatechars:30 }}</td>
+                  </tr>
+                  {% empty %}
+                  <tr>
+                    <td colspan="6" class="text-center py-4">No expenses found</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+                <tfoot>
+                  <tr class="fw-bold">
+                    <td colspan="3">Total</td>
+                    <td colspan="3" class="text-end">{{ company_settings.company_currency }}{{ total_expense }}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    {% include 'include/footer.html' %}
+  </div>
+</div>
+
+<style>
+@media print {
+  .page-header, .breadcrumb, .card-header .btn, nav.breadcrumb { display: none !important; }
+  body { padding: 0; }
+  .container-xl { max-width: 100%; }
+}
+</style>
+{% endblock %}

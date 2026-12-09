@@ -1,0 +1,411 @@
+{% extends 'base.html' %}
+{% block title %}Payroll Spreadsheet{% endblock %}
+
+{% block content %}
+{% load static %}
+
+<style>
+:root {
+  --accent: #3b6ef8;
+  --accent-light: #eef2ff;
+  --border: #e4e8f0;
+  --radius: 10px;
+  --text: #111827;
+  --muted: #6b7280;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+
+.ss-page { background: #f8f9fc; min-height: 100vh; padding: 1.5rem 0 4rem; }
+
+/* Period selector card */
+.period-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+.period-card label { font-size:.78rem; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; display:block; margin-bottom:.35rem; }
+.period-card select,
+.period-card input[type=number] {
+  padding:.5rem .85rem; border:1.5px solid var(--border); border-radius:8px;
+  font-size:.9rem; color:var(--text); outline:none; background:#fdfdff;
+  transition: border-color .15s;
+}
+.period-card select:focus,
+.period-card input[type=number]:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(59,110,248,.12); }
+.btn-load {
+  padding:.52rem 1.4rem; background:var(--accent); color:#fff; border:none;
+  border-radius:8px; font-weight:600; font-size:.875rem; cursor:pointer;
+  display:inline-flex; align-items:center; gap:.4rem;
+  transition: background .15s, box-shadow .15s;
+  box-shadow: 0 2px 6px rgba(59,110,248,.3);
+}
+.btn-load:hover { background:#2d5de0; }
+
+/* Summary bar */
+.summary-bar {
+  display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;
+}
+.sum-card {
+  background:#fff; border:1px solid var(--border); border-radius:var(--radius);
+  padding:.75rem 1.25rem; flex:1; min-width:140px;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+.sum-card .sum-label { font-size:.72rem; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.sum-card .sum-value { font-size:1.15rem; font-weight:700; color:var(--text); margin-top:.15rem; }
+.sum-card.accent .sum-value { color:var(--accent); }
+
+/* Table wrapper */
+.table-wrap {
+  background:#fff; border:1px solid var(--border); border-radius:var(--radius);
+  overflow:auto; box-shadow:0 1px 4px rgba(0,0,0,.05);
+}
+.payroll-table {
+  width:100%; border-collapse:collapse; min-width:1200px; font-size:.83rem;
+}
+.payroll-table thead th {
+  background: linear-gradient(135deg,#fafbff,#f1f4ff);
+  padding:.7rem .75rem; text-align:center;
+  font-size:.7rem; font-weight:700; color:var(--muted);
+  text-transform:uppercase; letter-spacing:.05em;
+  border-bottom:2px solid var(--border);
+  white-space:nowrap; position:sticky; top:0; z-index:2;
+}
+.payroll-table thead th.left { text-align:left; }
+.payroll-table tbody tr { transition: background .1s; }
+.payroll-table tbody tr:hover { background:#f9fbff; }
+.payroll-table tbody tr.saved-row { background:#f0fdf4; }
+.payroll-table tbody td {
+  padding:.55rem .6rem; border-bottom:1px solid #f0f2f8; vertical-align:middle;
+}
+/* Sticky employee column */
+.payroll-table td.emp-col,
+.payroll-table th.emp-col {
+  position:sticky; left:0; z-index:1;
+  background:inherit; min-width:160px;
+  border-right:2px solid var(--border);
+}
+.payroll-table tbody tr:hover td.emp-col { background:#f9fbff; }
+.payroll-table tbody tr.saved-row td.emp-col { background:#f0fdf4; }
+
+.emp-name { font-weight:600; color:var(--text); }
+.emp-meta { font-size:.72rem; color:var(--muted); }
+
+/* Editable cells */
+.ss-input {
+  width:100%; min-width:82px; padding:.38rem .5rem;
+  border:1.5px solid transparent; border-radius:6px;
+  font-size:.83rem; text-align:right; color:var(--text);
+  background:transparent; outline:none; transition:.15s;
+}
+.ss-input:focus {
+  border-color:var(--accent); background:#fff;
+  box-shadow:0 0 0 3px rgba(59,110,248,.1);
+}
+.ss-input:hover { border-color:#d1d9f0; background:#fdfdff; }
+.ss-input.readonly { color:var(--muted); cursor:default; }
+.ss-input[readonly] { pointer-events:none; background:#f9fbff; color:#888; }
+
+/* Net salary cell */
+td.net-cell { font-weight:700; color:var(--accent); text-align:right; }
+
+/* Status badge */
+.status-sel {
+  padding:.28rem .55rem; border-radius:20px; font-size:.72rem; font-weight:600;
+  border:none; cursor:pointer; outline:none;
+}
+.status-sel.PENDING { background:#fef3c7; color:#92400e; }
+.status-sel.PAID    { background:#d1fae5; color:#065f46; }
+
+/* Advance pill */
+.adv-pill {
+  display:inline-block; padding:.18rem .55rem;
+  background:#fff7ed; color:#c2410c; border-radius:20px;
+  font-size:.7rem; font-weight:600; white-space:nowrap;
+}
+
+/* Save bar */
+.save-bar {
+  position:sticky; bottom:0; z-index:10;
+  background:#fff; border-top:2px solid var(--border);
+  padding:.9rem 1.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:.75rem;
+  box-shadow:0 -4px 16px rgba(0,0,0,.06);
+}
+.btn-save {
+  padding:.6rem 1.75rem; background:var(--accent); color:#fff;
+  border:none; border-radius:8px; font-size:.9rem; font-weight:600;
+  cursor:pointer; display:inline-flex; align-items:center; gap:.45rem;
+  box-shadow:0 2px 8px rgba(59,110,248,.3); transition:.15s;
+}
+.btn-save:hover { background:#2d5de0; transform:translateY(-1px); }
+.count-badge { background:var(--accent-light); color:var(--accent); padding:.2rem .6rem; border-radius:20px; font-size:.78rem; font-weight:700; }
+
+.no-data { text-align:center; padding:3rem; color:var(--muted); }
+</style>
+
+<div class="page">
+  {% include 'include/layout.html' %}
+
+  <div class="page-wrapper ss-page">
+    <div class="page-body">
+      <div class="container-xl">
+
+        {% include 'include/flash_message.html' %}
+
+        <!-- Page header -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem">
+          <div>
+            <h1 style="font-size:1.3rem;font-weight:700;color:var(--text);margin:0">Payroll Spreadsheet</h1>
+            <p style="font-size:.82rem;color:var(--muted);margin:.1rem 0 0">
+              Select a period — all active employees load automatically.
+            </p>
+          </div>
+          <div style="display:flex;gap:.6rem">
+            <a href="{% url 'list_payroll' %}" style="padding:.48rem 1rem;border:1.5px solid var(--border);border-radius:8px;font-size:.85rem;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:.35rem">
+              ← Payroll List
+            </a>
+            <a href="{% url 'add' 'employeeadvance' 4 'Employee Advance' %}" style="padding:.48rem 1rem;background:#fff7ed;border:1.5px solid #fed7aa;border-radius:8px;font-size:.85rem;color:#c2410c;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem">
+              + Give Advance
+            </a>
+          </div>
+        </div>
+
+        <!-- Period selector -->
+        <form method="get" action="">
+          <div class="period-card">
+            <div>
+              <label>Month</label>
+              <select name="month">
+                {% for val,label in period_form.fields.month.choices %}
+                  <option value="{{ val }}" {% if month|stringformat:"s" == val|stringformat:"s" %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label>Year</label>
+              <input type="number" name="year" value="{{ year|default_if_none:'' }}" min="2020" max="2099" style="width:100px">
+            </div>
+            <button type="submit" class="btn-load">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.67"/></svg>
+              Load Payroll
+            </button>
+          </div>
+        </form>
+
+        {% if rows %}
+
+        <!-- Summary bar -->
+        <div class="summary-bar" id="summaryBar">
+          <div class="sum-card"><div class="sum-label">Employees</div><div class="sum-value" id="sumCount">{{ rows|length }}</div></div>
+          <div class="sum-card"><div class="sum-label">Total Gross</div><div class="sum-value" id="sumGross">—</div></div>
+          <div class="sum-card"><div class="sum-label">Total OT</div><div class="sum-value" id="sumOT">—</div></div>
+          <div class="sum-card"><div class="sum-label">Total Bonus</div><div class="sum-value" id="sumBonus">—</div></div>
+          <div class="sum-card"><div class="sum-label">Total Deductions</div><div class="sum-value" id="sumDed">—</div></div>
+          <div class="sum-card accent"><div class="sum-label">Total Net Payable</div><div class="sum-value" id="sumNet">—</div></div>
+        </div>
+
+        <!-- Spreadsheet table -->
+        <form id="payrollForm" method="post" action="{% url 'payroll_spreadsheet' %}">
+          {% csrf_token %}
+          <input type="hidden" name="month" value="{{ month }}">
+          <input type="hidden" name="year" value="{{ year }}">
+          <input type="hidden" name="payroll_data" id="payrollData">
+
+          <div class="table-wrap">
+            <table class="payroll-table" id="ssTable">
+              <thead>
+                <tr>
+                  <th class="emp-col left">#&nbsp; Employee</th>
+                  <th>Basic</th>
+                  <th>House A.</th>
+                  <th>Medical A.</th>
+                  <th>Transport A.</th>
+                  <th>Gross</th>
+                  <th>OT Hrs</th>
+                  <th>OT Amount</th>
+                  <th>Adv. Balance</th>
+                  <th>Adv. Deduct</th>
+                  <th>Bonus</th>
+                  <th>Other Ded.</th>
+                  <th>Net Salary</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in rows %}
+                <tr class="{% if row.is_saved %}saved-row{% endif %}" data-idx="{{ forloop.counter0 }}"
+                  data-ot-rate="{{ row.overtime_hourly_rate }}"
+                  data-has-ot="{{ row.has_overtime|yesno:'true,false' }}"
+                  data-emp-id="{{ row.employee_id }}">
+
+                  <td class="emp-col">
+                    <div class="emp-name">{{ row.employee_name }}</div>
+                    <div class="emp-meta">{{ row.employee_code }} · {{ row.designation }}</div>
+                  </td>
+
+                  <td><input class="ss-input basic" type="number" step="0.01" value="{{ row.basic_salary }}" data-field="basic_salary"></td>
+                  <td><input class="ss-input house" type="number" step="0.01" value="{{ row.house_allowance }}" data-field="house_allowance"></td>
+                  <td><input class="ss-input medical" type="number" step="0.01" value="{{ row.medical_allowance }}" data-field="medical_allowance"></td>
+                  <td><input class="ss-input transport" type="number" step="0.01" value="{{ row.transport_allowance }}" data-field="transport_allowance"></td>
+                  <td><input class="ss-input gross" type="number" step="0.01" value="{{ row.gross_salary }}" readonly tabindex="-1" data-field="gross_salary"></td>
+
+                  {% if row.has_overtime %}
+                    <td><input class="ss-input ot-hours" type="number" step="0.5" min="0" value="{{ row.overtime_hours }}" data-field="overtime_hours"></td>
+                    <td><input class="ss-input ot-amount" type="number" step="0.01" value="{{ row.overtime_amount }}" readonly tabindex="-1" data-field="overtime_amount"></td>
+                  {% else %}
+                    <td><input class="ss-input" type="number" value="0" disabled tabindex="-1" style="opacity:.4"></td>
+                    <td><input class="ss-input" type="number" value="0" disabled tabindex="-1" style="opacity:.4"></td>
+                  {% endif %}
+
+                  <td style="text-align:center">
+                    <span class="adv-pill adv-bal">৳{{ row.advance_balance|floatformat:2 }}</span>
+                  </td>
+                  <td><input class="ss-input adv-ded" type="number" step="0.01" min="0" value="{{ row.advance_deduction }}" data-field="advance_deduction"></td>
+                  <td><input class="ss-input bonus" type="number" step="0.01" min="0" value="{{ row.bonus }}" data-field="bonus"></td>
+                  <td><input class="ss-input other-ded" type="number" step="0.01" min="0" value="{{ row.other_deductions }}" data-field="other_deductions"></td>
+
+                  <td class="net-cell">
+                    <span class="net-display">৳{{ row.net_salary|floatformat:2 }}</span>
+                    <input type="hidden" class="net-hidden" value="{{ row.net_salary }}">
+                  </td>
+
+                  <td>
+                    <select class="status-sel {{ row.payment_status }}" data-field="payment_status">
+                      <option value="PENDING" {% if row.payment_status == 'PENDING' %}selected{% endif %}>Pending</option>
+                      <option value="PAID"    {% if row.payment_status == 'PAID'    %}selected{% endif %}>Paid</option>
+                    </select>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Save bar -->
+          <div class="save-bar">
+            <div style="font-size:.82rem;color:var(--muted)">
+              Period: <strong>{{ month }}/{{ year }}</strong> &nbsp;·&nbsp;
+              <span class="count-badge">{{ rows|length }} employees loaded</span>
+            </div>
+            <button type="submit" class="btn-save" onclick="prepareSubmit()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save Payroll ({{ month }}/{{ year }})
+            </button>
+          </div>
+        </form>
+
+        {% elif month %}
+          <div class="table-wrap"><p class="no-data">No active employees with a salary structure found for this period.</p></div>
+        {% endif %}
+
+      </div>
+    </div>
+    {% include 'include/footer.html' %}
+  </div>
+</div>
+
+<script>
+(function () {
+  const fmt = n => '৳' + parseFloat(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const val  = el => parseFloat(el.value) || 0;
+
+  function recalcRow(row) {
+    const basic     = val(row.querySelector('.basic'));
+    const house     = val(row.querySelector('.house'));
+    const medical   = val(row.querySelector('.medical'));
+    const transport = val(row.querySelector('.transport'));
+    const gross     = basic + house + medical + transport;
+
+    const grossInput = row.querySelector('.gross');
+    if (grossInput) grossInput.value = gross.toFixed(2);
+
+    const otRate   = parseFloat(row.dataset.otRate) || 0;
+    const hasOt    = row.dataset.hasOt === 'true';
+    let otHours = 0, otAmount = 0;
+
+    if (hasOt) {
+      const otHoursInput  = row.querySelector('.ot-hours');
+      const otAmountInput = row.querySelector('.ot-amount');
+      otHours  = val(otHoursInput);
+      otAmount = otHours * otRate;
+      if (otAmountInput) otAmountInput.value = otAmount.toFixed(2);
+    }
+
+    const advDed   = val(row.querySelector('.adv-ded'));
+    const otherDed = val(row.querySelector('.other-ded'));
+    const bonus    = val(row.querySelector('.bonus'));
+    const net      = gross + otAmount + bonus - advDed - otherDed;
+
+    row.querySelector('.net-display').textContent = fmt(net);
+    row.querySelector('.net-hidden').value = net.toFixed(2);
+
+    recalcSummary();
+  }
+
+  function recalcSummary() {
+    let totalGross = 0, totalOT = 0, totalDed = 0, totalNet = 0, totalBonus = 0;
+    document.querySelectorAll('#ssTable tbody tr').forEach(row => {
+      totalGross += parseFloat(row.querySelector('.gross')?.value || 0);
+      totalOT    += parseFloat(row.querySelector('.ot-amount')?.value || 0);
+      totalDed   += (parseFloat(row.querySelector('.adv-ded')?.value || 0) +
+                     parseFloat(row.querySelector('.other-ded')?.value || 0));
+      totalNet   += parseFloat(row.querySelector('.net-hidden')?.value || 0);
+      totalBonus += parseFloat(row.querySelector('.bonus')?.value || 0);
+    });
+    document.getElementById('sumGross').textContent = fmt(totalGross);
+    document.getElementById('sumOT').textContent    = fmt(totalOT);
+    document.getElementById('sumBonus').textContent = fmt(totalBonus);
+    document.getElementById('sumDed').textContent   = fmt(totalDed);
+    document.getElementById('sumNet').textContent   = fmt(totalNet);
+  }
+
+  // Colour status dropdown on change
+  function styleStatus(sel) {
+    sel.className = 'status-sel ' + sel.value;
+  }
+
+  // Attach listeners
+  document.querySelectorAll('#ssTable tbody tr').forEach(row => {
+    row.querySelectorAll('.basic,.house,.medical,.transport,.ot-hours,.adv-ded,.other-ded,.bonus').forEach(input => {
+      input.addEventListener('input', () => recalcRow(row));
+    });
+    const statusSel = row.querySelector('.status-sel');
+    if (statusSel) statusSel.addEventListener('change', () => styleStatus(statusSel));
+    recalcRow(row);   // initial calc
+  });
+
+  // Build JSON payload before submit
+  window.prepareSubmit = function () {
+    const data = [];
+    document.querySelectorAll('#ssTable tbody tr').forEach(row => {
+      data.push({
+        employee_id:        parseInt(row.dataset.empId),
+        basic_salary:       parseFloat(row.querySelector('.basic')?.value || 0),
+        house_allowance:    parseFloat(row.querySelector('.house')?.value || 0),
+        medical_allowance:  parseFloat(row.querySelector('.medical')?.value || 0),
+        transport_allowance:parseFloat(row.querySelector('.transport')?.value || 0),
+        gross_salary:       parseFloat(row.querySelector('.gross')?.value || 0),
+        overtime_hours:     parseFloat(row.querySelector('.ot-hours')?.value || 0),
+        overtime_amount:    parseFloat(row.querySelector('.ot-amount')?.value || 0),
+        advance_deduction:  parseFloat(row.querySelector('.adv-ded')?.value || 0),
+        other_deductions:   parseFloat(row.querySelector('.other-ded')?.value || 0),
+        net_salary:         parseFloat(row.querySelector('.net-hidden')?.value || 0),
+        bonus:              parseFloat(row.querySelector('.bonus')?.value || 0),
+        payment_status:     row.querySelector('.status-sel')?.value || 'PENDING',
+      });
+    });
+    document.getElementById('payrollData').value = JSON.stringify(data);
+  };
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+
+{% block title %}System Admin Dashboard{% endblock %}
+
+{% block content %}
+
+{% load static %}
+
+<div class="page">
+
+  {% include 'include/layout.html' %}
+
+  <div class="page-wrapper">
+
+    <!-- Page header -->
+    <div class="page-header d-print-none">
+      <div class="container-xl">
+        <div class="row g-2 align-items-center">
+          <div class="col">
+            <div class="page-pretitle">System Overview</div>
+            <h2 class="page-title">
+              👋 Welcome, {{ request.user.username|capfirst }}
+              <span class="badge bg-red ms-2" style="font-size: 0.65rem; vertical-align: middle;">System Admin</span>
+            </h2>
+          </div>
+          <div class="col-auto ms-auto">
+            <span class="text-muted small">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon me-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {{ request.user.last_login|date:"d M Y, H:i" }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page body -->
+    <div class="page-body">
+      {% include 'include/flash_message.html' %}
+
+      <div class="container-xl">
+
+        <!-- ═══════════════════════════ KPI CARDS ═══════════════════════════ -->
+        <div class="row row-deck row-cards mb-4">
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="card">
+              <div class="card-body">
+                <div class="subheader mb-1 text-muted">Total Sites</div>
+                <div class="h1 mb-0">{{ total_sites }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="card border-success">
+              <div class="card-body">
+                <div class="subheader mb-1 text-success">Active Sites</div>
+                <div class="h1 mb-0 text-success">{{ active_sites }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="card border-danger">
+              <div class="card-body">
+                <div class="subheader mb-1 text-danger">Expired / Inactive</div>
+                <div class="h1 mb-0 text-danger">{{ expired_sites }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="card">
+              <div class="card-body">
+                <div class="subheader mb-1 text-muted">Total Users</div>
+                <div class="h1 mb-0">{{ total_users }}</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ═══════════════════════════ SITE TABLE ═══════════════════════════ -->
+        <div class="card shadow-sm">
+          <div class="card-header d-flex align-items-center">
+            <h3 class="card-title mb-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon me-2 text-primary" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              All Sites
+            </h3>
+            <span class="ms-auto badge bg-secondary">{{ total_sites }} total</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-vcenter table-hover card-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Site Name</th>
+                  <th>Owner</th>
+                  <th>Plan</th>
+                  <th>Users</th>
+                  <th>Expires</th>
+                  <!-- <th>Last Activity</th> -->
+                  <th>Last Login</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for site in sites %}
+                <tr>
+
+                  <!-- # -->
+                  <td class="text-muted">{{ forloop.counter }}</td>
+
+                  <!-- Site Name -->
+                  <td>
+                    <div class="fw-semibold">{{ site.site_name }}</div>
+                    {% if site.site_email %}
+                      <div class="text-muted small">{{ site.site_email }}</div>
+                    {% endif %}
+                  </td>
+
+                  <!-- Owner -->
+                  <td>
+                    <div>{{ site.site_owner|default:"—" }}</div>
+                    {% if site.site_owner_phone %}
+                      <div class="text-muted small">{{ site.site_owner_phone }}</div>
+                    {% endif %}
+                  </td>
+
+                  <!-- Plan -->
+                  <td>
+                    {% if site.subscription_plan %}
+                      <span class="badge bg-azure-lt">{{ site.subscription_plan.plan_name }}</span>
+                    {% else %}
+                      <span class="text-muted">—</span>
+                    {% endif %}
+                  </td>
+
+                  <!-- Users -->
+                  <td class="text-center">
+                    <span class="badge bg-secondary-lt">{{ site.user_count|default:"0" }}</span>
+                  </td>
+
+                  <!-- Expiry -->
+                  <td>
+                    {% if site.expired_date %}
+                      <span class="{% if site.expired_date < today %}text-danger fw-semibold{% else %}text-muted{% endif %}">
+                        {{ site.expired_date|date:"d M Y" }}
+                      </span>
+                    {% else %}
+                      <span class="text-muted">—</span>
+                    {% endif %}
+                  </td>
+
+                  <!-- Last Activity (last stock movement) -->
+                  <!-- <td>
+                    {% if site.last_activity %}
+                      <span class="text-muted small" title="{{ site.last_activity }}">
+                        {{ site.last_activity|date:"d M Y, H:i" }}
+                      </span>
+                    {% else %}
+                      <span class="text-muted small">No activity</span>
+                    {% endif %}
+                  </td> -->
+                  <td>
+                    {% if site.last_login %}
+                      <span class="text-muted small" title="{{ site.last_login }}">
+                        {{ site.last_login|date:"d M Y, H:i" }}
+                      </span>
+                    {% else %}
+                      <span class="text-muted small">No activity</span>
+                    {% endif %}
+                  </td>
+
+                  <!-- Status -->
+                  <td>
+                    {% if not site.is_active %}
+                      <span class="badge bg-danger">Disabled</span>
+                    {% elif not site.is_subscription_active %}
+                      <span class="badge bg-warning text-dark">Expired</span>
+                    {% else %}
+                      <span class="badge bg-success">Active</span>
+                    {% endif %}
+                  </td>
+
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="10" class="text-center text-muted py-4">No sites found.</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- /SITE TABLE -->
+
+      </div>
+    </div>
+
+    {% include 'include/footer.html' %}
+  </div>
+</div>
+
+<script>
+  // Highlight rows where subscription is expired
+  document.addEventListener('DOMContentLoaded', function () {
+    const today = new Date().toISOString().split('T')[0];
+    document.querySelectorAll('table tbody tr').forEach(row => {
+      const expiryCell = row.querySelector('td:nth-child(8) span');
+      if (expiryCell && expiryCell.classList.contains('text-danger')) {
+        row.classList.add('table-danger');
+      }
+    });
+  });
+</script>
+
+{% endblock %}

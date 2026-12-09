@@ -1,0 +1,511 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load active_tags %}
+{% load generic_tags %}
+
+{% block title %}{{ page_title|default:model_name|capfirst }} List{% endblock %}
+
+{% block content %}
+<div class="page">
+  {% include 'include/layout.html' %}
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+
+        {% include 'include/flash_message.html' %}
+
+        <!-- Page Header -->
+        <div class="page-header d-print-none mb-3">
+          <div class="row align-items-center">
+            <div class="col">
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="/">Home</a></li>
+                  {% for crumb in breadcrumbs %}
+                    {% if crumb.url %}
+                      <li class="breadcrumb-item"><a href="{{ crumb.url }}">{{ crumb.label }}</a></li>
+                    {% else %}
+                      <li class="breadcrumb-item active">{{ crumb.label }}</li>
+                    {% endif %}
+                  {% endfor %}
+                </ol>
+              </nav>
+              <h2 class="page-title mt-1">
+                {{ page_title|default:model_name|capfirst }}
+                {% if page_obj %}
+                  <span class="badge bg-blue-lt ms-2">{{ page_obj.paginator.count }}</span>
+                {% elif object_list %}
+                  <span class="badge bg-blue-lt ms-2">{{ object_list|length }}</span>
+                {% endif %}
+              </h2>
+            </div>
+            <div class="col-auto ms-auto d-print-none d-flex gap-2">
+              {% if show_import and company_settings.company_import_option %}
+                <a href="{% url 'import_csv' app_name model_name %}" class="btn btn-outline-secondary">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  Import
+                </a>
+              {% endif %}
+              {% if add_url %}
+                <a href="{{ add_url }}" class="btn btn-primary">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                  Add {{ model_name|capfirst }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+
+          <!-- Filter Bar -->
+          {% if show_filters %}
+          <div class="card-header">
+            <form method="get" class="w-100" id="filter-form">
+              <div class="row g-2 align-items-end">
+
+                <!-- Search -->
+                <div class="col-12 col-md-2">
+                  <label class="form-label text-muted small mb-1">Search</label>
+                  <div class="input-group">
+                    <span class="input-group-text">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                        <circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/>
+                      </svg>
+                    </span>
+                    <input type="text" name="q" class="form-control"
+                           placeholder="{{ search_placeholder|default:'Search...' }}"
+                           value="{{ request.GET.q }}">
+                  </div>
+                </div>
+
+                <!-- Status Filter -->
+                <div class="col-6 col-md-2">
+                  <label class="form-label text-muted small mb-1">Status</label>
+                  <select name="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="active" {% if request.GET.status == 'active' %}selected{% endif %}>Active</option>
+                    <option value="inactive" {% if request.GET.status == 'inactive' %}selected{% endif %}>Inactive</option>
+                  </select>
+                </div>
+
+                <!-- Extra filters slot -->
+                {% for filter in extra_filters %}
+                <div class="col-6 col-md-2">
+                  <label class="form-label text-muted small mb-1">{{ filter.label }}</label>
+                  <select name="{{ filter.name }}" class="form-select">
+                    <option value="">All {{ filter.label }}</option>
+                    {% for opt in filter.options %}
+                      <option value="{{ opt.value }}" {% if request.GET|get_item:filter.name == opt.value|stringformat:"s" %}selected{% endif %}>
+                        {{ opt.label }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                </div>
+                {% endfor %}
+
+                <!-- Per Page -->
+                {% if show_pagination %}
+                <div class="col-6 col-md-2">
+                  <label class="form-label text-muted small mb-1">Per Page</label>
+                  <select name="per_page" class="form-select" id="per-page-select">
+                    {% for val in per_page_options|default:"10,25,50,100"|split:"," %}
+                      <option value="{{ val }}" {% if request.GET.per_page == val or not request.GET.per_page and val == '10' %}selected{% endif %}>{{ val }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                {% endif %}
+
+                <div class="col col-md-2 d-flex gap-2">
+                  <button type="submit" class="btn btn-primary flex-fill">Filter</button>
+                  <a href="{{ reset_url|default:request.path }}" class="btn btn-outline-secondary">Reset</a>
+                </div>
+
+              </div>
+            </form>
+          </div>
+          {% endif %}
+
+          <!-- Bulk Action Bar -->
+          {% if show_bulk_actions %}
+          <div class="card-header py-2 d-none" id="bulk-action-bar">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+              <span class="text-muted small fw-semibold"><span id="selected-count">0</span> selected</span>
+
+              {% if show_qr_print %}
+              <button class="btn btn-sm btn-outline-primary" onclick="printSelectedQR()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                  <path d="M17 17H20a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2H7"/>
+                  <rect x="9" y="11" width="6" height="10" rx="1"/>
+                  <path d="M17 5V3a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v2"/>
+                </svg>
+                Print QR Codes
+              </button>
+              {% endif %}
+
+              {% if company_settings.company_delete_all %}
+              <button class="btn btn-sm btn-outline-danger"
+                      data-bs-toggle="modal"
+                      data-bs-target="#deleteModalMulti">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                  <polyline points="3 6 5 6 21 6"/>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                  <path d="M10 11v6M14 11v6"/>
+                </svg>
+                Delete Selected
+              </button>
+              {% endif %}
+
+              <button class="btn btn-sm btn-ghost-secondary ms-auto" id="clear-selection">Clear</button>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Table -->
+          <div class="table-responsive">
+            <table class="table table-vcenter table-hover card-table">
+              <thead>
+                <tr>
+                  {% if show_bulk_actions %}
+                  <th style="width:40px;">
+                    <input type="checkbox" id="check-all" class="form-check-input">
+                  </th>
+                  {% endif %}
+                  <th style="width:40px;" class="text-muted">#</th>
+                  {% for col in table_columns %}
+                    <th {% if col.width %}style="width:{{ col.width }}"{% endif %}>{{ col.label }}</th>
+                  {% endfor %}
+                  {% if show_actions %}
+                  <th style="width:120px;">Actions</th>
+                  {% endif %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for obj in object_list %}
+                <tr>
+                  {% if show_bulk_actions %}
+                  <td>
+                    <input type="checkbox" class="form-check-input row-checkbox"
+                           value="{{ obj.pk }}"
+                           data-name="{{ obj|str_default:'—' }}"
+                           {% if show_qr_print %}
+                           data-qr="{% if obj.profile.qr_code %}{{ obj.profile.qr_code.url }}{% endif %}"
+                           data-student-id="{{ obj.profile.student_id|default:'' }}"
+                           {% endif %}>
+                  </td>
+                  {% endif %}
+
+                  <td class="text-muted">
+                    {% if page_obj %}
+                      {{ page_obj.start_index|add:forloop.counter0 }}.
+                    {% else %}
+                      {{ forloop.counter }}.
+                    {% endif %}
+                  </td>
+
+                  {% for col in table_columns %}
+                  <td>
+                    {% if col.type == 'avatar' %}
+                      <div class="d-flex align-items-center gap-2">
+                        {% with img=obj|get_nested_attr:col.image_field %}
+                        <span class="avatar avatar-sm rounded"
+                              style="{% if img %}background-image: url('{{ img }}');{% else %}background-color: #e9ecef;{% endif %}">
+                          {% if not img %}{{ obj|get_nested_attr:col.field|first|upper }}{% endif %}
+                        </span>
+                        {% endwith %}
+                        <div>
+                          <div class="fw-semibold">{{ obj|get_nested_attr:col.field|default:'—' }}</div>
+                          {% if col.subtitle_field %}
+                            <div class="text-muted small">{{ obj|get_nested_attr:col.subtitle_field|default:'' }}</div>
+                          {% endif %}
+                        </div>
+                      </div>
+
+                    {% elif col.type == 'badge' %}
+                      {% with val=obj|get_nested_attr:col.field %}
+                        {% if val %}
+                          <span class="badge {{ col.badge_class|default:'bg-blue-lt' }}">{{ val }}</span>
+                        {% else %}
+                          <span class="text-muted">—</span>
+                        {% endif %}
+                      {% endwith %}
+
+                    {% elif col.type == 'status' %}
+                      {% with val=obj|get_nested_attr:col.field %}
+                        {% if val %}
+                          <span class="badge bg-success-lt text-success">
+                            <span class="status-dot status-dot-animated bg-success me-1"></span>Active
+                          </span>
+                        {% else %}
+                          <span class="badge bg-danger-lt text-danger">Inactive</span>
+                        {% endif %}
+                      {% endwith %}
+
+                    {% elif col.type == 'email' %}
+                      {% with val=obj|get_nested_attr:col.field %}
+                        {% if val %}
+                          <a href="mailto:{{ val }}" class="text-muted">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm me-1" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                              <rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/>
+                            </svg>{{ val }}
+                          </a>
+                        {% else %}<span class="text-muted">—</span>{% endif %}
+                      {% endwith %}
+
+                    {% elif col.type == 'phone' %}
+                      {% with val=obj|get_nested_attr:col.field %}
+                        {% if val %}
+                          <span class="text-muted">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm me-1" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>
+                            </svg>{{ val }}
+                          </span>
+                        {% else %}<span class="text-muted">—</span>{% endif %}
+                      {% endwith %}
+
+                    {% elif col.type == 'code' %}
+                      {% with val=obj|get_nested_attr:col.field %}
+                        {% if val %}<code class="text-muted">{{ val }}</code>
+                        {% else %}<span class="text-muted">—</span>{% endif %}
+                      {% endwith %}
+
+                    {% elif col.type == 'date' %}
+                      {% with val=obj|get_nested_attr:col.field %}
+                        {% if val %}<span class="text-muted small">{{ val|date:"d M Y" }}</span>
+                        {% else %}<span class="text-muted">—</span>{% endif %}
+                      {% endwith %}
+
+                    {% elif col.type == 'qr' %}
+                      {% with val=obj|get_nested_attr:col.field %}
+                        {% if val %}
+                          <button class="btn btn-sm btn-ghost-secondary"
+                                  onclick="printSingleQR('{{ val }}', '{{ obj }}', '')"
+                                  title="Print QR">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                              <rect x="3" y="14" width="7" height="7" rx="1"/>
+                              <path d="M14 14h.01M18 14h.01M14 18h.01M18 18h.01M14 14v4h4v-4h-4z"/>
+                            </svg>
+                            QR
+                          </button>
+                        {% else %}<span class="text-muted">—</span>{% endif %}
+                      {% endwith %}
+
+                    {% else %}
+                      {% with val=obj|get_nested_attr:col.field %}
+                        {{ val|default:'—' }}
+                      {% endwith %}
+                    {% endif %}
+                  </td>
+                  {% endfor %}
+
+                  <!-- Actions -->
+                  {% if show_actions %}
+                  <td>
+                    <div class="btn-list flex-nowrap">
+                      {% for action in row_actions %}
+                        {% if action.type == 'edit' %}
+                          {% if action.url_name %}
+                            <a href="{% url action.url_name obj.pk  %}"
+                               class="btn margin_bottom_33 btn-ghost-primary" title="Edit">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                                <path d="M4 20h4l10.5-10.5a1.5 1.5 0 0 0-4-4L4 16v4"/><line x1="13.5" y1="6.5" x2="17.5" y2="10.5"/>
+                              </svg>
+                            </a>
+                          {% endif %}
+
+                        {% elif action.type == 'delete' %}
+                          <button class="btn margin_bottom_33 btn-ghost-danger"
+                                  data-bs-toggle="modal"
+                                  data-bs-target="#deleteModal"
+                                  data-url="{% url 'delete' obj.pk app_name model_name %}"
+                                  title="Delete">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                              <polyline points="3 6 5 6 21 6"/>
+                              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                              <path d="M10 11v6M14 11v6"/>
+                            </svg>
+                          </button>
+
+                        {% elif action.type == 'custom' %}
+                          {% if action.extra_field %}
+                            {% with extra=obj|get_nested_attr:action.extra_field %}
+                              <a href="{% url action.url_name extra obj.pk %}"
+                                class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-secondary' }}"
+                                title="{{ action.label }}">
+                                <i class="{{ action.icon }}"></i>
+                              </a>
+                            {% endwith %}
+                          {% else %}
+                            <a href="{% url action.url_name obj.pk %}"
+                              class="btn margin_bottom_33 {{ action.btn_class|default:'btn-ghost-secondary' }}"
+                              title="{{ action.label }}">
+                              <i class="{{ action.icon }}"></i>
+                            </a>
+                          {% endif %}
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  </td>
+                  {% endif %}
+
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="20" class="text-center py-5">
+                    <div class="empty">
+                      <div class="empty-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-lg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                          <circle cx="12" cy="7" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/>
+                        </svg>
+                      </div>
+                      <p class="empty-title">No {{ model_name }} records found</p>
+                      <p class="empty-subtitle text-muted">Try adjusting your filters or add a new record.</p>
+                      {% if add_url %}
+                      <div class="empty-action">
+                        <a href="{{ add_url }}" class="btn btn-primary">Add {{ model_name|capfirst }}</a>
+                      </div>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          {% if show_pagination and page_obj and page_obj.paginator.num_pages > 1 %}
+          <div class="card-footer d-flex align-items-center">
+            <p class="m-0 text-muted">
+              Showing <span class="fw-semibold">{{ page_obj.start_index }}</span>–<span class="fw-semibold">{{ page_obj.end_index }}</span>
+              of <span class="fw-semibold">{{ page_obj.paginator.count }}</span> records
+            </p>
+            <ul class="pagination m-0 ms-auto">
+              <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
+                <a class="page-link" href="?{% if page_obj.has_previous %}page={{ page_obj.previous_page_number }}&{% endif %}{% for k,v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"><polyline points="15 6 9 12 15 18"/></svg>
+                  prev
+                </a>
+              </li>
+              {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                  <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                  <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}&{% for k,v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}">{{ num }}</a>
+                  </li>
+                {% endif %}
+              {% endfor %}
+              <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
+                <a class="page-link" href="?{% if page_obj.has_next %}page={{ page_obj.next_page_number }}&{% endif %}{% for k,v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v }}&{% endif %}{% endfor %}">
+                  next
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"><polyline points="9 6 15 12 9 18"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+
+    {% include 'include/delete_modal_multi.html' %}
+    {% include 'include/delete_modal.html' %}
+    {% include 'include/footer.html' %}
+  </div>
+</div>
+
+<!-- QR Print Area -->
+<div id="qr-print-area" style="display:none;"></div>
+
+<style>
+@media print {
+  body * { visibility: hidden; }
+  #qr-print-area, #qr-print-area * { visibility: visible; }
+  #qr-print-area { display: block !important; position: fixed; top: 0; left: 0; width: 100%; }
+}
+.qr-card {
+  display: inline-block; text-align: center; border: 1px solid #dee2e6;
+  border-radius: 8px; padding: 16px; margin: 8px; width: 180px; vertical-align: top;
+}
+.qr-card img { width: 140px; height: 140px; }
+.qr-card .qr-name { font-size: 13px; font-weight: 600; margin-top: 8px; }
+.qr-card .qr-id { font-size: 11px; color: #666; font-family: monospace; }
+</style>
+
+<script>
+// ── Checkbox selection ────────────────────────────────────────────────
+const checkAll = document.getElementById('check-all');
+const bulkBar  = document.getElementById('bulk-action-bar');
+
+function updateBulkBar() {
+  const checked = document.querySelectorAll('.row-checkbox:checked');
+  const countEl = document.getElementById('selected-count');
+  if (countEl) countEl.textContent = checked.length;
+  if (bulkBar) {
+    checked.length > 0 ? bulkBar.classList.remove('d-none') : bulkBar.classList.add('d-none');
+  }
+}
+
+if (checkAll) {
+  checkAll.addEventListener('change', function () {
+    document.querySelectorAll('.row-checkbox').forEach(cb => cb.checked = this.checked);
+    updateBulkBar();
+  });
+}
+document.querySelectorAll('.row-checkbox').forEach(cb => cb.addEventListener('change', updateBulkBar));
+
+const clearBtn = document.getElementById('clear-selection');
+if (clearBtn) {
+  clearBtn.addEventListener('click', function () {
+    document.querySelectorAll('.row-checkbox').forEach(cb => cb.checked = false);
+    if (checkAll) checkAll.checked = false;
+    updateBulkBar();
+  });
+}
+
+// ── QR Print ─────────────────────────────────────────────────────────
+function printSingleQR(qrUrl, name, studentId) {
+  const area = document.getElementById('qr-print-area');
+  area.innerHTML = `<div style="padding:20px;"><div class="qr-card">
+    <img src="${qrUrl}" alt="QR Code">
+    <div class="qr-name">${name}</div>
+    ${studentId ? `<div class="qr-id">${studentId}</div>` : ''}
+  </div></div>`;
+  window.print();
+}
+
+function printSelectedQR() {
+  const checked = document.querySelectorAll('.row-checkbox:checked');
+  if (!checked.length) return;
+  let html = '<div style="padding:20px;">';
+  checked.forEach(cb => {
+    const qr = cb.dataset.qr;
+    if (qr) {
+      html += `<div class="qr-card">
+        <img src="${qr}" alt="QR">
+        <div class="qr-name">${cb.dataset.name}</div>
+        ${cb.dataset.studentId ? `<div class="qr-id">${cb.dataset.studentId}</div>` : ''}
+      </div>`;
+    }
+  });
+  html += '</div>';
+  document.getElementById('qr-print-area').innerHTML = html;
+  window.print();
+}
+
+// ── Auto submit per_page ──────────────────────────────────────────────
+const perPageSel = document.getElementById('per-page-select');
+if (perPageSel) perPageSel.addEventListener('change', () => document.getElementById('filter-form').submit());
+</script>
+
+<script src="{% static 'dist/js/modal_delete_action.js' %}" defer></script>
+<script src="{% static 'dist/js/modal_delete_multi_action.js' %}" defer></script>
+{% endblock %}

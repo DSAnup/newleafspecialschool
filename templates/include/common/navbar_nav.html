@@ -1,0 +1,219 @@
+{% load static %}
+{% load active_tags %}
+{% administrator_active_list as administrator_active %}
+{% admin_active_list as admin_active %}
+
+{% if company_settings.company_menu_hover %}
+    <link href="{% static 'dist/css/menu_hover.css' %}" rel="stylesheet">
+{% endif %}
+
+<ul class="navbar-nav {% if company_settings.company_layout == 'A' %} pt-lg-3 {% endif%}">
+    <li class="nav-item">
+        <a class="nav-link" href="/" >
+        <span class="nav-link-icon d-md-none d-lg-inline-block">
+            <i class="bi bi-house"></i>
+        </span>
+        <span class="nav-link-title">
+            Home
+        </span>
+        </a>
+    </li>
+  
+    {% if 'auth.view_user' in perms or 'auth.view_group' in perms or 'administrator.view_internationalregion' in perms or 'administrator.view_country' in perms or request.user.is_staff or request.user.userrole.role == 'system_admin'%}
+    <li class="nav-item dropdown 
+    {% if model_name in administrator_active %}active{% endif %}
+    ">
+    <a class="nav-link dropdown-toggle" href="#navbar-base" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" >
+        <span class="nav-link-icon d-md-none d-lg-inline-block">
+            <i class="bi bi-house-gear-fill"></i>
+        </span>
+        <span class="nav-link-title">
+        Administrator 
+        </span>
+    </a>
+    <div class="dropdown-menu {% if model_name in administrator_active and company_settings.company_layout == 'A' %}show {% elif model_name in admin_active and company_settings.company_layout == 'A' %}show{% endif %}">
+        <div class="dropdown-menu-columns">
+        <div class="dropdown-menu-column">
+            <div class="dropend">
+            {% if 'auth.view_user' in perms or 'auth.view_group' in perms or request.user.is_staff%}
+                <a class="dropdown-item dropdown-toggle 
+                {% if model_name in admin_active %}active{% endif %}" 
+                href="#sidebar-error" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" >
+                <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="bi bi-people"></i>
+                </span>
+                Admin
+                </a>
+            {% endif %}
+            <div class="dropdown-menu {% if model_name in admin_active and company_settings.company_layout == 'A' %}show{% endif %}">
+                {% if 'auth.view_user' in perms or request.user.userrole.role|is_allowed_admin or request.user.userrole.role == 'system_admin' %}
+                <a href="{% url 'list_user' %}" class="dropdown-item {% if model_name == 'user' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                        <i class="bi bi-person-add"></i>
+                    </span>
+                    Users
+                </a>
+                {% endif %}
+                {% if 'auth.view_group' in perms or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
+                <a href="{% url 'list_group' %}" class="dropdown-item {% if model_name == 'group' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                        <i class="bi bi-person-fill-up"></i>
+                    </span>
+                    Groups
+                </a>
+                {% endif %}
+                {% if 'auth.view_subscriptionplan' in perms or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
+                    <a href="{% url 'list_subscriptionplan' %}" class="dropdown-item {% if model_name == 'subscriptionplan' %}active{% endif %}">
+                        <span class="nav-link-icon d-md-none d-lg-inline-block">
+                            <i class="bi bi-bag-check"></i>
+                        </span>
+                        Subscription Plan
+                    </a>
+                    {% endif %}
+                {% if 'auth.view_sitesettings' in perms or request.user.is_superuser or request.user.userrole.role|is_allowed_admin or request.user.userrole.role == 'system_admin' %}
+                <a href="{% url 'list_sitesettings' %}" class="dropdown-item {% if model_name == 'sitesettings' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                        <i class="bi bi-diagram-2"></i>
+                    </span>
+                    Site List
+                </a>
+                {% endif %}
+                {% if 'auth.view_siteuser' in perms or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
+                <a href="{% url 'list_siteuser' %}" class="dropdown-item {% if model_name == 'siteuser' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                        <i class="bi bi-diagram-3"></i>
+                    </span>
+                    Site User
+                </a>
+                {% endif %}
+                {% if 'admin.view_logentry' in perms or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
+                <a href="{% url 'list_logentry' %}" class="dropdown-item {% if model_name == 'logentry' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                        <i class="bi bi-clock-history"></i>
+                    </span>
+                    Log History
+                </a>
+                {% endif %}
+            </div>
+            </div>
+            {% if 'administrator.view_companysettings' in perms or request.user.is_staff or request.user.userrole.role == 'system_admin' %}
+            <a class="dropdown-item {% if model_name == 'companysettings' %}active{% endif %}" href="{% url 'company_settings' %}">
+                <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="bi bi-gear"></i>
+                </span>
+                Settings
+            </a>
+            {% endif%}
+            {% if 'administrator.view_companysettings' in perms or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
+            <a class="dropdown-item" href="{% url 'backup_database' %}">
+                <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="bi bi-database-fill"></i>
+                </span>
+                Backup Database
+            </a>
+            {% endif%}
+            {% if 'administrator.view_accessmodelname' in perms or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
+            <a class="dropdown-item {% if model_name == 'accessmodelname' %}active{% endif %}" href="{% url 'access_model_settings' %}">
+                <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="bi bi-floppy"></i>
+                </span>
+                Access Model Settings
+            </a>
+            {% endif%}
+
+            {% if 'administrator.view_internationalregion' in perms or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
+            <a class="dropdown-item {% if model_name == 'internationalregion' %}active{% endif %}" href="{% url 'list_internationalregion' %}">
+                <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="bi bi-globe-americas"></i>
+                </span>
+                International Region
+            </a>
+            {% endif%}
+            {% if 'administrator.view_country' in perms or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
+            <a class="dropdown-item {% if model_name == 'country' %}active{% endif %}" href="{% url 'list_country' %}">
+                <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="bi bi-globe-central-south-asia"></i>
+                </span>
+                Country
+            </a>
+            {% endif%}
+            {% if  request.user.is_superuser %}
+            <a class="dropdown-item {% if model_name == 'logfile' %}active{% endif %}" href="{% url 'view_log_file' %}">
+                <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="bi bi-journal-x"></i>
+                </span>
+                View Logs
+            </a>
+            {% endif%}
+        </div>
+        </div>
+    </div>
+    </li>
+    {% endif %}
+
+    {% if request.site.is_accounting_enabled or request.user.is_superuser or request.user.userrole.role == 'system_admin' or 'accounting.view_employee' in perms %}
+    <li class="nav-item dropdown {% if model_name in 'employee,salarystructure,payroll,expense,spreadsheet,employeeadvance' %}active{% endif %}">
+        <a class="nav-link dropdown-toggle" href="#navbar-accounting" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+            <span class="nav-link-icon d-md-none d-lg-inline-block">
+                <i class="bi bi-calculator"></i>
+            </span>
+            <span class="nav-link-title">Accounting</span>
+        </a>
+        <div class="dropdown-menu">
+            <div class="dropdown-menu-column">
+
+                {% if request.site.is_accounting_enabled or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
+                <a href="{% url 'list_employee' %}" class="dropdown-item {% if model_name == 'employee' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                        <i class="bi bi-people-fill"></i>
+                    </span>
+                    Employees
+                </a>
+                <a href="{% url 'list_salarystructure' %}" class="dropdown-item {% if model_name == 'salarystructure' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                        <i class="bi bi-card-checklist"></i>
+                    </span>
+                    Salary Structures
+                </a>
+                <a href="{% url 'list_employeeadvance' %}" class="dropdown-item {% if model_name == 'employeeadvance' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                        <i class="bi bi-cash-coin"></i>
+                    </span>
+                    Employee Advances
+                </a>
+                <a href="{% url 'list_payroll' %}" class="dropdown-item {% if model_name == 'payroll' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                        <i class="bi bi-cash-stack"></i>
+                    </span>
+                    Payroll
+                </a>
+                <a href="{% url 'payroll_spreadsheet' %}" class="dropdown-item {% if model_name == 'spreadsheet' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                        <i class="bi bi-cash-stack"></i>
+                    </span>
+                    Payroll Spreadsheet
+                </a>
+                <div class="dropdown-divider"></div>
+                <div class="dropdown-header">Expense</div>
+                {% endif %}
+                
+                <a href="{% url 'list_expensecategory' %}" class="dropdown-item {% if model_name == 'expensecategory' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                        <i class="bi bi-receipt"></i>
+                    </span>
+                    Expense Categories
+                </a>
+                <a href="{% url 'list_expense' %}" class="dropdown-item {% if model_name == 'expense' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                        <i class="bi bi-receipt"></i>
+                    </span>
+                    Expenses
+                </a>
+            </div>
+        </div>
+    </li>
+    {% endif %}
+
+
+
+</ul>

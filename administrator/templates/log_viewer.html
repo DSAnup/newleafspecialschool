@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Log Viewer{% endblock %}
+
+{% block content %}
+<div class="page">
+  {% include 'include/layout.html' %}
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+
+        {% include 'include/flash_message.html' %}
+
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+              <h3 class="card-title mb-0">Error Log Viewer</h3>
+              <small class="text-muted">{{ log_path }}</small>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-secondary">{{ log_size }} KB</span>
+              <form method="POST" onsubmit="return confirm('Are you sure you want to clear the log file?');">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="clear">
+                <button type="submit" class="btn btn-danger btn-sm">
+                  🗑 Clear Log
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card-body p-0">
+            {% if log_content %}
+              <pre id="log-content" style="
+                background: #1e1e1e;
+                color: #d4d4d4;
+                padding: 1rem;
+                max-height: 75vh;
+                overflow-y: auto;
+                font-size: 0.78rem;
+                line-height: 1.5;
+                margin: 0;
+                border-radius: 0 0 4px 4px;
+                white-space: pre-wrap;
+                word-break: break-word;
+              ">{{ log_content }}</pre>
+            {% else %}
+              <div class="p-4 text-muted text-center">Log file is empty.</div>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+    {% include 'include/footer.html' %}
+  </div>
+</div>
+
+<script>
+  // Auto-scroll to bottom of log
+  const logBox = document.getElementById('log-content');
+  if (logBox) logBox.scrollTop = logBox.scrollHeight;
+</script>
+{% endblock %}
