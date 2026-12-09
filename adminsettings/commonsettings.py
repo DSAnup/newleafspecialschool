@@ -26,6 +26,7 @@ INSTALLED_APPS = [
     'administrator',
     'userprofile',
     'accounting',
+    'newleaf',
     # library apps
     'imagekit',
 ]   
