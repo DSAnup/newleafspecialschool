@@ -40,7 +40,7 @@
   "pk": 5,
   "fields": {
     "name": "Can add permission",
-    "content_type": 2,
+    "content_type": 3,
     "codename": "add_permission"
   }
 },
@@ -49,7 +49,7 @@
   "pk": 6,
   "fields": {
     "name": "Can change permission",
-    "content_type": 2,
+    "content_type": 3,
     "codename": "change_permission"
   }
 },
@@ -58,7 +58,7 @@
   "pk": 7,
   "fields": {
     "name": "Can delete permission",
-    "content_type": 2,
+    "content_type": 3,
     "codename": "delete_permission"
   }
 },
@@ -67,7 +67,7 @@
   "pk": 8,
   "fields": {
     "name": "Can view permission",
-    "content_type": 2,
+    "content_type": 3,
     "codename": "view_permission"
   }
 },
@@ -76,7 +76,7 @@
   "pk": 9,
   "fields": {
     "name": "Can add group",
-    "content_type": 3,
+    "content_type": 2,
     "codename": "add_group"
   }
 },
@@ -85,7 +85,7 @@
   "pk": 10,
   "fields": {
     "name": "Can change group",
-    "content_type": 3,
+    "content_type": 2,
     "codename": "change_group"
   }
 },
@@ -94,7 +94,7 @@
   "pk": 11,
   "fields": {
     "name": "Can delete group",
-    "content_type": 3,
+    "content_type": 2,
     "codename": "delete_group"
   }
 },
@@ -103,7 +103,7 @@
   "pk": 12,
   "fields": {
     "name": "Can view group",
-    "content_type": 3,
+    "content_type": 2,
     "codename": "view_group"
   }
 },
@@ -328,7 +328,7 @@
   "pk": 37,
   "fields": {
     "name": "Can add internationalregion",
-    "content_type": 10,
+    "content_type": 11,
     "codename": "add_internationalregion"
   }
 },
@@ -337,7 +337,7 @@
   "pk": 38,
   "fields": {
     "name": "Can change internationalregion",
-    "content_type": 10,
+    "content_type": 11,
     "codename": "change_internationalregion"
   }
 },
@@ -346,7 +346,7 @@
   "pk": 39,
   "fields": {
     "name": "Can delete internationalregion",
-    "content_type": 10,
+    "content_type": 11,
     "codename": "delete_internationalregion"
   }
 },
@@ -355,7 +355,7 @@
   "pk": 40,
   "fields": {
     "name": "Can view internationalregion",
-    "content_type": 10,
+    "content_type": 11,
     "codename": "view_internationalregion"
   }
 },
@@ -364,7 +364,7 @@
   "pk": 41,
   "fields": {
     "name": "Can add country",
-    "content_type": 11,
+    "content_type": 10,
     "codename": "add_country"
   }
 },
@@ -373,7 +373,7 @@
   "pk": 42,
   "fields": {
     "name": "Can change country",
-    "content_type": 11,
+    "content_type": 10,
     "codename": "change_country"
   }
 },
@@ -382,7 +382,7 @@
   "pk": 43,
   "fields": {
     "name": "Can delete country",
-    "content_type": 11,
+    "content_type": 10,
     "codename": "delete_country"
   }
 },
@@ -391,7 +391,7 @@
   "pk": 44,
   "fields": {
     "name": "Can view country",
-    "content_type": 11,
+    "content_type": 10,
     "codename": "view_country"
   }
 },
@@ -579,36 +579,360 @@
   "model": "auth.permission",
   "pk": 65,
   "fields": {
-    "name": "Can add history entry",
-    "content_type": 17,
-    "codename": "add_historyentry"
+    "name": "Can add expense category",
+    "content_type": 19,
+    "codename": "add_expensecategory"
   }
 },
 {
   "model": "auth.permission",
   "pk": 66,
   "fields": {
-    "name": "Can change history entry",
-    "content_type": 17,
-    "codename": "change_historyentry"
+    "name": "Can change expense category",
+    "content_type": 19,
+    "codename": "change_expensecategory"
   }
 },
 {
   "model": "auth.permission",
   "pk": 67,
   "fields": {
-    "name": "Can delete history entry",
-    "content_type": 17,
-    "codename": "delete_historyentry"
+    "name": "Can delete expense category",
+    "content_type": 19,
+    "codename": "delete_expensecategory"
   }
 },
 {
   "model": "auth.permission",
   "pk": 68,
   "fields": {
-    "name": "Can view history entry",
+    "name": "Can view expense category",
+    "content_type": 19,
+    "codename": "view_expensecategory"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 69,
+  "fields": {
+    "name": "Can add salary structure",
+    "content_type": 21,
+    "codename": "add_salarystructure"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 70,
+  "fields": {
+    "name": "Can change salary structure",
+    "content_type": 21,
+    "codename": "change_salarystructure"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 71,
+  "fields": {
+    "name": "Can delete salary structure",
+    "content_type": 21,
+    "codename": "delete_salarystructure"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 72,
+  "fields": {
+    "name": "Can view salary structure",
+    "content_type": 21,
+    "codename": "view_salarystructure"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 73,
+  "fields": {
+    "name": "Can add payroll",
+    "content_type": 20,
+    "codename": "add_payroll"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 74,
+  "fields": {
+    "name": "Can change payroll",
+    "content_type": 20,
+    "codename": "change_payroll"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 75,
+  "fields": {
+    "name": "Can delete payroll",
+    "content_type": 20,
+    "codename": "delete_payroll"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 76,
+  "fields": {
+    "name": "Can view payroll",
+    "content_type": 20,
+    "codename": "view_payroll"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 77,
+  "fields": {
+    "name": "Can add employee advance",
     "content_type": 17,
-    "codename": "view_historyentry"
+    "codename": "add_employeeadvance"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 78,
+  "fields": {
+    "name": "Can change employee advance",
+    "content_type": 17,
+    "codename": "change_employeeadvance"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 79,
+  "fields": {
+    "name": "Can delete employee advance",
+    "content_type": 17,
+    "codename": "delete_employeeadvance"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 80,
+  "fields": {
+    "name": "Can view employee advance",
+    "content_type": 17,
+    "codename": "view_employeeadvance"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 81,
+  "fields": {
+    "name": "Can add expense",
+    "content_type": 18,
+    "codename": "add_expense"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 82,
+  "fields": {
+    "name": "Can change expense",
+    "content_type": 18,
+    "codename": "change_expense"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 83,
+  "fields": {
+    "name": "Can delete expense",
+    "content_type": 18,
+    "codename": "delete_expense"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 84,
+  "fields": {
+    "name": "Can view expense",
+    "content_type": 18,
+    "codename": "view_expense"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 85,
+  "fields": {
+    "name": "Can add email address",
+    "content_type": 22,
+    "codename": "add_emailaddress"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 86,
+  "fields": {
+    "name": "Can change email address",
+    "content_type": 22,
+    "codename": "change_emailaddress"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 87,
+  "fields": {
+    "name": "Can delete email address",
+    "content_type": 22,
+    "codename": "delete_emailaddress"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 88,
+  "fields": {
+    "name": "Can view email address",
+    "content_type": 22,
+    "codename": "view_emailaddress"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 89,
+  "fields": {
+    "name": "Can add email confirmation",
+    "content_type": 23,
+    "codename": "add_emailconfirmation"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 90,
+  "fields": {
+    "name": "Can change email confirmation",
+    "content_type": 23,
+    "codename": "change_emailconfirmation"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 91,
+  "fields": {
+    "name": "Can delete email confirmation",
+    "content_type": 23,
+    "codename": "delete_emailconfirmation"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 92,
+  "fields": {
+    "name": "Can view email confirmation",
+    "content_type": 23,
+    "codename": "view_emailconfirmation"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 93,
+  "fields": {
+    "name": "Can add social account",
+    "content_type": 24,
+    "codename": "add_socialaccount"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 94,
+  "fields": {
+    "name": "Can change social account",
+    "content_type": 24,
+    "codename": "change_socialaccount"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 95,
+  "fields": {
+    "name": "Can delete social account",
+    "content_type": 24,
+    "codename": "delete_socialaccount"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 96,
+  "fields": {
+    "name": "Can view social account",
+    "content_type": 24,
+    "codename": "view_socialaccount"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 97,
+  "fields": {
+    "name": "Can add social application",
+    "content_type": 25,
+    "codename": "add_socialapp"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 98,
+  "fields": {
+    "name": "Can change social application",
+    "content_type": 25,
+    "codename": "change_socialapp"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 99,
+  "fields": {
+    "name": "Can delete social application",
+    "content_type": 25,
+    "codename": "delete_socialapp"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 100,
+  "fields": {
+    "name": "Can view social application",
+    "content_type": 25,
+    "codename": "view_socialapp"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 101,
+  "fields": {
+    "name": "Can add social application token",
+    "content_type": 26,
+    "codename": "add_socialtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 102,
+  "fields": {
+    "name": "Can change social application token",
+    "content_type": 26,
+    "codename": "change_socialtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 103,
+  "fields": {
+    "name": "Can delete social application token",
+    "content_type": 26,
+    "codename": "delete_socialtoken"
+  }
+},
+{
+  "model": "auth.permission",
+  "pk": 104,
+  "fields": {
+    "name": "Can view social application token",
+    "content_type": 26,
+    "codename": "view_socialtoken"
   }
 },
 {
@@ -678,7 +1002,7 @@
   "pk": 2,
   "fields": {
     "app_label": "auth",
-    "model": "permission"
+    "model": "group"
   }
 },
 {
@@ -686,7 +1010,7 @@
   "pk": 3,
   "fields": {
     "app_label": "auth",
-    "model": "group"
+    "model": "permission"
   }
 },
 {
@@ -742,7 +1066,7 @@
   "pk": 10,
   "fields": {
     "app_label": "administrator",
-    "model": "internationalregion"
+    "model": "country"
   }
 },
 {
@@ -750,7 +1074,7 @@
   "pk": 11,
   "fields": {
     "app_label": "administrator",
-    "model": "country"
+    "model": "internationalregion"
   }
 },
 {
@@ -797,8 +1121,80 @@
   "model": "contenttypes.contenttype",
   "pk": 17,
   "fields": {
-    "app_label": "debug_toolbar",
-    "model": "historyentry"
+    "app_label": "accounting",
+    "model": "employeeadvance"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 18,
+  "fields": {
+    "app_label": "accounting",
+    "model": "expense"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 19,
+  "fields": {
+    "app_label": "accounting",
+    "model": "expensecategory"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 20,
+  "fields": {
+    "app_label": "accounting",
+    "model": "payroll"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 21,
+  "fields": {
+    "app_label": "accounting",
+    "model": "salarystructure"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 22,
+  "fields": {
+    "app_label": "account",
+    "model": "emailaddress"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 23,
+  "fields": {
+    "app_label": "account",
+    "model": "emailconfirmation"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 24,
+  "fields": {
+    "app_label": "socialaccount",
+    "model": "socialaccount"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 25,
+  "fields": {
+    "app_label": "socialaccount",
+    "model": "socialapp"
+  }
+},
+{
+  "model": "contenttypes.contenttype",
+  "pk": 26,
+  "fields": {
+    "app_label": "socialaccount",
+    "model": "socialtoken"
   }
 },
 {
@@ -5255,10 +5651,11 @@
     "subscription_plan": null,
     "expired_date": null,
     "is_active": true,
+    "is_accounting_enabled": true,
     "created_by": null,
     "updated_by": null,
-    "created_at": "2026-01-29T16:16:36.824",
-    "updated_at": "2026-01-29T16:16:36.824"
+    "created_at": "2026-12-09T18:49:23.357",
+    "updated_at": "2026-12-09T18:49:23.357"
   }
 },
 {
@@ -5270,8 +5667,8 @@
     "is_active": false,
     "created_by": null,
     "updated_by": null,
-    "created_at": "2026-01-29T16:16:36.829",
-    "updated_at": "2026-01-29T16:16:36.829"
+    "created_at": "2026-12-09T18:49:23.364",
+    "updated_at": "2026-12-09T18:49:23.364"
   }
 },
 {
@@ -5280,8 +5677,8 @@
   "fields": {
     "user": 1,
     "role": "staff",
-    "created_at": "2026-01-29T16:16:36.595",
-    "updated_at": "2026-01-29T16:16:36.595"
+    "created_at": "2026-12-09T18:49:22.944",
+    "updated_at": "2026-12-09T18:49:22.944"
   }
 },
 {
@@ -5290,8 +5687,8 @@
   "fields": {
     "user": 2,
     "role": "staff",
-    "created_at": "2026-01-29T16:16:36.603",
-    "updated_at": "2026-01-29T16:16:36.603"
+    "created_at": "2026-12-09T18:49:22.960",
+    "updated_at": "2026-12-09T18:49:22.960"
   }
 },
 {
@@ -5300,8 +5697,8 @@
   "fields": {
     "user": 3,
     "role": "staff",
-    "created_at": "2026-01-29T16:16:36.607",
-    "updated_at": "2026-01-29T16:16:36.607"
+    "created_at": "2026-12-09T18:49:22.967",
+    "updated_at": "2026-12-09T18:49:22.967"
   }
 }
 ]

@@ -7,6 +7,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('administrator.urls')),
     path('', include('userprofile.urls')),
+    path('', include('accounting.urls')),
     path("__debug__/", include("debug_toolbar.urls")),
 ]
 

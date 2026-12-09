@@ -1,7 +1,14 @@
+import os
 from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-DASHBOARD_CONFIG = 'software' 
+DASHBOARD_CONFIG = 'web' 
+
+# django.contrib.sites (used by allauth) needs to know which Site row belongs
+# to this deployment. Without SITE_ID, Site.objects.get_current(request) looks a
+# Site up by the request host (e.g. "127.0.0.1:8002") and raises
+# Site.DoesNotExist -> "Site matching query does not exist." on /login/.
+SITE_ID = int(os.getenv('SITE_ID', 1))
 
 
 SECRET_KEY = 'django-insecure-9g^ecq3m5%rfhe6&f$w76%*5g4$w=0xwmvowq(8@mq5&(+z*&j'
