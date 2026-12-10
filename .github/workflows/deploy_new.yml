@@ -10,9 +10,9 @@ jobs:
     strategy:
       matrix:
         site:
-          - name: wapssolution-fms
+          - name: newleaf-hafiz
             path: /home/newleaf-hafiz/htdocs/www.newleafspecialschool.com
-            gunicorn: gunicorn_fms
+            gunicorn: gunicorn_newleaf
 
     steps:
       - name: Checkout code
@@ -51,11 +51,11 @@ jobs:
             pip install -r requirements.txt
 
             # reset project 
-            # python manage.py reset
+            python manage.py reset
 
             # Run migrations
-            python manage.py makemigrations
-            python manage.py migrate
+            # python manage.py makemigrations
+            # python manage.py migrate
 
             # Collect static files
             # python manage.py collectstatic --noinput
@@ -64,7 +64,7 @@ jobs:
             sudo chmod -R 775 database
             mkdir -p logs
             touch logs/django_error.log
-            sudo chown -R wapssolution-fms:www-data logs
+            sudo chown -R newleaf-hafiz:www-data logs
             sudo chmod -R 775 logs
 
             # Restart Gunicorn (adjust service name if needed)
