@@ -3,5 +3,5 @@ from django.conf import settings
 from newleaf import views
 
 urlpatterns = [
-    path('', views.home, name='home'),
+    path('', views.coming_soon, name='coming_soon'),
 ]
