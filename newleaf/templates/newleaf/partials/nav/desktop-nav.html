@@ -1,0 +1,41 @@
+<nav>
+    <ul>
+        <li>
+            <a class="nav-link" href="{% url 'home' %}">Home</a>
+        </li>
+        {% comment %} <li class="has-dropdown">
+            <a class="nav-link" href="#">Pages</a>
+            <ul class="submenu">
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'team' %}">Team</a></li>
+                <li><a href="{% url 'team_details' %}">Team Details</a></li>
+                <li><a href="{% url 'event' %}">Event</a></li>
+                <li><a href="{% url 'event_details' %}">Event Details</a></li>
+                <li><a href="{% url 'program_details' %}">Program Details</a></li>
+                <li><a href="{% url 'pricing' %}">Pricing</a></li>
+                <li><a href="{% url 'pricing_two' %}">Pricing Two</a></li>
+            </ul>
+        </li> {% endcomment %}
+        {% comment %} <li class="has-dropdown">
+            <a class="nav-link" href="#">Classes</a>
+            <ul class="submenu">
+                <li><a href="{% url 'course' %}">Courses</a></li>
+                <li><a href="{% url 'course_details' %}">Course Details</a></li>
+            </ul>
+        </li>
+        <li class="has-dropdown">
+            <a class="nav-link" href="#">Blog</a>
+            <ul class="submenu">
+                <li><a href="{% url 'blog' %}">Blog</a></li>
+                <li><a href="{% url 'blog_grid' %}">Blog Grid</a></li>
+                <li><a href="{% url 'blog_list' %}">Blog List</a></li>
+                <li><a href="{% url 'blog_right_sidebar' %}">Blog Right Sidebar</a></li>
+                <li><a href="{% url 'blog_left_sidebar' %}">Blog Left Sidebar</a></li>
+                <li><a href="{% url 'blog_details' %}">Blog Details</a></li>
+            </ul>
+        </li> {% endcomment %}
+        <li>
+            <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+        </li>
+    </ul>
+</nav>

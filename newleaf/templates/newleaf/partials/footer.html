@@ -1,0 +1,97 @@
+{% load static %}
+<div class="rts-footer-area section-bg">
+    <div class="container">
+        <div class="footer-top">
+            <form action="#">
+                <h3 class="form-title">Don’t Miss Awesome Story From Our Alumni</h3>
+                <div class="form-inner">
+                    <input type="email" name="Email" placeholder="Enter Your mail" required>
+                    <button type="submit" class="rts-btn btn-primary border-radius">Subscribe Now</button>
+                </div>
+            </form>
+        </div>
+        <div class="row ptb--65">
+            <div class="col-lg-12">
+                <div class="footer-one-main-wrapper">
+                    <div class="footer-single-wized left-logo">
+                        <div class="head">
+                            <a href="{% url 'home' %}">
+                                <img src="{% static 'newleaf/assets/images/logo/logo-1.svg' %}" alt="logo" loading="lazy">
+                            </a>
+                        </div>
+                        <div class="body">
+                            <p class="dsic">We are passionate education dedicated to providing high-quality resources learners all backgrounds.</p>
+                            <ul class="wrapper-list">
+                                <li><i class="fa-regular fa-location-dot"></i>Yarra Park, Melbourne, Australia </li>
+                                <li><i class="fa-regular fa-phone"></i><a href="tel:+4733378901">+(61) 485-826-710</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="footer-single-wized">
+                        <div class="head"><h6 class="title">About Us</h6></div>
+                        <div class="body">
+                            <ul class="menu">
+                                <li><a href="{% url 'about' %}">About Us</a></li>
+                                {% comment %} <li><a href="{% url 'team' %}">Teachers</a></li>
+                                <li><a href="{% url 'team_details' %}">Teachers Info</a></li>
+                                <li><a href="{% url 'event' %}">Event</a></li>
+                                <li><a href="{% url 'pricing' %}">Pricing</a></li> {% endcomment %}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="footer-single-wized">
+                        <div class="head"><h6 class="title">Our Course</h6></div>
+                        <div class="body">
+                            <ul class="menu">
+                                {% comment %} <li><a href="{% url 'course' %}">Courses</a></li>
+                                <li><a href="{% url 'blog' %}">Blog</a></li>
+                                <li><a href="{% url 'program_details' %}">Program</a></li> {% endcomment %}
+                                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="footer-single-wized input-area">
+                        <div class="head"><h6 class="title">Recent Post</h6></div>
+                        <div class="body">
+                            <ul>
+                                <li class="post-area">
+                                    <div class="image">
+                                        <a href="#"><img src="{% static 'newleaf/assets/images/blog/blog-07.jpg' %}" width="80" alt=""></a>
+                                    </div>
+                                    <div class="content">
+                                        <p class="date">October 29, 2023</p>
+                                        <h6 class="post-title"><a href="#">Avoid These 4 Common When Managing Remote Teams</a></h6>
+                                    </div>
+                                </li>
+                                <li class="post-area">
+                                    <div class="image">
+                                        <a href="#"><img src="{% static 'newleaf/assets/images/blog/blog-08.jpg' %}" width="80" alt=""></a>
+                                    </div>
+                                    <div class="content">
+                                        <p class="date">October 29, 2023</p>
+                                        <h6 class="post-title"><a href="#">How To Draw Realistic Lips In 7 Simple Steps</a></h6>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="copyright-area-one-border">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="copyright-area-one">
+                        <p>Copyright © 2024 All Rights Reserved by Studykids</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

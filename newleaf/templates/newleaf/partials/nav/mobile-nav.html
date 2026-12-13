@@ -1,0 +1,44 @@
+<nav class="nav-main mainmenu-nav mt--30">
+    <ul class="mainmenu metismenu" id="mobile-menu-active">
+        <li class="has-droupdown">
+            <a href="#" class="main">Home</a>
+            <ul class="submenu mm-collapse">
+                <li><a class="mobile-menu-link" href="{% url 'home' %}">Home 01</a></li>
+            </ul>
+        </li>
+        {% comment %} <li class="has-droupdown">
+            <a href="#" class="main">Pages</a>
+            <ul class="submenu mm-collapse">
+                <li><a class="mobile-menu-link" href="{% url 'about' %}">About Us</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'team' %}">Team</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'team_details' %}">Team Details</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'event' %}">Event</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'event_details' %}">Event Details</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'program_details' %}">Program Details</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'pricing' %}">Pricing</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'pricing_two' %}">Pricing Two</a></li>
+            </ul>
+        </li>
+        <li class="has-droupdown">
+            <a href="#" class="main">Class</a>
+            <ul class="submenu mm-collapse">
+                <li><a class="mobile-menu-link" href="{% url 'course' %}">Courses</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'course_details' %}">Course Details</a></li>
+            </ul>
+        </li>
+        <li class="has-droupdown">
+            <a href="#" class="main">Blog</a>
+            <ul class="submenu mm-collapse">
+                <li><a class="mobile-menu-link" href="{% url 'blog' %}">Blog</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'blog_grid' %}">Blog Grid</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'blog_list' %}">Blog List</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'blog_right_sidebar' %}">Blog Right Sidebar</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'blog_left_sidebar' %}">Blog Left Sidebar</a></li>
+                <li><a class="mobile-menu-link" href="{% url 'blog_details' %}">Blog Details</a></li>
+            </ul>
+        </li> {% endcomment %}
+        <li class="menu-item">
+            <a href="{% url 'contact' %}" class="main">Contact</a>
+        </li>
+    </ul>
+</nav>
