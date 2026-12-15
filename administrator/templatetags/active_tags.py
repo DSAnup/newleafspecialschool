@@ -12,6 +12,14 @@ def administrator_active_list():
 def admin_active_list():
     return ['group', 'user', 'subscriptionplan', 'sitesettings', 'siteuser', 'logentry']
 
+@register.simple_tag
+def newleaf_active_list():
+    return [
+        'branch', 'programstage', 'therapyservice', 'focusarea',
+        'specialist', 'session', 'event', 'testimonial',
+        'blogpost', 'partner', 'contactmessage', 'homepagetemplate',
+    ]
+
 @register.filter
 def is_select(field):
     return isinstance(field.field.widget, Select)

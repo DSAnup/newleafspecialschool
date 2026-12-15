@@ -25,6 +25,19 @@ timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
 add_request_model = ['user', 'sitesettings', 'employee', 'salarystructure', 'payroll', 'expense']
 
+
+def resolve_list_url(model_name, fk_id=None):
+    name = str(model_name).lower()
+    candidates = [f'newleaf_admin:list_{name}', f'list_{name}']
+    for view_name in candidates:
+        try:
+            if fk_id is not None:
+                return reverse(view_name, kwargs={'fk_id': fk_id})
+            return reverse(view_name)
+        except NoReverseMatch:
+            continue
+    return reverse(f'list_{name}') if fk_id is None else reverse(f'list_{name}', kwargs={'fk_id': fk_id})
+
 @login_required
 @staff_only
 def add(request, model_name, columns, m2m=None, add_caption=None):
@@ -80,8 +93,9 @@ def add(request, model_name, columns, m2m=None, add_caption=None):
             messages.success(request, f'{model_name.capitalize()} Records created successfully.')
 
             view_name = f'list_{model_name_lower}'
+            view_name = f'list_{model_name_lower}'
             try:
-                base_url = reverse(view_name)
+                base_url = resolve_list_url(model_name_lower)
             except NoReverseMatch:
                 base_url = f'/{model_name_lower}/'
 
@@ -95,9 +109,14 @@ def add(request, model_name, columns, m2m=None, add_caption=None):
             # Form is invalid — return rendered form with errors
             from django.template.loader import render_to_string
             try:
+                try:
+                    model_list_url = resolve_list_url(model_name_lower)
+                except Exception:
+                    model_list_url = None
                 html = render_to_string('generic/form_snippet_add.html', {
                     'form': form,
                     'model_name': model_name,
+                    'model_list_url': model_list_url,
                     'page_label': 'add',
                     'add_caption': add_caption,
                 }, request=request)
@@ -110,9 +129,14 @@ def add(request, model_name, columns, m2m=None, add_caption=None):
         else:
             form = form_class(initial=initial_data)
 
+    try:
+        model_list_url = resolve_list_url(model_name_lower)
+    except Exception:
+        model_list_url = None
     context = {
         'form': form,
         'model_name': model_name,
+        'model_list_url': model_list_url,
         'page_label': 'add',
         'add_caption': add_caption,
     }
@@ -150,13 +174,18 @@ def add_fk(request, model_name, app_name, field_name, fk_id, m2m=None):
                 form.save_m2m()
             log_admin_action(request.user, created_record, ADDITION, f"Added Foreign Key {created_record}")
             messages.success(request, f'{model_name.capitalize()} Records created successfully.')
-            return redirect(reverse(f'list_{model_name_lower}', kwargs={'fk_id': fk_id}))
+            return redirect(resolve_list_url(model_name_lower, fk_id=fk_id))
     else:
         form = form_class()
             
+    try:
+        model_list_url = resolve_list_url(model_name_lower, fk_id=fk_id)
+    except Exception:
+        model_list_url = None
     context = {
         'form': form, 
         'model_name': model_name,
+        'model_list_url': model_list_url,
         'fk_id': fk_id,
         'page_label': 'add_fk',
     }
@@ -214,9 +243,8 @@ def change(request, id, app_name, model_name, columns, m2m=None):
                 })
             messages.success(request, f'{record} updated successfully.')
             
-            view_name = f'list_{model_name_lower}'
             try:
-                base_url = reverse(view_name)
+                base_url = resolve_list_url(model_name_lower)
             except NoReverseMatch:
                 base_url = f'/{model_name_lower}/'
                 
@@ -231,9 +259,14 @@ def change(request, id, app_name, model_name, columns, m2m=None):
                 # Form is invalid — return rendered form with errors
                 from django.template.loader import render_to_string
                 try:
+                    try:
+                        model_list_url = resolve_list_url(model_name_lower)
+                    except Exception:
+                        model_list_url = None
                     html = render_to_string('generic/form_snippet.html', {
                         'form': form,
                         'model_name': model_name,
+                        'model_list_url': model_list_url,
                         'page_label': 'change',
                     }, request=request)
                 except Exception:
@@ -247,9 +280,14 @@ def change(request, id, app_name, model_name, columns, m2m=None):
         else:
             form = form_class(instance=record)
 
+    try:
+        model_list_url = resolve_list_url(model_name_lower)
+    except Exception:
+        model_list_url = None
     context = {
         'form': form, 
         'model_name': model_name,
+        'model_list_url': model_list_url,
         'page_label': 'change',
     }
     
@@ -286,13 +324,18 @@ def change_fk(request, id,  app_name,  model_name, fk_id):
             update_record.save()
             log_admin_action(request.user, update_record, CHANGE, f"Changed Foreign Key {update_record}")
             messages.success(request, f'{record} updated successfully.')
-            return redirect(reverse(f'list_{model_name_lower}', kwargs={'fk_id': fk_id}))
+            return redirect(resolve_list_url(model_name_lower, fk_id=fk_id))
     else:
         form = form_class(instance=record)
 
+    try:
+        model_list_url = resolve_list_url(model_name_lower, fk_id=fk_id)
+    except Exception:
+        model_list_url = None
     context = {
         'form': form, 
         'model_name': model_name,
+        'model_list_url': model_list_url,
         'fk_id': fk_id,
         'page_label': 'change',
     }
@@ -319,9 +362,14 @@ def view(request, id,  app_name,  model_name, columns, m2m=None):
     else:
         form = form_class(instance=record)
 
+    try:
+        model_list_url = resolve_list_url(model_name_lower)
+    except Exception:
+        model_list_url = None
     context = {
         'form': form, 
         'model_name': model_name,
+        'model_list_url': model_list_url,
         'page_label': 'view',
     }
 
@@ -350,9 +398,14 @@ def view_fk(request, id,  app_name,  model_name, fk_id):
     else:
         form = form_class(instance=record)
 
+    try:
+        model_list_url = resolve_list_url(model_name_lower, fk_id=fk_id)
+    except Exception:
+        model_list_url = None
     context = {
         'form': form, 
         'model_name': model_name,
+        'model_list_url': model_list_url,
         'fk_id': fk_id,
         'page_label': 'view',
     }
@@ -372,7 +425,7 @@ def delete(request, id, app_name,  model_name):
     record.delete()
     log_admin_action(request.user, record, DELETION, f"Deleted {record}")
     messages.success(request, f"Record '{record}' has been successfully deleted.")
-    return redirect(f'list_{model_name}')
+    return redirect(resolve_list_url(model_name_lower))
 
 @login_required
 @staff_only
@@ -388,8 +441,7 @@ def custom_delete(request, id, app_name,  model_name, url=None):
     messages.success(request, f"Record '{record}' has been successfully deleted.")
     if url:
         return redirect(url)
-    else:
-        return redirect(f'list_{model_name}')
+    return redirect(resolve_list_url(model_name_lower))
 
 
 @login_required
@@ -405,7 +457,7 @@ def delete_fk(request, id, app_name,  model_name, fk_id):
     record.delete()
     log_admin_action(request.user, record, DELETION, f"Deleted Foreign Key {record}")
     messages.success(request, f"Record '{record}' has been successfully deleted.")
-    return redirect(reverse(f'list_{model_name}', kwargs={'fk_id': fk_id}))
+    return redirect(resolve_list_url(model_name_lower, fk_id=fk_id))
 
 
 @csrf_exempt

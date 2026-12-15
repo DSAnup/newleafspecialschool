@@ -10,6 +10,7 @@ from django.db import models
 from django.db.models.fields.related import ForeignKey
 from django.shortcuts import render, redirect, HttpResponse
 from administrator.forms import CSVUploadForm
+from administrator.utils import resolve_model_list_url
 
 timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
@@ -108,9 +109,16 @@ def upload_csv_file(request, app_name, model_name):
                 messages.success(request, f'{data_count} records successfully uploaded')
             else:
                 messages.error(request, 'records are already exists')
-            return redirect(f'list_{model_name}')
+            try:
+                return redirect(resolve_model_list_url(model_name))
+            except Exception:
+                return redirect(f'list_{model_name}')
     else:
         form = CSVUploadForm()
+    try:
+        model_list_url = resolve_model_list_url(model_name)
+    except Exception:
+        model_list_url = None
     context = {
         'model_name': model_name,
         'page_label': 'upload',
@@ -118,5 +126,6 @@ def upload_csv_file(request, app_name, model_name):
         'app_name': app_name,
         'file_exists': file_exists,
         'file_url': file_url,
+        'model_list_url': model_list_url,
     }
     return render(request, 'generic/import_csv.html', context)

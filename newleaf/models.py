@@ -1,3 +1,360 @@
+# newleaf/models.py
 from django.db import models
+from django.contrib.auth.models import User
+from django.utils.text import slugify
+from django.urls import reverse
 
-# Create your models here.
+
+# ──────────────────────────────────────────────
+#  Branch (2 campuses)
+# ──────────────────────────────────────────────
+class Branch(models.Model):
+    name          = models.CharField(max_length=120)
+    slug          = models.SlugField(unique=True, blank=True)
+    address       = models.TextField()
+    phone         = models.CharField(max_length=40)
+    email         = models.EmailField(blank=True)
+    map_embed     = models.TextField(
+                        blank=True,
+                        help_text="Google Maps iframe src URL")
+    image         = models.ImageField(upload_to="newleaf/branches/", blank=True)
+    opening_hours = models.CharField(max_length=120, blank=True)
+    is_main       = models.BooleanField(default=False)
+    order         = models.PositiveIntegerField(default=0)
+    is_active     = models.BooleanField(default=True)
+    created_by    = models.ForeignKey(User, on_delete=models.SET_NULL,
+                                      null=True, blank=True,
+                                      related_name="nl_branch_created")
+    updated_by    = models.ForeignKey(User, on_delete=models.SET_NULL,
+                                      null=True, blank=True,
+                                      related_name="nl_branch_updated")
+    created_at    = models.DateTimeField(auto_now_add=True)
+    updated_at    = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["order", "name"]
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
+
+# ──────────────────────────────────────────────
+#  Program / Stage (Early Intervention / Speech / Pre-Academic / Life Skills)
+# ──────────────────────────────────────────────
+class ProgramStage(models.Model):
+    VARIANT_CHOICES = [
+        ("",      "Default"),
+        ("two",   "Style 2"),
+        ("three", "Style 3"),
+        ("four",  "Style 4"),
+    ]
+    title       = models.CharField(max_length=120)         # "Early Intervention"
+    age_range   = models.CharField(max_length=60)          # "( Ages 2 - 4 )"
+    description = models.TextField()
+    icon        = models.CharField(max_length=200, blank=True,
+                                   help_text="Static path e.g. newleaf/assets/images/icon/03.svg")
+    variant     = models.CharField(max_length=10, choices=VARIANT_CHOICES,
+                                   blank=True, default="")
+    order       = models.PositiveIntegerField(default=0)
+    is_active   = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.title
+
+
+# ──────────────────────────────────────────────
+#  Therapy / Service Category (Speech, OT, Behaviour…)
+# ──────────────────────────────────────────────
+class TherapyService(models.Model):
+    VARIANT_CHOICES = [
+        ("",      "Default"),
+        ("two",   "Style 2"),
+        ("three", "Style 3"),
+    ]
+    title       = models.CharField(max_length=120)
+    slug        = models.SlugField(unique=True, blank=True)
+    description = models.TextField()
+    image       = models.ImageField(upload_to="newleaf/services/", blank=True)
+    feature_1   = models.CharField(max_length=80, blank=True)   # "Articulation"
+    feature_2   = models.CharField(max_length=80, blank=True)   # "AAC Support"
+    variant     = models.CharField(max_length=10, choices=VARIANT_CHOICES,
+                                   blank=True, default="")
+    order       = models.PositiveIntegerField(default=0)
+    is_active   = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.title
+
+
+# ──────────────────────────────────────────────
+#  Focus Area (Speech / Social / Sensory / Life Skills / Academics)
+# ──────────────────────────────────────────────
+class FocusArea(models.Model):
+    VARIANT_CHOICES = [
+        ("",      "Default"),
+        ("two",   "Style 2"),
+        ("three", "Style 3"),
+        ("four",  "Style 4"),
+        ("five",  "Style 5"),
+    ]
+    title   = models.CharField(max_length=80)
+    icon    = models.CharField(max_length=200, blank=True)
+    variant = models.CharField(max_length=10, choices=VARIANT_CHOICES,
+                               blank=True, default="")
+    order   = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.title
+
+
+# ──────────────────────────────────────────────
+#  Teacher / Specialist
+# ──────────────────────────────────────────────
+class Specialist(models.Model):
+    name        = models.CharField(max_length=120)
+    slug        = models.SlugField(unique=True, blank=True)
+    designation = models.CharField(max_length=120)      # "Lead Speech-Language Therapist"
+    photo       = models.ImageField(upload_to="newleaf/specialists/", blank=True)
+    bio         = models.TextField(blank=True)
+    branch      = models.ForeignKey(Branch, on_delete=models.SET_NULL,
+                                    null=True, blank=True,
+                                    related_name="specialists")
+    facebook    = models.URLField(blank=True)
+    instagram   = models.URLField(blank=True)
+    twitter     = models.URLField(blank=True)
+    linkedin    = models.URLField(blank=True)
+    order       = models.PositiveIntegerField(default=0)
+    is_active   = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "name"]
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
+
+# ──────────────────────────────────────────────
+#  Session (Popular Therapy Sessions card)
+# ──────────────────────────────────────────────
+class Session(models.Model):
+    VARIANT_CHOICES = [
+        ("bg-one",   "Style 1"),
+        ("bg-two",   "Style 2"),
+        ("bg-three", "Style 3"),
+        ("bg-four",  "Style 4"),
+    ]
+    title        = models.CharField(max_length=200)
+    slug         = models.SlugField(unique=True, blank=True)
+    image        = models.ImageField(upload_to="newleaf/sessions/", blank=True)
+    age_range    = models.CharField(max_length=40)          # "Ages 3-8"
+    duration     = models.CharField(max_length=40)          # "45 Min"
+    price        = models.DecimalField(max_digits=8, decimal_places=2, default=0)
+    rating       = models.DecimalField(max_digits=3, decimal_places=1, default=5.0)
+    review_count = models.PositiveIntegerField(default=0)
+    specialist   = models.ForeignKey(Specialist, on_delete=models.SET_NULL,
+                                     null=True, blank=True,
+                                     related_name="sessions")
+    variant      = models.CharField(max_length=10, choices=VARIANT_CHOICES,
+                                    default="bg-one")
+    branch       = models.ForeignKey(Branch, on_delete=models.SET_NULL,
+                                     null=True, blank=True,
+                                     related_name="sessions")
+    order        = models.PositiveIntegerField(default=0)
+    is_featured  = models.BooleanField(default=True)
+    is_active    = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)[:50]
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.title
+
+
+# ──────────────────────────────────────────────
+#  Event
+# ──────────────────────────────────────────────
+class Event(models.Model):
+    VARIANT_CHOICES = [
+        ("bg-one",   "Style 1"),
+        ("bg-two",   "Style 2"),
+        ("bg-three", "Style 3"),
+        ("bg-four",  "Style 4"),
+    ]
+    title       = models.CharField(max_length=200)
+    slug        = models.SlugField(unique=True, blank=True)
+    start_date  = models.DateField()
+    time_text   = models.CharField(max_length=80)   # "10:00 Am - 2:00 Pm"
+    location    = models.CharField(max_length=250)
+    description = models.TextField(blank=True)
+    image       = models.ImageField(upload_to="newleaf/events/", blank=True)
+    branch      = models.ForeignKey(Branch, on_delete=models.SET_NULL,
+                                    null=True, blank=True,
+                                    related_name="events")
+    variant     = models.CharField(max_length=10, choices=VARIANT_CHOICES,
+                                   default="bg-one")
+    order       = models.PositiveIntegerField(default=0)
+    is_active   = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["start_date", "order"]
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)[:50]
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.title
+
+
+# ──────────────────────────────────────────────
+#  Testimonial
+# ──────────────────────────────────────────────
+class Testimonial(models.Model):
+    author      = models.CharField(max_length=120)
+    designation = models.CharField(max_length=160)
+    message     = models.TextField()
+    rating      = models.PositiveSmallIntegerField(default=5)
+    avatar      = models.ImageField(upload_to="newleaf/testimonials/", blank=True)
+    branch      = models.ForeignKey(Branch, on_delete=models.SET_NULL,
+                                    null=True, blank=True,
+                                    related_name="testimonials")
+    order       = models.PositiveIntegerField(default=0)
+    is_active   = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.author
+
+
+# ──────────────────────────────────────────────
+#  Blog Post
+# ──────────────────────────────────────────────
+class BlogPost(models.Model):
+    VARIANT_CHOICES = [
+        ("",      "Default"),
+        ("two",   "Style 2"),
+        ("three", "Style 3"),
+    ]
+    title        = models.CharField(max_length=200)
+    slug         = models.SlugField(unique=True, blank=True)
+    excerpt      = models.TextField(blank=True)
+    content      = models.TextField(blank=True)
+    thumbnail    = models.ImageField(upload_to="newleaf/blog/", blank=True)
+    author       = models.ForeignKey(Specialist, on_delete=models.SET_NULL,
+                                     null=True, blank=True,
+                                     related_name="posts")
+    views        = models.PositiveIntegerField(default=0)
+    published_at = models.DateField()
+    variant      = models.CharField(max_length=10, choices=VARIANT_CHOICES,
+                                    blank=True, default="")
+    order        = models.PositiveIntegerField(default=0)
+    is_active    = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["-published_at", "order"]
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)[:50]
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.title
+
+
+# ──────────────────────────────────────────────
+#  Partner / Brand logo
+# ──────────────────────────────────────────────
+class Partner(models.Model):
+    name   = models.CharField(max_length=120)
+    logo   = models.ImageField(upload_to="newleaf/partners/", blank=True)
+    url    = models.URLField(blank=True)
+    order  = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.name
+
+
+# ──────────────────────────────────────────────
+#  Contact Submission (from contact page form)
+# ──────────────────────────────────────────────
+class ContactMessage(models.Model):
+    full_name  = models.CharField(max_length=150)
+    email      = models.EmailField()
+    phone      = models.CharField(max_length=40, blank=True)
+    subject    = models.CharField(max_length=150, blank=True)
+    branch     = models.ForeignKey(Branch, on_delete=models.SET_NULL,
+                                   null=True, blank=True,
+                                   related_name="messages")
+    message    = models.TextField()
+    is_read    = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.full_name} <{self.email}>"
+
+
+# ──────────────────────────────────────────────
+#  Site Page (for the "which home template" system)
+# ──────────────────────────────────────────────
+class HomePageTemplate(models.Model):
+    """
+    Owner selects which home variant is served at `/`.
+    Only one row should have is_active=True.
+    """
+    TEMPLATE_CHOICES = [
+        ("newleaf/pages/home_one.html",   "Home 01 (Default)"),
+        ("newleaf/pages/home_two.html",   "Home 02"),
+        ("newleaf/pages/home_three.html", "Home 03"),
+        ("newleaf/pages/home_four.html",  "Home 04"),
+    ]
+    template = models.CharField(max_length=80, choices=TEMPLATE_CHOICES,
+                                unique=True)
+    title    = models.CharField(max_length=80)
+    is_active = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["id"]
+
+    def __str__(self):
+        return self.get_template_display()

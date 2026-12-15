@@ -2,6 +2,7 @@
 {% load active_tags %}
 {% administrator_active_list as administrator_active %}
 {% admin_active_list as admin_active %}
+{% newleaf_active_list as newleaf_active %}
 
 {% if company_settings.company_menu_hover %}
     <link href="{% static 'dist/css/menu_hover.css' %}" rel="stylesheet">
@@ -208,6 +209,69 @@
                         <i class="bi bi-receipt"></i>
                     </span>
                     Expenses
+                </a>
+            </div>
+        </div>
+    </li>
+    {% endif %}
+
+    {% if request.user.is_staff or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
+    <li class="nav-item dropdown {% if model_name in newleaf_active %}active{% endif %}">
+        <a class="nav-link dropdown-toggle" href="#navbar-newleaf" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
+            <span class="nav-link-icon d-md-none d-lg-inline-block">
+                <i class="bi bi-flower1"></i>
+            </span>
+            <span class="nav-link-title">New Leaf</span>
+        </a>
+        <div class="dropdown-menu {% if model_name in newleaf_active and company_settings.company_layout == 'A' %}show{% endif %}">
+            <div class="dropdown-menu-column">
+                <a href="{% url 'newleaf_admin:list_branch' %}" class="dropdown-item {% if model_name == 'branch' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-geo-alt"></i></span>
+                    Branches
+                </a>
+                <a href="{% url 'newleaf_admin:list_programstage' %}" class="dropdown-item {% if model_name == 'programstage' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-diagram-3"></i></span>
+                    Program Stages
+                </a>
+                <a href="{% url 'newleaf_admin:list_therapyservice' %}" class="dropdown-item {% if model_name == 'therapyservice' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-heart-pulse"></i></span>
+                    Therapy Services
+                </a>
+                <a href="{% url 'newleaf_admin:list_focusarea' %}" class="dropdown-item {% if model_name == 'focusarea' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-bullseye"></i></span>
+                    Focus Areas
+                </a>
+                <a href="{% url 'newleaf_admin:list_specialist' %}" class="dropdown-item {% if model_name == 'specialist' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-person-badge"></i></span>
+                    Specialists
+                </a>
+                <a href="{% url 'newleaf_admin:list_session' %}" class="dropdown-item {% if model_name == 'session' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-calendar-check"></i></span>
+                    Sessions
+                </a>
+                <a href="{% url 'newleaf_admin:list_event' %}" class="dropdown-item {% if model_name == 'event' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-calendar-event"></i></span>
+                    Events
+                </a>
+                <a href="{% url 'newleaf_admin:list_testimonial' %}" class="dropdown-item {% if model_name == 'testimonial' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-chat-quote"></i></span>
+                    Testimonials
+                </a>
+                <a href="{% url 'newleaf_admin:list_blogpost' %}" class="dropdown-item {% if model_name == 'blogpost' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-journal-text"></i></span>
+                    Blog Posts
+                </a>
+                <a href="{% url 'newleaf_admin:list_partner' %}" class="dropdown-item {% if model_name == 'partner' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-building"></i></span>
+                    Partners
+                </a>
+                <a href="{% url 'newleaf_admin:list_contactmessage' %}" class="dropdown-item {% if model_name == 'contactmessage' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-envelope"></i></span>
+                    Contact Messages
+                </a>
+                <a href="{% url 'newleaf_admin:list_homepagetemplate' %}" class="dropdown-item {% if model_name == 'homepagetemplate' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-layout-text-window"></i></span>
+                    Home Templates
                 </a>
             </div>
         </div>

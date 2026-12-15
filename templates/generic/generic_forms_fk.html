@@ -28,7 +28,7 @@
                     <nav aria-label="breadcrumb" class="breadcrumb d-flex justify-content-end">
                       <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item" aria-current="page"><a href="{% url 'list_'|add:model_name fk_id %}">{{ model_name|capfirst }}</a></li>
+                        <li class="breadcrumb-item" aria-current="page"><a href="{% if model_list_url %}{{ model_list_url }}{% else %}{% url 'list_'|add:model_name fk_id %}{% endif %}">{{ model_name|capfirst }}</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Edit</li>
                       </ol>
                     </nav>
@@ -60,7 +60,7 @@
                   </div>
                   <div class="card-footer bg-transparent mt-auto">
                     <div class="btn-list justify-content-end">
-                      <a href="{% url 'list_'|add:model_name fk_id %}" class="btn">
+                      <a href="{% if model_list_url %}{{ model_list_url }}{% else %}{% url 'list_'|add:model_name fk_id %}{% endif %}" class="btn">
                         Cancel
                       </a>
                       <button type="submit" class="btn btn-primary">{% if page_label == 'add_fk' %}Submit{% else %}Update{% endif %}</button>

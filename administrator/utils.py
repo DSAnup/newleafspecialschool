@@ -3,6 +3,24 @@ import uuid
 from django.core.paginator import Paginator
 from django.contrib.admin.models import LogEntry
 from django.contrib.contenttypes.models import ContentType
+from django.urls import NoReverseMatch, reverse
+
+
+def resolve_model_list_url(model_name, fk_id=None):
+    """Resolve list URL for a model, supporting namespaced admin modules."""
+    name = str(model_name).lower()
+    candidates = [f"newleaf_admin:list_{name}", f"list_{name}"]
+    for view_name in candidates:
+        try:
+            if fk_id is not None:
+                return reverse(view_name, kwargs={"fk_id": fk_id})
+            return reverse(view_name)
+        except NoReverseMatch:
+            continue
+    # Fallback to default name to preserve existing error behavior.
+    if fk_id is not None:
+        return reverse(f"list_{name}", kwargs={"fk_id": fk_id})
+    return reverse(f"list_{name}")
 
 def log_admin_action(user, obj, action_flag, message=""):
     """

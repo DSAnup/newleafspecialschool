@@ -421,7 +421,7 @@
             Home
           </a>
           <span class="sep">›</span>
-          <a href="{% url 'list_'|add:model_name %}">List</a>
+          <a href="{% if model_list_url %}{{ model_list_url }}{% else %}{% url 'list_'|add:model_name %}{% endif %}">List</a>
           <span class="sep">›</span>
           <span class="current">{% if page_label == 'add' %}Add New{% else %}Edit{% endif %}</span>
         </div>
@@ -447,7 +447,7 @@
           </div>
 
           <!-- Back button -->
-          <a href="{% url 'list_'|add:model_name %}" class="btn-form-cancel">
+          <a href="{% if model_list_url %}{{ model_list_url }}{% else %}{% url 'list_'|add:model_name %}{% endif %}" class="btn-form-cancel">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
             Back to list
           </a>
@@ -551,7 +551,7 @@
                 Your data is saved securely.
               </span>
               <div style="display:flex;gap:.65rem;align-items:center;">
-                <a href="{% url 'list_'|add:model_name %}" class="btn-form-cancel">
+                <a href="{% if model_list_url %}{{ model_list_url }}{% else %}{% url 'list_'|add:model_name %}{% endif %}" class="btn-form-cancel">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                   Cancel
                 </a>

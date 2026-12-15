@@ -1,0 +1,140 @@
+# newleaf/forms.py
+from django import forms
+from administrator.mixins import CustomWidgetMixin
+from newleaf.models import (
+    Branch, ProgramStage, TherapyService, FocusArea,
+    Specialist, Session, Event, Testimonial,
+    BlogPost, Partner, ContactMessage, HomePageTemplate,
+)
+
+
+class BranchForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model  = Branch
+        fields = [
+            "name", "slug", "address", "phone", "email",
+            "map_embed", "image", "opening_hours",
+            "is_main", "order", "is_active",
+        ]
+        widgets = {
+            "address": forms.Textarea(attrs={"rows": 3}),
+            "map_embed": forms.Textarea(attrs={"rows": 3}),
+        }
+
+
+class ProgramStageForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model  = ProgramStage
+        fields = [
+            "title", "age_range", "description", "icon",
+            "variant", "order", "is_active",
+        ]
+        widgets = {"description": forms.Textarea(attrs={"rows": 3})}
+
+
+class TherapyServiceForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model  = TherapyService
+        fields = [
+            "title", "slug", "description", "image",
+            "feature_1", "feature_2", "variant", "order", "is_active",
+        ]
+        widgets = {"description": forms.Textarea(attrs={"rows": 3})}
+
+
+class FocusAreaForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model  = FocusArea
+        fields = ["title", "icon", "variant", "order", "is_active"]
+
+
+class SpecialistForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model  = Specialist
+        fields = [
+            "name", "slug", "designation", "photo", "bio", "branch",
+            "facebook", "instagram", "twitter", "linkedin",
+            "order", "is_active",
+        ]
+        widgets = {"bio": forms.Textarea(attrs={"rows": 4})}
+
+
+class SessionForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model  = Session
+        fields = [
+            "title", "slug", "image", "age_range", "duration",
+            "price", "rating", "review_count",
+            "specialist", "variant", "branch",
+            "order", "is_featured", "is_active",
+        ]
+
+
+class EventForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model  = Event
+        fields = [
+            "title", "slug", "start_date", "time_text", "location",
+            "description", "image", "branch",
+            "variant", "order", "is_active",
+        ]
+        widgets = {
+            "start_date": forms.DateInput(attrs={"type": "date"}),
+            "description": forms.Textarea(attrs={"rows": 4}),
+        }
+
+
+class TestimonialForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model  = Testimonial
+        fields = [
+            "author", "designation", "message", "rating",
+            "avatar", "branch", "order", "is_active",
+        ]
+        widgets = {"message": forms.Textarea(attrs={"rows": 4})}
+
+
+class BlogPostForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model  = BlogPost
+        fields = [
+            "title", "slug", "excerpt", "content", "thumbnail",
+            "author", "views", "published_at",
+            "variant", "order", "is_active",
+        ]
+        widgets = {
+            "excerpt": forms.Textarea(attrs={"rows": 3}),
+            "content": forms.Textarea(attrs={"rows": 8}),
+            "published_at": forms.DateInput(attrs={"type": "date"}),
+        }
+
+
+class PartnerForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model  = Partner
+        fields = ["name", "logo", "url", "order", "is_active"]
+
+
+class ContactMessageForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model  = ContactMessage
+        fields = ["full_name", "email", "phone", "subject",
+                  "branch", "message"]
+        widgets = {
+            "message": forms.Textarea(attrs={"rows": 5}),
+        }
+
+
+class HomePageTemplateForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model  = HomePageTemplate
+        fields = ["template", "title", "is_active"]
+
+    def clean_is_active(self):
+        is_active = self.cleaned_data.get("is_active")
+        if is_active:
+            qs = HomePageTemplate.objects.filter(is_active=True)
+            if self.instance.pk:
+                qs = qs.exclude(pk=self.instance.pk)
+            qs.update(is_active=False)       # auto-deactivate others
+        return is_active

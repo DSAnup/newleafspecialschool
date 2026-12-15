@@ -7,6 +7,7 @@ from administrator import views, generic, generic_csv, impersonate
 from administrator.generic_pdf import generate_pdf
 from adminsettings import commonsettings
 from django.views.generic import TemplateView
+from newleaf import newleaf_admin_urls as newleaf_admin_urls
 
 urlpatterns = [
     # overwrite django buildin urls start
@@ -68,6 +69,8 @@ urlpatterns = [
         content_type='application/json',
     )),
     path('logs/', views.view_log_file, name='view_log_file'),
+    
+    path('newleaf/', include(newleaf_admin_urls, namespace='newleaf_admin')),
 
 ]
 
