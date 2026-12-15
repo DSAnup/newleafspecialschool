@@ -1,7 +1,7 @@
 {% extends "newleaf/base.html" %}
 {% load static %}
 
-{% block title %}New Leaf Special School| Home{% endblock %}
+{% block title %}New Leaf Special School | Autism & Speech Therapy{% endblock %}
 
 {% block content %}
     <!-- banner area start -->
@@ -12,13 +12,16 @@
                     <div class="banner-content-one">
                         <div class="inner">
                             <h1 class="title-banner">
-                                Discover the Magic of <br> Learning at <span>New Leaf</span>
+                                Every Child Can <br> Find Their Voice at <span>New Leaf</span>
                                 <img src="{% static 'newleaf/assets/images/banner/title-shape-1.svg' %}" alt="banner">
                             </h1>
-                            <p class="disc">Welcome to New Leaf Special School where each day brings new opportunities for
-                                discovery and growth. Our vibrant community is dedicated.</p>
+                            <p class="disc">
+                                New Leaf Special School is a dedicated autism-friendly learning centre
+                                offering speech therapy, occupational therapy and individualised education —
+                                because every child deserves a way to be heard.
+                            </p>
                             <div class="banner-btn">
-                                <a href="{% url 'about' %}" class="rts-btn btn-primary border-radius">Explore Now</a>
+                                <a href="{% url 'about' %}" class="rts-btn btn-primary border-radius">Explore Our Programs</a>
                                 <div class="video-btn-area">
                                     <div class="vedio-icone">
                                         <a class="video-play-button play-video popup-video" href="https://www.youtube.com/watch?v=ezbJwaLmOeM">
@@ -28,7 +31,7 @@
                                             <a class="video-overlay-close">×</a>
                                         </div>
                                     </div>
-                                    <p class="intro">Watch Video</p>
+                                    <p class="intro">Watch Our Story</p>
                                 </div>
                             </div>
                         </div>
@@ -36,7 +39,7 @@
                 </div>
                 <div class="col-lg-6 order-change order-lg-2 order-sm-1 order-1">
                     <div class="banner-right-img">
-                        <img src="{% static 'newleaf/assets/images/banner/2.jpeg' %}" width="672" alt="banner">
+                        <img src="{% static 'newleaf/assets/images/banner/2.jpeg' %}" width="672" alt="Children learning at New Leaf Special School">
                     </div>
                 </div>
             </div>
@@ -51,8 +54,7 @@
             <div class="shape six" data-speed="0.04"><img src="{% static 'newleaf/assets/images/banner/shape/06.svg' %}" alt="shape_image"></div>
             <div class="shape seven" data-speed="0.04" data-revert="true"><img src="{% static 'newleaf/assets/images/banner/shape/07.svg' %}" alt="shape_image"></div>
         </div>
-        <div class="banner-bg-grid-shape">
-        </div>
+        <div class="banner-bg-grid-shape"></div>
     </section>
     <!-- banner area end -->
 
@@ -63,15 +65,19 @@
                 <div class="row align-items-center">
                     <div class="col-lg-6">
                         <div class="about-image">
-                            <img src="{% static 'newleaf/assets/images/banner/12.jpeg' %}" width="630" alt="">
+                            <img src="{% static 'newleaf/assets/images/banner/12.jpeg' %}" width="630" alt="Speech therapy session at New Leaf">
                         </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="about-content">
                             <div class="section-title-area">
                                 <p class="pre-title"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">About Us</p>
-                                <h2 class="section-title">Discover Our Mission for <br> New Leaf Special School Academy</h2>
-                                <p class="desc">Welcome to Sutdykids, where education meets inspiration, and every <br> child's journey is a story of growth and discovery.</p>
+                                <h2 class="section-title">A Supportive School for <br> Children on the Autism Spectrum</h2>
+                                <p class="desc">
+                                    New Leaf Special School was founded with one belief — that children with
+                                    autism and communication challenges can thrive when given the right
+                                    therapies, the right teachers, and a community that truly understands them.
+                                </p>
                             </div>
                             <ul class="about-wrapper">
                                 <li class="wrapper-list">
@@ -79,8 +85,11 @@
                                         <div class="icon"><img src="{% static 'newleaf/assets/images/icon/01.svg' %}" alt=""></div>
                                         <div class="content">
                                             <h4 class="title">Our Mission</h4>
-                                            <p class="desc">At New Leaf Special School our mission is to cultivate <br>
-                                                an environment where curiosity is sparked.</p>
+                                            <p class="desc">
+                                                To help every child with autism reach their fullest
+                                                potential through evidence-based speech and
+                                                occupational therapy and compassionate education.
+                                            </p>
                                         </div>
                                     </div>
                                 </li>
@@ -89,14 +98,17 @@
                                         <div class="icon"><img src="{% static 'newleaf/assets/images/icon/02.svg' %}" alt=""></div>
                                         <div class="content">
                                             <h4 class="title">Our Commitment</h4>
-                                            <p class="desc">As we embark on the journey of education <br>
-                                                together, we remain committed to providing.</p>
+                                            <p class="desc">
+                                                We work hand-in-hand with parents, therapists and
+                                                teachers to create individualised plans that
+                                                support communication, sensory needs and life skills.
+                                            </p>
                                         </div>
                                     </div>
                                 </li>
                             </ul>
                             <div class="about-btn-area">
-                                <a href="{% url 'about' %}" class="rts-btn btn-primary border-radius">About More</a>
+                                <a href="{% url 'about' %}" class="rts-btn btn-primary border-radius">Learn More About Us</a>
                             </div>
                         </div>
                     </div>
@@ -111,16 +123,20 @@
     </section>
     <!-- about area end -->
 
-    <!-- class area start -->
+    <!-- class / program stage area start -->
     <section class="rts-class-area">
         <div class="container">
             <div class="section-title-area text-center">
-                <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Classes</p>
-                <h2 class="section-title">Find Classes For Every Age</h2>
-                <p class="desc">Marked by significant growth and exploration as <br> toddlers transition from infancy</p>
+                <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Our Programs</p>
+                <h2 class="section-title">Therapy & Learning Stages</h2>
+                <p class="desc">
+                    Each child is placed in the program that best matches their developmental stage,<br>
+                    not just their age — because progress is personal.
+                </p>
             </div>
             <div class="section-inner">
                 <div class="row g-5">
+                    <!-- Stage 1 -->
                     <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="class-wrapper">
                             <div class="wrapper-inner">
@@ -128,14 +144,18 @@
                                     <img src="{% static 'newleaf/assets/images/icon/03.svg' %}" alt="">
                                 </div>
                                 <a href="#">
-                                    <h4 class="title">Toddler</h4>
+                                    <h4 class="title">Early Intervention</h4>
                                 </a>
-                                <p class="period">( 1 - 3 years)</p>
-                                <p class="desc">A toddler is a child typically between the ages of 1 and 3 years old.</p>
+                                <p class="period">( Ages 2 - 4 )</p>
+                                <p class="desc">
+                                    Focused on early communication, play-based speech therapy and building
+                                    the first social connections.
+                                </p>
                                 <div class="shape-icon"><img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt=""></div>
                             </div>
                         </div>
                     </div>
+                    <!-- Stage 2 -->
                     <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="class-wrapper two">
                             <div class="wrapper-inner">
@@ -143,14 +163,18 @@
                                     <img src="{% static 'newleaf/assets/images/icon/04.svg' %}" alt="">
                                 </div>
                                 <a href="#">
-                                    <h4 class="title">Preschool</h4>
+                                    <h4 class="title">Speech & Language</h4>
                                 </a>
-                                <p class="period">( 2 - 3 years)</p>
-                                <p class="desc">A toddler is a child typically between the ages of 1 and 3 years old.</p>
+                                <p class="period">( Ages 4 - 8 )</p>
+                                <p class="desc">
+                                    One-on-one speech therapy for non-verbal and minimally-verbal children,
+                                    AAC devices and social communication skills.
+                                </p>
                                 <div class="shape-icon"><img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt=""></div>
                             </div>
                         </div>
                     </div>
+                    <!-- Stage 3 -->
                     <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="class-wrapper three">
                             <div class="wrapper-inner">
@@ -158,14 +182,18 @@
                                     <img src="{% static 'newleaf/assets/images/icon/05.svg' %}" alt="">
                                 </div>
                                 <a href="#">
-                                    <h4 class="title">Kindergarden</h4>
+                                    <h4 class="title">Pre-Academic Skills</h4>
                                 </a>
-                                <p class="period">( 3 - 4 years)</p>
-                                <p class="desc">A toddler is a child typically between the ages of 1 and 3 years old.</p>
+                                <p class="period">( Ages 6 - 10 )</p>
+                                <p class="desc">
+                                    Reading readiness, numeracy, classroom routines and sensory-friendly
+                                    learning environments.
+                                </p>
                                 <div class="shape-icon"><img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt=""></div>
                             </div>
                         </div>
                     </div>
+                    <!-- Stage 4 -->
                     <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="class-wrapper four">
                             <div class="wrapper-inner">
@@ -173,10 +201,13 @@
                                     <img src="{% static 'newleaf/assets/images/icon/06.svg' %}" alt="">
                                 </div>
                                 <a href="#">
-                                    <h4 class="title">Pre-K Program</h4>
+                                    <h4 class="title">Life Skills & Independence</h4>
                                 </a>
-                                <p class="period">( 5 - 6 years)</p>
-                                <p class="desc">A toddler is a child typically between the ages of 1 and 3 years old.</p>
+                                <p class="period">( Ages 10 - 16 )</p>
+                                <p class="desc">
+                                    Daily living skills, vocational readiness, self-advocacy and
+                                    community participation.
+                                </p>
                                 <div class="shape-icon"><img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt=""></div>
                             </div>
                         </div>
@@ -187,13 +218,16 @@
     </section>
     <!-- class area end -->
 
-    <!-- course area start -->
+    <!-- courses / therapy services area start -->
     <section class="rts-course-area rts-shape-move section-bg">
         <div class="container">
             <div class="section-title-area text-center">
-                <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Courses</p>
-                <h2 class="section-title">Kids Courses at New Leaf Special School</h2>
-                <p class="desc">Discover the exciting and enriching courses tailored <br> for young minds at New Leaf Special School</p>
+                <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Therapies & Services</p>
+                <h2 class="section-title">Specialised Support at New Leaf</h2>
+                <p class="desc">
+                    Evidence-based therapies delivered by certified specialists,<br>
+                    tailored to each child's individual profile.
+                </p>
             </div>
             <div class="slider-inner">
                 <div class="swiper mySwiper-category-1 swiper-data" data-swiper='{
@@ -209,92 +243,84 @@
                                 "delay":"4000"
                             },
                             "breakpoints":{
-                            "0":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "320":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "480":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "768":{
-                                "slidesPerView":2,
-                                "spaceBetween":30},
-                            "840":{
-                                "slidesPerView":2,
-                                "spaceBetween":30},
-                            "1140":{
-                                "slidesPerView":3,
-                                "spaceBetween":30}
+                            "0":{"slidesPerView":1,"spaceBetween":30},
+                            "320":{"slidesPerView":1,"spaceBetween":30},
+                            "480":{"slidesPerView":1,"spaceBetween":30},
+                            "768":{"slidesPerView":2,"spaceBetween":30},
+                            "840":{"slidesPerView":2,"spaceBetween":30},
+                            "1140":{"slidesPerView":3,"spaceBetween":30}
                             }
                         }'>
                     <div class="swiper-wrapper">
-                        <!-- single swiper style -->
+                        <!-- Service 1 -->
                         <div class="swiper-slide">
                             <div class="course-wrapper">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/course/01.jpg' %}" alt="">
+                                        <img src="{% static 'newleaf/assets/images/course/01.jpg' %}" alt="Speech Therapy">
                                     </div>
                                     <div class="content">
                                         <a href="#">
-                                            <h4 class="title">Early Explorers (Ages 3-5)</h4>
+                                            <h4 class="title">Speech & Language Therapy</h4>
                                         </a>
-                                        <p class="desc">An introduction to colors, shapes, and basic artistic expressions.</p>
+                                        <p class="desc">
+                                            Individual sessions to build verbal communication, articulation
+                                            and alternative communication methods.
+                                        </p>
                                         <ul class="feature-wrapper">
-                                            <li class="wrapper-list">ABC Adventure</li>
-                                            <li class="wrapper-list">Little Scientists</li>
+                                            <li class="wrapper-list">Articulation</li>
+                                            <li class="wrapper-list">AAC Support</li>
                                         </ul>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-                        <!-- single swiper style -->
+                        <!-- Service 2 -->
                         <div class="swiper-slide">
                             <div class="course-wrapper two">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/course/02.jpg' %}" alt="">
+                                        <img src="{% static 'newleaf/assets/images/course/02.jpg' %}" alt="Occupational Therapy">
                                     </div>
                                     <div class="content">
                                         <a href="#">
-                                            <h4 class="title">Primary School (Ages 6-11)</h4>
+                                            <h4 class="title">Occupational Therapy</h4>
                                         </a>
-                                        <p class="desc">An introduction to colors, shapes, and basic artistic expressions.</p>
+                                        <p class="desc">
+                                            Sensory integration, fine-motor skills and daily-living
+                                            independence for children on the spectrum.
+                                        </p>
                                         <ul class="feature-wrapper">
-                                            <li class="wrapper-list">Math Mania</li>
-                                            <li class="wrapper-list">Science Safari</li>
+                                            <li class="wrapper-list">Sensory Integration</li>
+                                            <li class="wrapper-list">Fine Motor Skills</li>
                                         </ul>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-                        <!-- single swiper style -->
+                        <!-- Service 3 -->
                         <div class="swiper-slide">
                             <div class="course-wrapper three">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/course/03.jpg' %}" alt="">
+                                        <img src="{% static 'newleaf/assets/images/course/03.jpg' %}" alt="ABA Therapy">
                                     </div>
                                     <div class="content">
                                         <a href="#">
-                                            <h4 class="title">Middle School (Ages 12-14)</h4>
+                                            <h4 class="title">Behaviour & Social Skills</h4>
                                         </a>
-                                        <p class="desc">An introduction to colors, shapes, and basic artistic expressions.</p>
+                                        <p class="desc">
+                                            ABA-informed strategies to reduce challenging behaviour
+                                            and build meaningful social connections.
+                                        </p>
                                         <ul class="feature-wrapper">
-                                            <li class="wrapper-list">Coding</li>
-                                            <li class="wrapper-list">Robotics</li>
+                                            <li class="wrapper-list">ABA Strategies</li>
+                                            <li class="wrapper-list">Social Groups</li>
                                         </ul>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-                        <!-- single swiper style -->
-
                     </div>
                 </div>
                 <div class="swiper-paginations"></div>
@@ -308,13 +334,16 @@
     </section>
     <!-- course area end -->
 
-    <!-- category area start -->
+    <!-- category / focus areas start -->
     <section class="rts-category-area rts-section-gap">
         <div class="container">
             <div class="section-title-area text-center">
-                <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Category</p>
-                <h2 class="section-title">Popular class topics</h2>
-                <p class="desc">marked by significant growth and exploration as <br> toddlers transition from infancy</p>
+                <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Focus Areas</p>
+                <h2 class="section-title">What We Work On Together</h2>
+                <p class="desc">
+                    The core skills every child at New Leaf develops,<br>
+                    at their own pace and in their own way.
+                </p>
             </div>
             <div class="slider-inner">
                 <div class="swiper mySwiper-category-1 swiper-data" data-swiper='{
@@ -334,28 +363,15 @@
                             "delay":"4000"
                         },
                         "breakpoints":{
-                        "0":{
-                            "slidesPerView":1,
-                            "spaceBetween":30},
-                        "320":{
-                            "slidesPerView":1,
-                            "spaceBetween":80},
-                        "500":{
-                            "slidesPerView":2,
-                            "spaceBetween":80},
-                        "640":{
-                            "slidesPerView":2,
-                            "spaceBetween":80},
-                        "840":{
-                            "slidesPerView":3,
-                            "spaceBetween":80},
-                        "1140":{
-                            "slidesPerView":5,
-                            "spaceBetween":80}
+                        "0":{"slidesPerView":1,"spaceBetween":30},
+                        "320":{"slidesPerView":1,"spaceBetween":80},
+                        "500":{"slidesPerView":2,"spaceBetween":80},
+                        "640":{"slidesPerView":2,"spaceBetween":80},
+                        "840":{"slidesPerView":3,"spaceBetween":80},
+                        "1140":{"slidesPerView":5,"spaceBetween":80}
                         }
                     }'>
                     <div class="swiper-wrapper">
-                        <!-- single swiper style -->
                         <div class="swiper-slide">
                             <div class="category-wrapper">
                                 <div class="wrapper-inner">
@@ -366,12 +382,10 @@
                                     </div>
                                 </div>
                                 <div class="content">
-                                    <h5 class="title"><a href="#">Languages</a></h5>
+                                    <h5 class="title"><a href="#">Speech</a></h5>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-                        <!-- single swiper style -->
                         <div class="swiper-slide">
                             <div class="category-wrapper two">
                                 <div class="wrapper-inner">
@@ -382,12 +396,10 @@
                                     </div>
                                 </div>
                                 <div class="content">
-                                    <h5 class="title"><a href="#">Coding</a></h5>
+                                    <h5 class="title"><a href="#">Social Skills</a></h5>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-                        <!-- single swiper style -->
                         <div class="swiper-slide">
                             <div class="category-wrapper three">
                                 <div class="wrapper-inner">
@@ -398,12 +410,10 @@
                                     </div>
                                 </div>
                                 <div class="content">
-                                    <h5 class="title"><a href="#">Math</a></h5>
+                                    <h5 class="title"><a href="#">Sensory Play</a></h5>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-                        <!-- single swiper style -->
                         <div class="swiper-slide">
                             <div class="category-wrapper four">
                                 <div class="wrapper-inner">
@@ -414,12 +424,10 @@
                                     </div>
                                 </div>
                                 <div class="content">
-                                    <h5 class="title"><a href="#">Music</a></h5>
+                                    <h5 class="title"><a href="#">Life Skills</a></h5>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-                        <!-- single swiper style -->
                         <div class="swiper-slide">
                             <div class="category-wrapper five">
                                 <div class="wrapper-inner">
@@ -430,11 +438,10 @@
                                     </div>
                                 </div>
                                 <div class="content">
-                                    <h5 class="title"><a href="#">Writing</a></h5>
+                                    <h5 class="title"><a href="#">Academics</a></h5>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
                     </div>
                 </div>
                 <div class="swiper-btn swiper-button-next">
@@ -457,13 +464,16 @@
     </section>
     <!-- category area end -->
 
-    <!-- course area start -->
+    <!-- popular classes / individual therapy sessions start -->
     <section class="rts-course-area style-2">
         <div class="container">
             <div class="section-title-area text-center">
-                <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Classes</p>
-                <h2 class="section-title">Popular Classes</h2>
-                <p class="desc">Marked by significant growth and exploration <br> as toddlers transition from infancy</p>
+                <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Featured Sessions</p>
+                <h2 class="section-title">Popular Therapy Sessions</h2>
+                <p class="desc">
+                    Small-group and one-on-one sessions designed<br>
+                    for children on the autism spectrum.
+                </p>
             </div>
             <div class="slider-inner">
                 <div class="swiper mySwiper-category-1 swiper-data" data-swiper='{
@@ -479,31 +489,17 @@
                                 "delay":"4500"
                             },
                             "breakpoints":{
-                            "0":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "320":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "480":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "640":{
-                                "slidesPerView":2,
-                                "spaceBetween":30},
-                            "768":{
-                                "slidesPerView":2,
-                                "spaceBetween":30},
-                            "991":{
-                                "slidesPerView":3,
-                                "spaceBetween":30},
-                            "1200":{
-                                "slidesPerView":4,
-                                "spaceBetween":30}
+                            "0":{"slidesPerView":1,"spaceBetween":30},
+                            "320":{"slidesPerView":1,"spaceBetween":30},
+                            "480":{"slidesPerView":1,"spaceBetween":30},
+                            "640":{"slidesPerView":2,"spaceBetween":30},
+                            "768":{"slidesPerView":2,"spaceBetween":30},
+                            "991":{"slidesPerView":3,"spaceBetween":30},
+                            "1200":{"slidesPerView":4,"spaceBetween":30}
                             }
                         }'>
                     <div class="swiper-wrapper">
-                        <!-- single swiper style -->
+                        <!-- Session 1 -->
                         <div class="swiper-slide">
                             <div class="course-wrapper-style-2">
                                 <div class="wrapper-inner bg-one">
@@ -514,20 +510,16 @@
                                     <div class="content">
                                         <ul class="meta-wrapper">
                                             <li class="wrapper-list">
-                                                <div class="icon">
-                                                    <img src="{% static 'newleaf/assets/images/icon/12.svg' %}" alt="">
-                                                </div>
+                                                <div class="icon"><img src="{% static 'newleaf/assets/images/icon/12.svg' %}" alt=""></div>
                                                 <p class="desc">Ages 3-8</p>
                                             </li>
                                             <li class="wrapper-list">
-                                                <div class="icon">
-                                                    <img src="{% static 'newleaf/assets/images/icon/13.svg' %}" alt="">
-                                                </div>
-                                                <p class="desc">50 Min</p>
+                                                <div class="icon"><img src="{% static 'newleaf/assets/images/icon/13.svg' %}" alt=""></div>
+                                                <p class="desc">45 Min</p>
                                             </li>
                                         </ul>
                                         <a href="#">
-                                            <h5 class="title">Little Adventurers Travel the World Together! (Ages 7-9)</h5>
+                                            <h5 class="title">One-on-One Speech & Language Therapy</h5>
                                         </a>
                                         <div class="review-area">
                                             <ul class="star-rating-area">
@@ -535,25 +527,24 @@
                                                 <li><i class="fa-sharp fa-solid fa-star"></i></li>
                                                 <li><i class="fa-sharp fa-solid fa-star"></i></li>
                                                 <li><i class="fa-sharp fa-solid fa-star"></i></li>
-                                                <li><i class="fa-regular fa-star"></i></li>
+                                                <li><i class="fa-sharp fa-solid fa-star"></i></li>
                                             </ul>
-                                            <p class="desc">4.5 (124)</p>
+                                            <p class="desc">5.0 (48 reviews)</p>
                                         </div>
                                         <div class="bottom-wrapper">
                                             <div class="author-area">
                                                 <div class="autor-image">
                                                     <img src="{% static 'newleaf/assets/images/course/author-01.png' %}" width="40" alt="">
                                                 </div>
-                                                <p class="author-name">Maria Sofa</p>
+                                                <p class="author-name">Ms. Ayesha Rahman</p>
                                             </div>
-                                            <h5 class="price">$15.00</h5>
+                                            <h5 class="price">$30.00</h5>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-                        <!-- single swiper style -->
+                        <!-- Session 2 -->
                         <div class="swiper-slide">
                             <div class="course-wrapper-style-2">
                                 <div class="wrapper-inner bg-four">
@@ -564,21 +555,16 @@
                                     <div class="content">
                                         <ul class="meta-wrapper">
                                             <li class="wrapper-list">
-                                                <div class="icon">
-                                                    <img src="{% static 'newleaf/assets/images/icon/12.svg' %}" alt="">
-                                                </div>
-                                                <p class="desc">Ages 3-8</p>
+                                                <div class="icon"><img src="{% static 'newleaf/assets/images/icon/12.svg' %}" alt=""></div>
+                                                <p class="desc">Ages 4-9</p>
                                             </li>
                                             <li class="wrapper-list">
-                                                <div class="icon">
-                                                    <img src="{% static 'newleaf/assets/images/icon/13.svg' %}" alt="">
-                                                </div>
-                                                <p class="desc">50 Min</p>
+                                                <div class="icon"><img src="{% static 'newleaf/assets/images/icon/13.svg' %}" alt=""></div>
+                                                <p class="desc">45 Min</p>
                                             </li>
                                         </ul>
                                         <a href="#">
-                                            <h5 class="title">Weekly English Language
-                                                Arts Club (Age 9-13)</h5>
+                                            <h5 class="title">Sensory Integration & Occupational Therapy</h5>
                                         </a>
                                         <div class="review-area">
                                             <ul class="star-rating-area">
@@ -586,25 +572,24 @@
                                                 <li><i class="fa-sharp fa-solid fa-star"></i></li>
                                                 <li><i class="fa-sharp fa-solid fa-star"></i></li>
                                                 <li><i class="fa-sharp fa-solid fa-star"></i></li>
-                                                <li><i class="fa-regular fa-star"></i></li>
+                                                <li><i class="fa-sharp fa-solid fa-star"></i></li>
                                             </ul>
-                                            <p class="desc">4.5 (90)</p>
+                                            <p class="desc">4.9 (36 reviews)</p>
                                         </div>
                                         <div class="bottom-wrapper">
                                             <div class="author-area">
                                                 <div class="autor-image">
                                                     <img src="{% static 'newleaf/assets/images/course/author-02.png' %}" width="40" alt="">
                                                 </div>
-                                                <p class="author-name">Arya Stark</p>
+                                                <p class="author-name">Ms. Priya Nair</p>
                                             </div>
-                                            <h5 class="price">$10.00</h5>
+                                            <h5 class="price">$35.00</h5>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-                        <!-- single swiper style -->
+                        <!-- Session 3 -->
                         <div class="swiper-slide">
                             <div class="course-wrapper-style-2">
                                 <div class="wrapper-inner bg-two">
@@ -615,21 +600,16 @@
                                     <div class="content">
                                         <ul class="meta-wrapper">
                                             <li class="wrapper-list">
-                                                <div class="icon">
-                                                    <img src="{% static 'newleaf/assets/images/icon/12.svg' %}" alt="">
-                                                </div>
-                                                <p class="desc">Ages 3-8</p>
+                                                <div class="icon"><img src="{% static 'newleaf/assets/images/icon/12.svg' %}" alt=""></div>
+                                                <p class="desc">Ages 5-10</p>
                                             </li>
                                             <li class="wrapper-list">
-                                                <div class="icon">
-                                                    <img src="{% static 'newleaf/assets/images/icon/13.svg' %}" alt="">
-                                                </div>
-                                                <p class="desc">50 Min</p>
+                                                <div class="icon"><img src="{% static 'newleaf/assets/images/icon/13.svg' %}" alt=""></div>
+                                                <p class="desc">60 Min</p>
                                             </li>
                                         </ul>
                                         <a href="#">
-                                            <h5 class="title">Dragon, Monster & Magical
-                                                Creature Drawing Club</h5>
+                                            <h5 class="title">Social Skills Group (4-6 Children)</h5>
                                         </a>
                                         <div class="review-area">
                                             <ul class="star-rating-area">
@@ -639,23 +619,22 @@
                                                 <li><i class="fa-sharp fa-solid fa-star"></i></li>
                                                 <li><i class="fa-regular fa-star"></i></li>
                                             </ul>
-                                            <p class="desc">4.5 (88)</p>
+                                            <p class="desc">4.8 (27 reviews)</p>
                                         </div>
                                         <div class="bottom-wrapper">
                                             <div class="author-area">
                                                 <div class="autor-image">
                                                     <img src="{% static 'newleaf/assets/images/course/author-03.png' %}" width="40" alt="">
                                                 </div>
-                                                <p class="author-name">Rosabell</p>
+                                                <p class="author-name">Mr. Daniel Osei</p>
                                             </div>
-                                            <h5 class="price">$16.00</h5>
+                                            <h5 class="price">$20.00</h5>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-                        <!-- single swiper style -->
+                        <!-- Session 4 -->
                         <div class="swiper-slide">
                             <div class="course-wrapper-style-2">
                                 <div class="wrapper-inner bg-three">
@@ -666,22 +645,16 @@
                                     <div class="content">
                                         <ul class="meta-wrapper">
                                             <li class="wrapper-list">
-                                                <div class="icon">
-                                                    <img src="{% static 'newleaf/assets/images/icon/12.svg' %}" alt="">
-                                                </div>
-                                                <p class="desc">Ages 3-8</p>
+                                                <div class="icon"><img src="{% static 'newleaf/assets/images/icon/12.svg' %}" alt=""></div>
+                                                <p class="desc">Ages 10-16</p>
                                             </li>
                                             <li class="wrapper-list">
-                                                <div class="icon">
-                                                    <img src="{% static 'newleaf/assets/images/icon/13.svg' %}" alt="">
-                                                </div>
-                                                <p class="desc">50 Min</p>
+                                                <div class="icon"><img src="{% static 'newleaf/assets/images/icon/13.svg' %}" alt=""></div>
+                                                <p class="desc">60 Min</p>
                                             </li>
                                         </ul>
                                         <a href="#">
-
-                                            <h5 class="title">Bloxburg 1 on 1 Class Learn
-                                                to Build or Improve</h5>
+                                            <h5 class="title">Daily Living & Independence Coaching</h5>
                                         </a>
                                         <div class="review-area">
                                             <ul class="star-rating-area">
@@ -691,23 +664,21 @@
                                                 <li><i class="fa-sharp fa-solid fa-star"></i></li>
                                                 <li><i class="fa-regular fa-star"></i></li>
                                             </ul>
-                                            <p class="desc">4.5 (44)</p>
+                                            <p class="desc">4.7 (19 reviews)</p>
                                         </div>
                                         <div class="bottom-wrapper">
                                             <div class="author-area">
                                                 <div class="autor-image">
                                                     <img src="{% static 'newleaf/assets/images/course/author-04.png' %}" width="40" alt="">
                                                 </div>
-                                                <p class="author-name">Morgan Jofs</p>
+                                                <p class="author-name">Ms. Farah Khan</p>
                                             </div>
-                                            <h5 class="price">$35.00</h5>
+                                            <h5 class="price">$25.00</h5>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-
                     </div>
                 </div>
                 <div class="swiper-btn swiper-button-next2">
@@ -729,13 +700,16 @@
     </section>
     <!-- course area end -->
 
-    <!-- course area start -->
+    <!-- team / specialists area start -->
     <section class="rts-team-area section-bg">
         <div class="container">
             <div class="section-title-area text-center">
-                <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Teacher</p>
-                <h2 class="section-title">Our Expert Teacher</h2>
-                <p class="desc">we take pride in our team of dedicated and expert <br> teachers who play a pivotal role in shaping.</p>
+                <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Our Team</p>
+                <h2 class="section-title">Meet Our Certified Specialists</h2>
+                <p class="desc">
+                    Speech therapists, occupational therapists and special educators<br>
+                    who have dedicated their careers to children on the autism spectrum.
+                </p>
             </div>
             <div class="slider-inner">
                 <div class="swiper mySwiper-category-1 swiper-data" data-swiper='{
@@ -751,33 +725,21 @@
                                 "delay":"4000"
                             },
                             "breakpoints":{
-                            "0":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "320":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "480":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "640":{
-                                "slidesPerView":2,
-                                "spaceBetween":30},
-                            "840":{
-                                "slidesPerView":2,
-                                "spaceBetween":30},
-                            "1140":{
-                                "slidesPerView":3,
-                                "spaceBetween":30}
+                            "0":{"slidesPerView":1,"spaceBetween":30},
+                            "320":{"slidesPerView":1,"spaceBetween":30},
+                            "480":{"slidesPerView":1,"spaceBetween":30},
+                            "640":{"slidesPerView":2,"spaceBetween":30},
+                            "840":{"slidesPerView":2,"spaceBetween":30},
+                            "1140":{"slidesPerView":3,"spaceBetween":30}
                             }
                         }'>
                     <div class="swiper-wrapper">
-                        <!-- single swiper style -->
+                        <!-- Teacher 1 -->
                         <div class="swiper-slide">
                             <div class="team-wrapper">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/instructor/01.jpg' %}" alt="">
+                                        <img src="{% static 'newleaf/assets/images/instructor/01.jpg' %}" alt="Lead Speech Therapist">
                                         <ul class="social-area">
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
@@ -787,17 +749,17 @@
                                     </div>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">Eleanor Alice</a></h4>
+                                    <h4 class="title"><a href="#">Ms. Ayesha Rahman</a></h4>
+                                    <p class="desig">Lead Speech-Language Therapist</p>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-                        <!-- single swiper style -->
+                        <!-- Teacher 2 -->
                         <div class="swiper-slide">
                             <div class="team-wrapper">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/instructor/02.jpg' %}" alt="">
+                                        <img src="{% static 'newleaf/assets/images/instructor/02.jpg' %}" alt="Occupational Therapist">
                                         <ul class="social-area">
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
@@ -807,17 +769,17 @@
                                     </div>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">Isabella Jane</a></h4>
+                                    <h4 class="title"><a href="#">Ms. Priya Nair</a></h4>
+                                    <p class="desig">Occupational Therapist</p>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
-                        <!-- single swiper style -->
+                        <!-- Teacher 3 -->
                         <div class="swiper-slide">
                             <div class="team-wrapper">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/instructor/03.jpg' %}" alt="">
+                                        <img src="{% static 'newleaf/assets/images/instructor/03.jpg' %}" alt="Special Educator">
                                         <ul class="social-area">
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
@@ -827,11 +789,11 @@
                                     </div>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">Catherine Avery</a></h4>
+                                    <h4 class="title"><a href="#">Ms. Farah Khan</a></h4>
+                                    <p class="desig">Special Educator & Life-Skills Coach</p>
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
                     </div>
                 </div>
                 <div class="swiper-pagination3"></div>
@@ -839,32 +801,36 @@
             <img class="banner-bg-shape-3" src="{% static 'newleaf/assets/images/banner/banner-bg-2.png' %}" alt="">
         </div>
     </section>
-    <!-- course area end -->
+    <!-- team area end -->
 
-    <!-- event area start -->
+    <!-- event / awareness days start -->
     <section class="rts-event-area rts-section-gapTop">
         <div class="container">
             <div class="section-title-area text-center">
-                <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Event</p>
-                <h2 class="section-title">Upcoming Events</h2>
-                <p class="desc">We are thrilled to announce our upcoming event, <br> Explorer's Day a celebration of knowledge</p>
+                <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Events</p>
+                <h2 class="section-title">Upcoming Awareness & Parent Events</h2>
+                <p class="desc">
+                    Join our workshops, open days and awareness events —<br>
+                    a chance to meet our team and other families.
+                </p>
             </div>
             <div class="section-inner">
                 <div class="row g-5">
+                    <!-- Event 1 -->
                     <div class="col-lg-6">
                         <div class="event-wrapper">
                             <div class="wrapper-inner bg-one">
                                 <div class="date">
-                                    <span>29</span>
-                                    January
+                                    <span>02</span>
+                                    April
                                     <img src="{% static 'newleaf/assets/images/events/01.png' %}" width="132" alt="" class="shape">
                                 </div>
                                 <div class="content">
                                     <a href="#">
-                                        <h4 class="title">Annual Cultural Programme</h4>
+                                        <h4 class="title">World Autism Awareness Day — Open House</h4>
                                         <ul class="meta-wrapper">
-                                            <li><i class="fa-regular fa-clock"></i>9:00 Am - 12:00 Pm</li>
-                                            <li><i class="fa-light fa-location-dot"></i>55 Clark St, Brooklyn, NY 11201, USA</li>
+                                            <li><i class="fa-regular fa-clock"></i>10:00 Am - 2:00 Pm</li>
+                                            <li><i class="fa-light fa-location-dot"></i>New Leaf Special School Campus</li>
                                         </ul>
                                     </a>
                                 </div>
@@ -872,63 +838,66 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Event 2 -->
                     <div class="col-lg-6">
                         <div class="event-wrapper two">
                             <div class="wrapper-inner bg-four">
                                 <div class="date">
-                                    <span>05</span>
-                                    March
+                                    <span>15</span>
+                                    May
                                     <img src="{% static 'newleaf/assets/images/events/01.png' %}" width="132" alt="" class="shape">
                                 </div>
                                 <div class="content">
                                     <a href="#">
-                                        <h4 class="title">A World of Stories Awaits</h4>
+                                        <h4 class="title">Parent Workshop: Supporting Speech at Home</h4>
                                     </a>
                                     <ul class="meta-wrapper">
-                                        <li><i class="fa-regular fa-clock"></i>9:00 Am - 12:00 Pm</li>
-                                        <li><i class="fa-light fa-location-dot"></i>55 Clark St, Brooklyn, NY 11201, USA</li>
+                                        <li><i class="fa-regular fa-clock"></i>11:00 Am - 1:00 Pm</li>
+                                        <li><i class="fa-light fa-location-dot"></i>New Leaf Parent Resource Centre</li>
                                     </ul>
                                 </div>
                                 <div class="shape-icon"><img src="{% static 'newleaf/assets/images/events/event-blink.svg' %}" alt=""></div>
                             </div>
                         </div>
                     </div>
+                    <!-- Event 3 -->
                     <div class="col-lg-6">
                         <div class="event-wrapper three">
                             <div class="wrapper-inner bg-two">
                                 <div class="date">
-                                    <span>11</span>
-                                    March
+                                    <span>22</span>
+                                    June
                                     <img src="{% static 'newleaf/assets/images/events/01.png' %}" width="132" alt="" class="shape">
                                 </div>
                                 <div class="content">
                                     <a href="#">
-                                        <h4 class="title">World Drawing Day</h4>
+                                        <h4 class="title">Sensory-Friendly Sports Day</h4>
                                     </a>
                                     <ul class="meta-wrapper">
                                         <li><i class="fa-regular fa-clock"></i>9:00 Am - 12:00 Pm</li>
-                                        <li><i class="fa-light fa-location-dot"></i>55 Clark St, Brooklyn, NY 11201, USA</li>
+                                        <li><i class="fa-light fa-location-dot"></i>New Leaf Outdoor Field</li>
                                     </ul>
                                 </div>
                                 <div class="shape-icon"><img src="{% static 'newleaf/assets/images/events/event-blink.svg' %}" alt=""></div>
                             </div>
                         </div>
                     </div>
+                    <!-- Event 4 -->
                     <div class="col-lg-6">
                         <div class="event-wrapper four">
                             <div class="wrapper-inner bg-three">
                                 <div class="date">
-                                    <span>19</span>
-                                    April
+                                    <span>18</span>
+                                    July
                                     <img src="{% static 'newleaf/assets/images/events/01.png' %}" width="132" alt="" class="shape">
                                 </div>
                                 <div class="content">
                                     <a href="#">
-                                        <h4 class="title">World Kids Day</h4>
+                                        <h4 class="title">Annual Family Fun Fair & Awareness Walk</h4>
                                     </a>
                                     <ul class="meta-wrapper">
-                                        <li><i class="fa-regular fa-clock"></i>9:00 Am - 12:00 Pm</li>
-                                        <li><i class="fa-light fa-location-dot"></i>55 Clark St, Brooklyn, NY 11201, USA</li>
+                                        <li><i class="fa-regular fa-clock"></i>3:00 Pm - 6:00 Pm</li>
+                                        <li><i class="fa-light fa-location-dot"></i>City Park, Main Lawn</li>
                                     </ul>
                                 </div>
                                 <div class="shape-icon"><img src="{% static 'newleaf/assets/images/events/event-blink.svg' %}" alt=""></div>
@@ -948,62 +917,36 @@
                                     "delay":"4000"
                                 },
                                 "breakpoints":{
-                                "0":{
-                                    "slidesPerView":2,
-                                    "spaceBetween":30},
-                                "320":{
-                                    "slidesPerView":2,
-                                    "spaceBetween":30},
-                                "480":{
-                                    "slidesPerView":3,
-                                    "spaceBetween":30},
-                                "640":{
-                                    "slidesPerView":5,
-                                    "spaceBetween":30},
-                                "840":{
-                                    "slidesPerView":7,
-                                    "spaceBetween":30},
-                                "1140":{
-                                    "slidesPerView":7,
-                                    "spaceBetween":30}
+                                "0":{"slidesPerView":2,"spaceBetween":30},
+                                "320":{"slidesPerView":2,"spaceBetween":30},
+                                "480":{"slidesPerView":3,"spaceBetween":30},
+                                "640":{"slidesPerView":5,"spaceBetween":30},
+                                "840":{"slidesPerView":7,"spaceBetween":30},
+                                "1140":{"slidesPerView":7,"spaceBetween":30}
                                 }
                             }'>
                         <div class="swiper-wrapper">
-                            <!-- single swiper style -->
                             <div class="swiper-slide">
                                 <div class="image"><a href="#"><img src="{% static 'newleaf/assets/images/brand/01.svg' %}" alt=""></a></div>
                             </div>
-                            <!-- single swiper style -->
-                            <!-- single swiper style -->
                             <div class="swiper-slide">
                                 <div class="image"><a href="#"><img src="{% static 'newleaf/assets/images/brand/02.svg' %}" alt=""></a></div>
                             </div>
-                            <!-- single swiper style -->
-                            <!-- single swiper style -->
                             <div class="swiper-slide">
                                 <div class="image"><a href="#"><img src="{% static 'newleaf/assets/images/brand/03.svg' %}" alt=""></a></div>
                             </div>
-                            <!-- single swiper style -->
-                            <!-- single swiper style -->
                             <div class="swiper-slide">
                                 <div class="image"><a href="#"><img src="{% static 'newleaf/assets/images/brand/04.svg' %}" alt=""></a></div>
                             </div>
-                            <!-- single swiper style -->
-                            <!-- single swiper style -->
                             <div class="swiper-slide">
                                 <div class="image"><a href="#"><img src="{% static 'newleaf/assets/images/brand/05.svg' %}" alt=""></a></div>
                             </div>
-                            <!-- single swiper style -->
-                            <!-- single swiper style -->
                             <div class="swiper-slide">
                                 <div class="image"><a href="#"><img src="{% static 'newleaf/assets/images/brand/06.svg' %}" alt=""></a></div>
                             </div>
-                            <!-- single swiper style -->
-                            <!-- single swiper style -->
                             <div class="swiper-slide">
                                 <div class="image"><a href="#"><img src="{% static 'newleaf/assets/images/brand/02.svg' %}" alt=""></a></div>
                             </div>
-                            <!-- single swiper style -->
                         </div>
                     </div>
                 </div>
@@ -1012,13 +955,16 @@
     </section>
     <!-- event area end -->
 
-    <!-- testimonials area start -->
+    <!-- testimonials start -->
     <section class="rts-testimonials-area section-bg">
         <div class="container">
             <div class="section-title-area text-center">
                 <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Testimonials</p>
-                <h2 class="section-title">What Parents Say About Us</h2>
-                <p class="desc">The success and happiness of our students are at the heart <br> of everything we do. But don't just take our word</p>
+                <h2 class="section-title">What Parents Say About New Leaf</h2>
+                <p class="desc">
+                    Real words from parents whose children have found their voice<br>
+                    at New Leaf Special School.
+                </p>
             </div>
             <div class="slider-inner">
                 <div class="swiper mySwiper-category-1 swiper-data" data-swiper='{
@@ -1034,41 +980,32 @@
                                 "delay":"4000"
                             },
                             "breakpoints":{
-                            "0":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "320":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "480":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "640":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "840":{
-                                "slidesPerView":1,
-                                "spaceBetween":30},
-                            "1140":{
-                                "slidesPerView":1,
-                                "spaceBetween":30}
+                            "0":{"slidesPerView":1,"spaceBetween":30},
+                            "320":{"slidesPerView":1,"spaceBetween":30},
+                            "480":{"slidesPerView":1,"spaceBetween":30},
+                            "640":{"slidesPerView":1,"spaceBetween":30},
+                            "840":{"slidesPerView":1,"spaceBetween":30},
+                            "1140":{"slidesPerView":1,"spaceBetween":30}
                             }
                         }'>
                     <div class="swiper-wrapper">
-                        <!-- single swiper style -->
                         <div class="swiper-slide">
                             <div class="testimonials-wrapper">
                                 <div class="wrapper-inner">
                                     <div class="content">
-                                        <h4 class="author">David John</h4>
-                                        <p class="desig">Artist and Instructor</p>
-                                        <p class="desc">I would highly recommend Michael Richard to anyone interested the subject matter. It has provided me with invaluable knowledge & a newfound passion topic.</p>
+                                        <h4 class="author">Sarah Ahmed</h4>
+                                        <p class="desig">Mother of a 5-year-old with autism</p>
+                                        <p class="desc">
+                                            When my son joined New Leaf he was completely non-verbal. After eight months
+                                            of speech therapy here he called me "Mumma" for the first time. I cried for an
+                                            hour. This school changed our lives.
+                                        </p>
                                         <ul class="star-rating-area">
                                             <li><a href="#"><i class="fa-sharp fa-solid fa-star"></i></a></li>
                                             <li><a href="#"><i class="fa-sharp fa-solid fa-star"></i></a></li>
                                             <li><a href="#"><i class="fa-sharp fa-solid fa-star"></i></a></li>
                                             <li><a href="#"><i class="fa-sharp fa-solid fa-star"></i></a></li>
-                                            <li><a href="#"><i class="fa-light fa-star"></i></a></li>
+                                            <li><a href="#"><i class="fa-sharp fa-solid fa-star"></i></a></li>
                                         </ul>
                                     </div>
                                     <div class="testimonials-shape-image">
@@ -1079,7 +1016,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- single swiper style -->
                     </div>
                 </div>
                 <div class="swiper-btn swiper-button-next3">
@@ -1100,6 +1036,6 @@
         </div>
         <img class="banner-bg-shape-3" src="{% static 'newleaf/assets/images/banner/banner-bg-2.png' %}" alt="">
     </section>
-    <!-- testimonials area end -->
+    <!-- testimonials end -->
 
 {% endblock %}
