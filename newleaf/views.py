@@ -6,7 +6,15 @@ def coming_soon(request):
     return render(request, 'newleaf/coming_soon.html')
 
 def home(request):
-    return render(request, 'newleaf/home_one.html')
+    context = {
+        # Future: populate from admin-managed PromoBanner model.
+        "promo_banner": {
+            "enabled": True,
+            "image": "newleaf/assets/images/banner/adminision.jpeg",
+            "alt": "New Leaf Special School admission announcement",
+        }
+    }
+    return render(request, 'newleaf/home_one.html', context)
 
 def about(request):
     return render(request, 'newleaf/about.html')

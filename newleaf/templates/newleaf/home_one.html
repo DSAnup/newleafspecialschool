@@ -4,6 +4,20 @@
 {% block title %}New Leaf Special School | Autism & Speech Therapy{% endblock %}
 
 {% block content %}
+    {% if promo_banner.enabled %}
+    <div class="modal fade nl-promo-modal" id="nlPromoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <button type="button" class="nl-promo-close" data-bs-dismiss="modal" aria-label="Close banner">
+                    <i class="fa-sharp fa-regular fa-xmark"></i>
+                </button>
+                <div class="nl-promo-media">
+                    <img src="{% static promo_banner.image %}" alt="{{ promo_banner.alt }}" class="nl-promo-image" loading="eager">
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
     <!-- banner area start -->
     <section class="banner-area-one rts-shape-move">
         <div class="container">
@@ -257,7 +271,7 @@
                             <div class="course-wrapper">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/course/01.jpg' %}" alt="Speech Therapy">
+                                        <img src="{% static 'newleaf/assets/images/therapy/1.jpeg' %}" alt="Speech Therapy">
                                     </div>
                                     <div class="content">
                                         <a href="#">
@@ -280,7 +294,7 @@
                             <div class="course-wrapper two">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/course/02.jpg' %}" alt="Occupational Therapy">
+                                        <img src="{% static 'newleaf/assets/images/therapy/2.jpeg' %}" alt="Occupational Therapy">
                                     </div>
                                     <div class="content">
                                         <a href="#">
@@ -303,7 +317,7 @@
                             <div class="course-wrapper three">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/course/03.jpg' %}" alt="ABA Therapy">
+                                        <img src="{% static 'newleaf/assets/images/therapy/3.jpeg' %}" alt="ABA Therapy">
                                     </div>
                                     <div class="content">
                                         <a href="#">
@@ -1038,4 +1052,119 @@
     </section>
     <!-- testimonials end -->
 
+{% endblock %}
+
+{% block extra_css %}
+{% if promo_banner.enabled %}
+<style>
+  .nl-promo-modal { --nl-promo-w: min(920px, calc(100vw - 2rem)); }
+  .nl-promo-modal .modal-dialog { width: var(--nl-promo-w); max-width: min(920px, calc(100vw - 2rem)); margin: 1rem auto; }
+  .nl-promo-modal .modal-content { border: 0; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 24px 70px rgba(17, 34, 28, 0.28); }
+  .nl-promo-close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.94); color: #1f3b2f; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,.12); transition: transform .2s ease, background-color .2s ease; }
+  .nl-promo-close:hover { transform: scale(1.04); background: #fff; }
+  .nl-promo-media { background: transparent; line-height: 0; }
+  .nl-promo-image { display: block; width: 100%; height: auto; }
+  @media (max-width: 767px) {
+    .nl-promo-modal { --nl-promo-w: calc(100vw - 1rem); }
+    .nl-promo-modal .modal-dialog { max-width: calc(100vw - 1rem); margin: .5rem auto; }
+    .nl-promo-close { top: 10px; right: 10px; width: 40px; height: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .nl-promo-close { transition: none; } }
+</style>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+{% if promo_banner.enabled %}
+<script>
+  (function () {
+    var modalEl = document.getElementById('nlPromoModal');
+    if (!modalEl) return;
+
+    var key = 'nl_promo_seen_{{ promo_banner.image|slugify }}';
+    try {
+      if (window.sessionStorage.getItem(key) === '1') return;
+    } catch (e) {}
+
+    function markSeen() {
+      try { window.sessionStorage.setItem(key, '1'); } catch (e) {}
+    }
+
+    var img = modalEl.querySelector('.nl-promo-image');
+
+    // Size the dialog to the image's real aspect ratio so the image fills it
+    // edge-to-edge (no letterbox bands) while staying inside the viewport.
+    function sizeModal() {
+      if (!img || !img.naturalWidth || !img.naturalHeight) return;
+      var pad = window.innerWidth < 768 ? 16 : 32;
+      var maxW = Math.min(920, window.innerWidth - pad);
+      var maxH = window.innerHeight - pad;
+      var scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
+      var width = Math.max(1, Math.round(img.naturalWidth * scale));
+      modalEl.style.setProperty('--nl-promo-w', width + 'px');
+    }
+
+    // Fallback used only if the Bootstrap bundle failed to load.
+    function showFallback() {
+      var backdrop = document.createElement('div');
+      backdrop.className = 'modal-backdrop fade show';
+      var closed = false;
+
+      function hide() {
+        if (closed) return;
+        closed = true;
+        modalEl.classList.remove('show');
+        modalEl.style.display = 'none';
+        modalEl.removeAttribute('aria-modal');
+        modalEl.setAttribute('aria-hidden', 'true');
+        if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+        document.body.classList.remove('modal-open');
+        document.body.style.overflow = '';
+        markSeen();
+      }
+
+      modalEl.classList.add('show');
+      modalEl.style.display = 'block';
+      modalEl.setAttribute('aria-modal', 'true');
+      modalEl.removeAttribute('aria-hidden');
+      document.body.appendChild(backdrop);
+      document.body.classList.add('modal-open');
+      document.body.style.overflow = 'hidden';
+
+      var closeBtn = modalEl.querySelector('[data-bs-dismiss="modal"]');
+      if (closeBtn) closeBtn.addEventListener('click', hide);
+      backdrop.addEventListener('click', hide);
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' || event.key === 'Esc') hide();
+      });
+    }
+
+    function show() {
+      try {
+        sizeModal();
+        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+          bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        } else {
+          showFallback();
+        }
+      } catch (e) { console.error('promo modal failed:', e); }
+    }
+
+    modalEl.addEventListener('hidden.bs.modal', markSeen);
+
+    // Re-fit if the image was still loading or the viewport changes.
+    if (img && !img.complete) {
+      img.addEventListener('load', sizeModal, { once: true });
+    }
+    window.addEventListener('resize', sizeModal);
+    window.addEventListener('orientationchange', sizeModal);
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', show, { once: true });
+    } else {
+      show();
+    }
+  })();
+</script>
+{% endif %}
 {% endblock %}

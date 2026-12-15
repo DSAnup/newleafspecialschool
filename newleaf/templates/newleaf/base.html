@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
     {% include "newleaf/partials/head.html" %}
+    {% block extra_css %}{% endblock %}
 </head>
 <body>
 
@@ -19,5 +20,6 @@
     {% include "newleaf/partials/sidebar-mobile.html" %}
 
     {% include "newleaf/partials/scripts.html" %}
+    {% block extra_js %}{% endblock %}
 </body>
 </html>
