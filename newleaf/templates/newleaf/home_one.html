@@ -233,11 +233,11 @@
     <!-- class area end -->
 
     <!-- courses / therapy services area start -->
-    <section class="rts-course-area rts-shape-move section-bg">
+    <section class="rts-course-area nl-services-area rts-shape-move section-bg" id="therapies" aria-labelledby="therapies-title">
         <div class="container">
             <div class="section-title-area text-center">
                 <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Therapies & Services</p>
-                <h2 class="section-title">Specialised Support at New Leaf</h2>
+                <h2 class="section-title" id="therapies-title">Specialised Support at New Leaf</h2>
                 <p class="desc">
                     Evidence-based therapies delivered by certified specialists,<br>
                     tailored to each child's individual profile.
@@ -247,14 +247,10 @@
                 <div class="swiper mySwiper-category-1 swiper-data" data-swiper='{
                             "spaceBetween":30,
                             "slidesPerView":3,
-                            "loop": true,
-                            "speed": 1500,
+                            "speed": 600,
                             "pagination":{
                                 "el": ".swiper-paginations",
                                 "clickable": "true"
-                            },
-                            "autoplay":{
-                                "delay":"4000"
                             },
                             "breakpoints":{
                             "0":{"slidesPerView":1,"spaceBetween":30},
@@ -264,14 +260,14 @@
                             "840":{"slidesPerView":2,"spaceBetween":30},
                             "1140":{"slidesPerView":3,"spaceBetween":30}
                             }
-                        }'>
+                        }' aria-label="Therapy services" role="group" aria-roledescription="carousel">
                     <div class="swiper-wrapper">
                         <!-- Service 1 -->
                         <div class="swiper-slide">
                             <div class="course-wrapper">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/therapy/1.jpeg' %}" alt="Speech Therapy">
+                                        <img src="{% static 'newleaf/assets/images/therapy/3.jpeg' %}" width="1600" height="900" loading="lazy" decoding="async" alt="Speech and language therapy session">
                                     </div>
                                     <div class="content">
                                         <a href="#">
@@ -294,7 +290,7 @@
                             <div class="course-wrapper two">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/therapy/2.jpeg' %}" alt="Occupational Therapy">
+                                        <img src="{% static 'newleaf/assets/images/therapy/2.jpeg' %}" width="1600" height="900" loading="lazy" decoding="async" alt="Occupational therapy session">
                                     </div>
                                     <div class="content">
                                         <a href="#">
@@ -317,7 +313,7 @@
                             <div class="course-wrapper three">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/therapy/3.jpeg' %}" alt="ABA Therapy">
+                                        <img src="{% static 'newleaf/assets/images/therapy/1.jpeg' %}" width="1600" height="900" loading="lazy" decoding="async" alt="Group social skills session">
                                     </div>
                                     <div class="content">
                                         <a href="#">
@@ -349,11 +345,11 @@
     <!-- course area end -->
 
     <!-- category / focus areas start -->
-    <section class="rts-category-area rts-section-gap">
+    <section class="rts-category-area rts-section-gap" id="focus-areas" aria-labelledby="focus-areas-title">
         <div class="container">
             <div class="section-title-area text-center">
                 <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Focus Areas</p>
-                <h2 class="section-title">What We Work On Together</h2>
+                <h2 class="section-title" id="focus-areas-title">What We Work On Together</h2>
                 <p class="desc">
                     The core skills every child at New Leaf develops,<br>
                     at their own pace and in their own way.
@@ -363,8 +359,7 @@
                 <div class="swiper mySwiper-category-1 swiper-data" data-swiper='{
                         "spaceBetween":80,
                         "slidesPerView":5,
-                        "loop": true,
-                        "speed": 1500,
+                        "speed": 600,
                         "navigation":{
                             "nextEl":".swiper-button-next",
                             "prevEl":".swiper-button-prev"
@@ -372,9 +367,6 @@
                         "pagination":{
                             "el": ".swiper-pagination2",
                             "clickable": "true"
-                        },
-                        "autoplay":{
-                            "delay":"4000"
                         },
                         "breakpoints":{
                         "0":{"slidesPerView":1,"spaceBetween":30},
@@ -384,15 +376,13 @@
                         "840":{"slidesPerView":3,"spaceBetween":80},
                         "1140":{"slidesPerView":5,"spaceBetween":80}
                         }
-                    }'>
+                    }' aria-label="Focus areas" role="group" aria-roledescription="carousel">
                     <div class="swiper-wrapper">
                         <div class="swiper-slide">
                             <div class="category-wrapper">
                                 <div class="wrapper-inner">
                                     <div class="icon">
-                                        <a href="#">
-                                            <img src="{% static 'newleaf/assets/images/icon/07.svg' %}" alt="">
-                                        </a>
+                                        <img src="{% static 'newleaf/assets/images/icon/07.svg' %}" alt="">
                                     </div>
                                 </div>
                                 <div class="content">
@@ -404,9 +394,7 @@
                             <div class="category-wrapper two">
                                 <div class="wrapper-inner">
                                     <div class="icon">
-                                        <a href="#">
-                                            <img src="{% static 'newleaf/assets/images/icon/08.svg' %}" alt="">
-                                        </a>
+                                        <img src="{% static 'newleaf/assets/images/icon/08.svg' %}" alt="">
                                     </div>
                                 </div>
                                 <div class="content">
@@ -418,9 +406,7 @@
                             <div class="category-wrapper three">
                                 <div class="wrapper-inner">
                                     <div class="icon">
-                                        <a href="#">
-                                            <img src="{% static 'newleaf/assets/images/icon/09.svg' %}" alt="">
-                                        </a>
+                                        <img src="{% static 'newleaf/assets/images/icon/09.svg' %}" alt="">
                                     </div>
                                 </div>
                                 <div class="content">
@@ -432,9 +418,7 @@
                             <div class="category-wrapper four">
                                 <div class="wrapper-inner">
                                     <div class="icon">
-                                        <a href="#">
-                                            <img src="{% static 'newleaf/assets/images/icon/10.svg' %}" alt="">
-                                        </a>
+                                        <img src="{% static 'newleaf/assets/images/icon/10.svg' %}" alt="">
                                     </div>
                                 </div>
                                 <div class="content">
@@ -446,9 +430,7 @@
                             <div class="category-wrapper five">
                                 <div class="wrapper-inner">
                                     <div class="icon">
-                                        <a href="#">
-                                            <img src="{% static 'newleaf/assets/images/icon/11.svg' %}" alt="">
-                                        </a>
+                                        <img src="{% static 'newleaf/assets/images/icon/11.svg' %}" alt="">
                                     </div>
                                 </div>
                                 <div class="content">
@@ -479,11 +461,11 @@
     <!-- category area end -->
 
     <!-- popular classes / individual therapy sessions start -->
-    <section class="rts-course-area style-2">
+    <section class="rts-course-area style-2" id="sessions" aria-labelledby="sessions-title">
         <div class="container">
             <div class="section-title-area text-center">
                 <p class="pre-title justify-content-center"><img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">Featured Sessions</p>
-                <h2 class="section-title">Popular Therapy Sessions</h2>
+                <h2 class="section-title" id="sessions-title">Popular Therapy Sessions</h2>
                 <p class="desc">
                     Small-group and one-on-one sessions designed<br>
                     for children on the autism spectrum.
@@ -493,14 +475,10 @@
                 <div class="swiper mySwiper-category-1 swiper-data" data-swiper='{
                             "spaceBetween":30,
                             "slidesPerView":4,
-                            "loop": true,
-                            "speed": 1500,
+                            "speed": 600,
                             "navigation":{
                                 "nextEl":".swiper-button-next2",
                                 "prevEl":".swiper-button-prev2"
-                            },
-                            "autoplay":{
-                                "delay":"4500"
                             },
                             "breakpoints":{
                             "0":{"slidesPerView":1,"spaceBetween":30},
@@ -511,15 +489,15 @@
                             "991":{"slidesPerView":3,"spaceBetween":30},
                             "1200":{"slidesPerView":4,"spaceBetween":30}
                             }
-                        }'>
+                        }' aria-label="Popular therapy sessions" role="group" aria-roledescription="carousel">
                     <div class="swiper-wrapper">
                         <!-- Session 1 -->
                         <div class="swiper-slide">
                             <div class="course-wrapper-style-2">
                                 <div class="wrapper-inner bg-one">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/course/04.jpg' %}" alt="">
-                                        <div class="wishlist save-icon" data-bs-toggle="modal" data-bs-target="#exampleModal-login"><i class="fa-regular fa-heart bg-one"></i></div>
+                                        <img src="{% static 'newleaf/assets/images/session/3.jpeg' %}" width="1600" height="900" loading="lazy" decoding="async" alt="Child practising speech with a therapist">
+                                        <button type="button" class="wishlist save-icon" data-bs-toggle="modal" data-bs-target="#exampleModal-login" aria-label="Save this session"><i class="fa-regular fa-heart bg-one" aria-hidden="true"></i></button>
                                     </div>
                                     <div class="content">
                                         <ul class="meta-wrapper">
@@ -563,8 +541,8 @@
                             <div class="course-wrapper-style-2">
                                 <div class="wrapper-inner bg-four">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/course/05.jpg' %}" alt="">
-                                        <div class="wishlist save-icon" data-bs-toggle="modal" data-bs-target="#exampleModal-login"><i class="fa-regular fa-heart bg-four"></i></div>
+                                        <img src="{% static 'newleaf/assets/images/session/2.jpeg' %}" width="1600" height="900" loading="lazy" decoding="async" alt="Therapist supporting a child during play-based therapy">
+                                        <button type="button" class="wishlist save-icon" data-bs-toggle="modal" data-bs-target="#exampleModal-login" aria-label="Save this session"><i class="fa-regular fa-heart bg-four" aria-hidden="true"></i></button>
                                     </div>
                                     <div class="content">
                                         <ul class="meta-wrapper">
@@ -608,8 +586,8 @@
                             <div class="course-wrapper-style-2">
                                 <div class="wrapper-inner bg-two">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/course/06.jpg' %}" alt="">
-                                        <div class="wishlist save-icon" data-bs-toggle="modal" data-bs-target="#exampleModal-login"><i class="fa-regular fa-heart bg-two"></i></div>
+                                        <img src="{% static 'newleaf/assets/images/session/1.jpeg' %}" width="1600" height="900" loading="lazy" decoding="async" alt="Group session with children, parents and teachers">
+                                        <button type="button" class="wishlist save-icon" data-bs-toggle="modal" data-bs-target="#exampleModal-login" aria-label="Save this session"><i class="fa-regular fa-heart bg-two" aria-hidden="true"></i></button>
                                     </div>
                                     <div class="content">
                                         <ul class="meta-wrapper">
@@ -653,8 +631,8 @@
                             <div class="course-wrapper-style-2">
                                 <div class="wrapper-inner bg-three">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/course/07.jpg' %}" alt="">
-                                        <div class="wishlist save-icon" data-bs-toggle="modal" data-bs-target="#exampleModal-login"><i class="fa-regular fa-heart bg-three"></i></div>
+                                        <img src="{% static 'newleaf/assets/images/session/2.jpeg' %}" width="864" height="1184" loading="lazy" decoding="async" alt="Therapist helping a child learn letters">
+                                        <button type="button" class="wishlist save-icon" data-bs-toggle="modal" data-bs-target="#exampleModal-login" aria-label="Save this session"><i class="fa-regular fa-heart bg-three" aria-hidden="true"></i></button>
                                     </div>
                                     <div class="content">
                                         <ul class="meta-wrapper">
@@ -753,7 +731,7 @@
                             <div class="team-wrapper">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/instructor/01.jpg' %}" alt="Lead Speech Therapist">
+                                        <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="Lead Speech Therapist">
                                         <ul class="social-area">
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
@@ -773,7 +751,7 @@
                             <div class="team-wrapper">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/instructor/02.jpg' %}" alt="Occupational Therapist">
+                                        <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="Occupational Therapist">
                                         <ul class="social-area">
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
@@ -793,7 +771,7 @@
                             <div class="team-wrapper">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/instructor/03.jpg' %}" alt="Special Educator">
+                                        <img src="{% static 'newleaf/assets/images/instructor/07.jpg' %}" alt="Special Educator">
                                         <ul class="social-area">
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
@@ -803,7 +781,7 @@
                                     </div>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">Ms. Farah Khan</a></h4>
+                                    <h4 class="title"><a href="#">Ms. Farhan Khan</a></h4>
                                     <p class="desig">Special Educator & Life-Skills Coach</p>
                                 </div>
                             </div>
@@ -920,7 +898,7 @@
                     </div>
                 </div>
             </div>
-            <div class="brand-area">
+            {% comment %} <div class="brand-area">
                 <div class="slider-inner">
                     <div class="swiper mySwiper-category-1 swiper-data" data-swiper='{
                                 "spaceBetween":30,
@@ -964,7 +942,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> {% endcomment %}
         </div>
     </section>
     <!-- event area end -->

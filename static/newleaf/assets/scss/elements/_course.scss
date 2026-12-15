@@ -10,6 +10,55 @@
     &.area-2{
         padding-bottom: 120px;
     }
+    // Program stage cards: equal heights, aligned content and a comfortable floor.
+    .class-wrapper{
+        height: 100%;
+        .wrapper-inner{
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 360px;
+            .title{
+                // Reserve room for two title lines so periods and descriptions line up.
+                min-height: 2.5em;
+            }
+        }
+    }
+    @media(min-width:992px){
+        .class-wrapper{
+            .wrapper-inner{
+                min-height: 400px;
+            }
+        }
+    }
+    @media(min-width:576px) and (max-width:991px){
+        .class-wrapper{
+            .wrapper-inner{
+                min-height: 390px;
+            }
+        }
+    }
+    // Grid layout keeps every card the same height, including wrapped rows.
+    @media(min-width:576px){
+        .section-inner > .row{
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-auto-rows: 1fr;
+            gap: 3rem;
+            margin: 0;
+            > [class*="col-"]{
+                width: auto;
+                max-width: none;
+                padding: 0;
+                margin: 0;
+            }
+        }
+    }
+    @media(min-width:992px){
+        .section-inner > .row{
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
 }
 .class-wrapper{
     position: relative;
@@ -83,6 +132,22 @@
     padding: 230px 0 180px;
     position: relative;
     z-index: 1;
+    // Tighter rhythm on the home page services band. The cloud strip above is
+    // 532/3840 of the viewport width, so the top padding follows it on every screen.
+    &.nl-services-area{
+        padding-top: calc(13.85vw + 30px);
+        padding-bottom: 110px;
+    }
+    @media(max-width:991px){
+        &.nl-services-area{
+            padding-bottom: 90px;
+        }
+    }
+    @media(max-width:575px){
+        &.nl-services-area{
+            padding-bottom: 80px;
+        }
+    }
     .section-title-area{
         .section-title{
             margin-bottom: 10px;
@@ -98,12 +163,15 @@
         .swiper{
             padding: 20px;
         }
+        .swiper-wrapper{
+            align-items: stretch;
+        }
+        .swiper-slide{
+            height: auto;
+        }
         .swiper-paginations{
             width: max-content;
-            position: absolute;
-            bottom: 120px;
-            left: 50%;
-            transform: translateX(-50%);
+            margin: 24px auto 0;
             .swiper-pagination-bullet{
                 width: 30px;
                 height: 4px;
@@ -119,6 +187,7 @@
     .course-wrapper{
         position: relative;
         z-index: 1;
+        height: 100%;
         &::after{
             content: '';
             position: absolute;
@@ -135,17 +204,31 @@
             border: 2px solid var(--color-heading-1);
             background: var(--color-primary-2);
             overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
             .image{
                 border-bottom: 2px solid var(--color-heading-1);
+                aspect-ratio: 16 / 9;
+                img{
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
             }
             .content{
                 padding: 40px 30px 40px 35px;
+                display: flex;
+                flex-direction: column;
+                flex: 1 1 auto;
                 @media(max-width:450px){
                     padding: 30px 20px 30px 20px;
                 }
                 .title{
                     font-size: 24px;
                     color: var(--color-white);
+                    min-height: 2.5em;
                     @media(max-width:1300px) and(min-width:1140px){
                         font-size: 20px;
                     }
@@ -162,8 +245,12 @@
                     padding: 0;
                     margin: 0;
                     display: flex;
-                    align-items: center;
+                    align-items: flex-start;
+                    flex-wrap: wrap;
                     gap: 30px;
+                    row-gap: 10px;
+                    margin-top: auto;
+                    padding-top: 25px;
                     .wrapper-list{
                         list-style: none;
                         color: var(--color-white);
@@ -171,7 +258,9 @@
                         padding-left: 15px;
                         font-size: 16px;
                         margin: 0;
-                        line-height: 1;
+                        line-height: 1.4;
+                        flex: 0 0 auto;
+                        white-space: nowrap;
                         @media(max-width:1300px) and(min-width:1140px){
                             font-size: 14px;
                         }
@@ -201,6 +290,11 @@
             .wrapper-inner{
                 background: var(--color-primary-3);
             }
+        }
+    }
+    @media(min-width:1140px){
+        .slider-inner .swiper-paginations{
+            display: none;
         }
     }
     &.style-2{
@@ -423,6 +517,97 @@
         }
         .wrapper-inner{
             border-radius: 0;
+        }
+    }
+}
+// Featured sessions: equal-height cards, aligned footers and usable controls.
+.rts-course-area.style-2{
+    .course-wrapper-style-2{
+        height: 100%;
+        .wrapper-inner{
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            .image{
+                aspect-ratio: 16 / 9;
+                overflow: hidden;
+                img{
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+                .save-icon{
+                    position: absolute;
+                    top: 18px;
+                    right: 18px;
+                    z-index: 3;
+                    width: 40px;
+                    height: 40px;
+                    padding: 0;
+                    border: 0;
+                    border-radius: 50%;
+                    background: transparent;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    i{
+                        position: static;
+                        width: 40px;
+                        height: 40px;
+                    }
+                }
+            }
+            .content{
+                display: flex;
+                flex-direction: column;
+                flex: 1 1 auto;
+                .title{
+                    min-height: 52px;
+                }
+                .bottom-wrapper{
+                    margin-top: auto;
+                    .price{
+                        flex: 0 0 auto;
+                        white-space: nowrap;
+                    }
+                    .author-area{
+                        min-width: 0;
+                    }
+                }
+            }
+        }
+    }
+    .slider-inner .swiper-btn{
+        &.swiper-button-disabled{
+            opacity: .4;
+            pointer-events: none;
+        }
+    }
+    @media(max-width:1199.98px){
+        .slider-inner .swiper-btn{
+            width: 48px;
+            height: 48px;
+            .inner{
+                width: 48px;
+                height: 48px;
+                line-height: 44px;
+                svg{
+                    width: 9px;
+                }
+            }
+            &.swiper-button-prev2{
+                left: -10px;
+            }
+            &.swiper-button-next2{
+                right: -10px;
+            }
+        }
+    }
+    @media(min-width:1200px){
+        .slider-inner .swiper-btn{
+            display: none;
         }
     }
 }

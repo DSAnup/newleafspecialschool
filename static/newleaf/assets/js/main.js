@@ -76,7 +76,9 @@
         swiperActivation: function () {
 
             $(document).ready(function () {
-                var swiper = new Swiper(".mySwiper-category-1", {
+                // Skip sliders configured with data-swiper; initSwipers() below
+                // initialises those once using their own settings.
+                var swiper = new Swiper(".mySwiper-category-1:not(.swiper-data)", {
                     slidesPerView: 6,
                     spaceBetween: 24,
                     loop: true,
