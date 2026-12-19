@@ -1,7 +1,7 @@
 {% extends "newleaf/base.html" %}
 {% load static %}
 
-{% block title %}Contact | StudyKids{% endblock %}
+{% block title %}Contact Us | New Leaf Special School{% endblock %}
 
 {% block content %}
 
@@ -35,22 +35,119 @@
     <!-- ════════════ Breadcrumb end ════════════ -->
 
 
-    <!-- ════════════ Contact info cards ════════════ -->
+    <!-- ════════════ Flash messages ════════════ -->
+    {% if messages %}
+    <section class="pt-4">
+        <div class="container">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                <i class="fa-light fa-circle-check me-2"></i>{{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    <!-- ════════════ Flash messages end ════════════ -->
+
+
+    <!-- ════════════ Branch cards ════════════ -->
     <section class="rts-contact-info-area rts-section-gap">
         <div class="container">
-            <div class="row g-5">
-                <!-- Card 1 — Address -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="class-wrapper">
-                        <div class="wrapper-inner text-center">
+            <div class="section-title-area text-center">
+                <p class="pre-title justify-content-center">
+                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                    Our Campuses
+                </p>
+                <h2 class="section-title">Two Locations, One Mission</h2>
+                <p class="desc">
+                    Visit us at either of our campuses in Dhaka or Cumilla —<br>
+                    both branches offer the full range of speech and occupational therapies.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                {% for b in branches %}
+                <div class="col-lg-5 col-md-6">
+                    <div class="class-wrapper {% if not forloop.first %}two{% endif %} h-100">
+                        <div class="wrapper-inner text-center h-100 d-flex flex-column">
                             <div class="icon">
                                 <img src="{% static 'newleaf/assets/images/icon/01.svg' %}" alt="">
                             </div>
-                            <h4 class="title">Our Address</h4>
-                            <p class="desc">
-                                55 Clark St, Brooklyn,<br>
-                                NY 11201, USA
+
+                            <h4 class="title">
+                                {{ b.name }}
+                                {% if b.is_main %}
+                                    <span class="badge bg-primary ms-2 align-middle"
+                                          style="font-size:11px; letter-spacing:.5px;">Main</span>
+                                {% endif %}
+                            </h4>
+
+                            <p class="desc mb-3">
+                                <i class="fa-regular fa-location-dot me-1"></i>
+                                {{ b.address }}
                             </p>
+
+                            <p class="desc mb-3">
+                                <a href="tel:{{ b.phone }}" class="d-inline-flex align-items-center gap-2">
+                                    <i class="fa-regular fa-phone"></i> {{ b.phone }}
+                                </a>
+                            </p>
+
+                            {% if b.email %}
+                            <p class="desc mb-3">
+                                <a href="mailto:{{ b.email }}" class="d-inline-flex align-items-center gap-2">
+                                    <i class="fa-regular fa-envelope"></i> {{ b.email }}
+                                </a>
+                            </p>
+                            {% endif %}
+
+                            {% if b.opening_hours %}
+                            <p class="desc mb-3">
+                                <i class="fa-regular fa-clock me-1"></i> {{ b.opening_hours }}
+                            </p>
+                            {% endif %}
+
+                            <div class="about-btn-area mt-auto pt-3">
+                                <a href="{% url 'contact' %}?branch={{ b.slug }}#contact-form"
+                                   class="rts-btn btn-primary border-radius">
+                                    Enquire at {{ b.name }}
+                                </a>
+                            </div>
+
+                            <div class="shape-icon">
+                                <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <!-- Fallback if Branch table is empty — hardcoded branches -->
+                <div class="col-lg-5 col-md-6">
+                    <div class="class-wrapper h-100">
+                        <div class="wrapper-inner text-center h-100 d-flex flex-column">
+                            <div class="icon">
+                                <img src="{% static 'newleaf/assets/images/icon/01.svg' %}" alt="">
+                            </div>
+                            <h4 class="title">
+                                Head Branch
+                                <span class="badge bg-primary ms-2 align-middle"
+                                      style="font-size:11px; letter-spacing:.5px;">Main</span>
+                            </h4>
+                            <p class="desc mb-3">
+                                <i class="fa-regular fa-location-dot me-1"></i>
+                                383/A, Ekota Sarak, Khilgaon Chowrasta, Dhaka
+                            </p>
+                            <p class="desc mb-3">
+                                <a href="tel:01703846708" class="d-inline-flex align-items-center gap-2">
+                                    <i class="fa-regular fa-phone"></i> 01703846708
+                                </a>
+                            </p>
+                            <div class="about-btn-area mt-auto pt-3">
+                                <a href="#contact-form" class="rts-btn btn-primary border-radius">
+                                    Enquire at Head Branch
+                                </a>
+                            </div>
                             <div class="shape-icon">
                                 <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
                             </div>
@@ -58,51 +155,42 @@
                     </div>
                 </div>
 
-                <!-- Card 2 — Email -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="class-wrapper two">
-                        <div class="wrapper-inner text-center">
+                <div class="col-lg-5 col-md-6">
+                    <div class="class-wrapper two h-100">
+                        <div class="wrapper-inner text-center h-100 d-flex flex-column">
                             <div class="icon">
                                 <img src="{% static 'newleaf/assets/images/icon/02.svg' %}" alt="">
                             </div>
-                            <h4 class="title">Email Us</h4>
-                            <p class="desc">
-                                <a href="mailto:info@studykids.com">info@studykids.com</a><br>
-                                <a href="mailto:support@studykids.com">support@studykids.com</a>
+                            <h4 class="title">Cumilla Branch</h4>
+                            <p class="desc mb-3">
+                                <i class="fa-regular fa-location-dot me-1"></i>
+                                447, Nahar Villa, Nazrul Avenue, Kandirpar, Cumilla
                             </p>
+                            <p class="desc mb-3">
+                                <a href="tel:01883949993" class="d-inline-flex align-items-center gap-2">
+                                    <i class="fa-regular fa-phone"></i> 01883949993
+                                </a>
+                            </p>
+                            <div class="about-btn-area mt-auto pt-3">
+                                <a href="#contact-form" class="rts-btn btn-primary border-radius">
+                                    Enquire at Cumilla Branch
+                                </a>
+                            </div>
                             <div class="shape-icon">
                                 <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Card 3 — Phone -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="class-wrapper three">
-                        <div class="wrapper-inner text-center">
-                            <div class="icon">
-                                <img src="{% static 'newleaf/assets/images/icon/03.svg' %}" alt="">
-                            </div>
-                            <h4 class="title">Call Us</h4>
-                            <p class="desc">
-                                <a href="tel:+61485826710">+(61) 485-826-710</a><br>
-                                <a href="tel:+4733378901">+47 333 789 01</a>
-                            </p>
-                            <div class="shape-icon">
-                                <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {% endfor %}
             </div>
         </div>
     </section>
-    <!-- ════════════ Contact info cards end ════════════ -->
+    <!-- ════════════ Branch cards end ════════════ -->
 
 
     <!-- ════════════ Contact form + map ════════════ -->
-    <section class="rts-contact-form-area rts-shape-move section-bg">
+    <section id="contact-form" class="rts-contact-form-area rts-shape-move section-bg">
         <div class="container">
             <div class="section-title-area text-center">
                 <p class="pre-title justify-content-center">
@@ -111,46 +199,95 @@
                 </p>
                 <h2 class="section-title">Send Us a Message</h2>
                 <p class="desc">
-                    Have a question about our programs, admissions, or anything else?<br>
+                    Have a question about admissions, therapies, or anything else?<br>
                     Fill out the form and our team will get back to you within 24 hours.
                 </p>
             </div>
 
-            <div class="row align-items-stretch g-5">
+            <div class="row align-items-stretch g-4">
                 <!-- Form column -->
                 <div class="col-lg-7">
-                    <div class="contact-form-wrapper p-5 bg-white rounded-4 shadow-sm">
-                        <form action="#" method="POST" class="contact-form">
+                    <div class="contact-form-wrapper p-4 p-md-5 bg-white rounded-4 shadow-sm h-100">
+                        <form action="{% url 'contact' %}" method="POST" class="contact-form" novalidate>
                             {% csrf_token %}
                             <div class="row g-3">
+
                                 <div class="col-md-6">
-                                    <input type="text" name="full_name" class="form-control"
-                                           placeholder="Full Name" required>
+                                    <label class="form-label fw-semibold" for="id_full_name">Full Name <span class="text-danger">*</span></label>
+                                    <input type="text" id="id_full_name" name="full_name"
+                                           class="form-control"
+                                           placeholder="e.g. Sarah Ahmed"
+                                           value="{{ form.full_name.value|default:'' }}"
+                                           required>
                                 </div>
+
                                 <div class="col-md-6">
-                                    <input type="email" name="email" class="form-control"
-                                           placeholder="Email Address" required>
+                                    <label class="form-label fw-semibold" for="id_email">Email Address <span class="text-danger">*</span></label>
+                                    <input type="email" id="id_email" name="email"
+                                           class="form-control"
+                                           placeholder="you@example.com"
+                                           value="{{ form.email.value|default:'' }}"
+                                           required>
                                 </div>
+
                                 <div class="col-md-6">
-                                    <input type="tel" name="phone" class="form-control"
-                                           placeholder="Phone Number">
+                                    <label class="form-label fw-semibold" for="id_phone">Phone Number</label>
+                                    <input type="tel" id="id_phone" name="phone"
+                                           class="form-control"
+                                           placeholder="01XXXXXXXXX"
+                                           value="{{ form.phone.value|default:'' }}">
                                 </div>
+
                                 <div class="col-md-6">
-                                    <select name="subject" class="form-control">
-                                        <option value="">Select Subject</option>
-                                        <option value="admission">Admission</option>
-                                        <option value="courses">Courses</option>
-                                        <option value="support">Support</option>
-                                        <option value="other">Other</option>
+                                    <label class="form-label fw-semibold" for="id_branch">Which branch are you enquiring about? <span class="text-danger">*</span></label>
+                                    <select id="id_branch" name="branch" class="form-select" required>
+                                        <option value="">— Select a branch —</option>
+                                        {% for b in branches %}
+                                            <option value="{{ b.pk }}"
+                                                {% if request.GET.branch == b.slug or form.branch.value == b.pk|stringformat:"s" %}selected{% endif %}>
+                                                {{ b.name }}
+                                            </option>
+                                        {% empty %}
+                                            <option value="head" {% if request.GET.branch == 'head' %}selected{% endif %}>Head Branch (Dhaka)</option>
+                                            <option value="cumilla" {% if request.GET.branch == 'cumilla' %}selected{% endif %}>Cumilla Branch</option>
+                                        {% endfor %}
                                     </select>
                                 </div>
+
                                 <div class="col-12">
-                                    <textarea name="message" class="form-control" rows="6"
-                                              placeholder="Write your message…" required></textarea>
+                                    <label class="form-label fw-semibold" for="id_subject">Subject</label>
+                                    <select id="id_subject" name="subject" class="form-select">
+                                        <option value="">— Select a topic —</option>
+                                        <option value="admission" {% if form.subject.value == 'admission' %}selected{% endif %}>Admission Enquiry</option>
+                                        <option value="speech-therapy" {% if form.subject.value == 'speech-therapy' %}selected{% endif %}>Speech & Language Therapy</option>
+                                        <option value="occupational-therapy" {% if form.subject.value == 'occupational-therapy' %}selected{% endif %}>Occupational Therapy</option>
+                                        <option value="assessment" {% if form.subject.value == 'assessment' %}selected{% endif %}>Child Assessment / Screening</option>
+                                        <option value="tour" {% if form.subject.value == 'tour' %}selected{% endif %}>Campus Tour Request</option>
+                                        <option value="other" {% if form.subject.value == 'other' %}selected{% endif %}>Other</option>
+                                    </select>
                                 </div>
+
                                 <div class="col-12">
-                                    <button type="submit" class="rts-btn btn-primary border-radius">
-                                        Send Message
+                                    <label class="form-label fw-semibold" for="id_message">Your Message <span class="text-danger">*</span></label>
+                                    <textarea id="id_message" name="message"
+                                              class="form-control" rows="6"
+                                              placeholder="Tell us briefly about your child's needs or your question…"
+                                              required>{{ form.message.value|default:'' }}</textarea>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox"
+                                               id="consent" name="consent" required>
+                                        <label class="form-check-label small" for="consent">
+                                            I agree that New Leaf Special School may contact me about my enquiry.
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="rts-btn btn-primary border-radius w-100 w-md-auto">
+                                        <i class="fa-light fa-paper-plane me-2"></i> Send Message
                                     </button>
                                 </div>
                             </div>
@@ -158,18 +295,69 @@
                     </div>
                 </div>
 
-                <!-- Map / info column -->
+                <!-- Contact info summary column -->
                 <div class="col-lg-5">
-                    <div class="contact-map-wrapper h-100 rounded-4 overflow-hidden shadow-sm">
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.0925408!2d-73.989082!3d40.6942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQxJzM5LjEiTiA3M8KwNTknMjAuNyJX!5e0!3m2!1sen!2sus!4v1700000000000"
-                            width="100%"
-                            height="100%"
-                            style="border:0; min-height:480px;"
-                            allowfullscreen=""
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
+                    <div class="contact-form-wrapper p-4 p-md-5 bg-white rounded-4 shadow-sm h-100 d-flex flex-column">
+
+                        <h4 class="mb-4">
+                            <i class="fa-light fa-headset me-2 text-primary"></i>
+                            Reach Us Directly
+                        </h4>
+
+                        <!-- Head Branch -->
+                        <div class="mb-4 pb-4 border-bottom">
+                            <h6 class="fw-bold mb-2">
+                                <i class="fa-regular fa-building me-2 text-primary"></i>
+                                Head Branch
+                                <span class="badge bg-primary ms-2 align-middle"
+                                      style="font-size:10px;">Main</span>
+                            </h6>
+                            <p class="mb-1 small">
+                                <i class="fa-regular fa-location-dot me-2 text-muted"></i>
+                                383/A, Ekota Sarak, Khilgaon Chowrasta, Dhaka
+                            </p>
+                            <p class="mb-0 small">
+                                <i class="fa-regular fa-phone me-2 text-muted"></i>
+                                <a href="tel:01703846708" class="fw-semibold">01703846708</a>
+                            </p>
+                        </div>
+
+                        <!-- Cumilla Branch -->
+                        <div class="mb-4 pb-4 border-bottom">
+                            <h6 class="fw-bold mb-2">
+                                <i class="fa-regular fa-building me-2 text-primary"></i>
+                                Cumilla Branch
+                            </h6>
+                            <p class="mb-1 small">
+                                <i class="fa-regular fa-location-dot me-2 text-muted"></i>
+                                447, Nahar Villa, Nazrul Avenue, Kandirpar, Cumilla
+                            </p>
+                            <p class="mb-0 small">
+                                <i class="fa-regular fa-phone me-2 text-muted"></i>
+                                <a href="tel:01883949993" class="fw-semibold">01883949993</a>
+                            </p>
+                        </div>
+
+                        <!-- Working hours -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-2">
+                                <i class="fa-regular fa-clock me-2 text-primary"></i>
+                                Opening Hours
+                            </h6>
+                            <p class="mb-1 small"><strong>Sun – Thu:</strong> 8:00 AM – 4:00 PM</p>
+                            <p class="mb-0 small"><strong>Saturday:</strong> 9:00 AM – 1:00 PM</p>
+                            <p class="mb-0 small text-muted"><em>Friday: Closed</em></p>
+                        </div>
+
+                        <!-- Emergency notice -->
+                        <div class="mt-auto">
+                            <div class="alert alert-primary small mb-0" role="alert">
+                                <i class="fa-light fa-circle-info me-2"></i>
+                                <strong>Need urgent support?</strong><br>
+                                Call us directly — our team responds fastest by phone during
+                                working hours.
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -184,11 +372,99 @@
             </div>
         </div>
     </section>
-    <!-- ════════════ Contact form + map end ════════════ -->
+    <!-- ════════════ Contact form end ════════════ -->
 
 
-    <!-- ════════════ FAQ short block (optional) ════════════ -->
-    <section class="rts-faq-area rts-section-gap">
+    <!-- ════════════ Two maps — one per branch ════════════ -->
+    <section class="rts-contact-form-area rts-section-gap">
+        <div class="container">
+            <div class="section-title-area text-center">
+                <p class="pre-title justify-content-center">
+                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                    Find Us
+                </p>
+                <h2 class="section-title">Visit Either Campus</h2>
+                <p class="desc">
+                    Both branches are easily accessible and equipped for children with<br>
+                    sensory sensitivities. Look for the New Leaf sign at the entrance.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- ─── Head Branch map ─── -->
+                <div class="col-lg-6">
+                    <div class="contact-map-wrapper rounded-4 overflow-hidden shadow-sm position-relative">
+                        <iframe
+                            src="https://www.google.com/maps?q=Khilgaon+Chowrasta+Dhaka+Bangladesh&output=embed"
+                            width="100%"
+                            height="420"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Head Branch — Khilgaon, Dhaka">
+                        </iframe>
+                        <div class="position-absolute top-0 start-0 m-3">
+                            <span class="badge bg-primary px-3 py-2">
+                                <i class="fa-regular fa-building me-1"></i>
+                                Head Branch — Dhaka
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <h5 class="mb-2">Head Branch</h5>
+                        <p class="mb-1 small">
+                            <i class="fa-regular fa-location-dot me-2 text-muted"></i>
+                            383/A, Ekota Sarak, Khilgaon Chowrasta, Dhaka
+                        </p>
+                        <p class="mb-0 small">
+                            <i class="fa-regular fa-phone me-2 text-muted"></i>
+                            <a href="tel:01703846708">01703846708</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ─── Cumilla Branch map ─── -->
+                <div class="col-lg-6">
+                    <div class="contact-map-wrapper rounded-4 overflow-hidden shadow-sm position-relative">
+                        <iframe
+                            src="https://www.google.com/maps?q=Kandirpar+Cumilla+Bangladesh&output=embed"
+                            width="100%"
+                            height="420"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Cumilla Branch — Kandirpar, Cumilla">
+                        </iframe>
+                        <div class="position-absolute top-0 start-0 m-3">
+                            <span class="badge bg-primary px-3 py-2">
+                                <i class="fa-regular fa-building me-1"></i>
+                                Cumilla Branch
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <h5 class="mb-2">Cumilla Branch</h5>
+                        <p class="mb-1 small">
+                            <i class="fa-regular fa-location-dot me-2 text-muted"></i>
+                            447, Nahar Villa, Nazrul Avenue, Kandirpar, Cumilla
+                        </p>
+                        <p class="mb-0 small">
+                            <i class="fa-regular fa-phone me-2 text-muted"></i>
+                            <a href="tel:01883949993">01883949993</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ Maps end ════════════ -->
+
+
+    <!-- ════════════ FAQ ════════════ -->
+    <section class="rts-faq-area rts-section-gap section-bg">
         <div class="container">
             <div class="section-title-area text-center">
                 <p class="pre-title justify-content-center">
@@ -196,6 +472,9 @@
                     FAQ
                 </p>
                 <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="desc">
+                    Answers to the questions parents ask us most often.
+                </p>
             </div>
 
             <div class="row">
@@ -213,8 +492,11 @@
                             <div id="faqCollapseOne" class="accordion-collapse collapse show"
                                  aria-labelledby="faqOne" data-bs-parent="#contactFaq">
                                 <div class="accordion-body">
-                                    We welcome children from 1 to 14 years old, covering Toddler,
-                                    Preschool, Kindergarten, Pre-K, Primary and Middle School programs.
+                                    We welcome children from 2 to 16 years old. Our programs
+                                    range from Early Intervention (ages 2–4) through
+                                    Speech & Language Therapy, Pre-Academic Skills, and
+                                    Life Skills & Independence — so every age has its own
+                                    pathway.
                                 </div>
                             </div>
                         </div>
@@ -230,8 +512,10 @@
                             <div id="faqCollapseTwo" class="accordion-collapse collapse"
                                  aria-labelledby="faqTwo" data-bs-parent="#contactFaq">
                                 <div class="accordion-body">
-                                    Submit the form above or call us directly. Our admissions team
-                                    will guide you through the enrollment process step by step.
+                                    Start by submitting the form above or calling either branch
+                                    directly. Our admissions team will schedule an
+                                    initial assessment, walk you through our therapy plans,
+                                    and guide you through enrollment step by step.
                                 </div>
                             </div>
                         </div>
@@ -241,14 +525,56 @@
                                 <button class="accordion-button collapsed" type="button"
                                         data-bs-toggle="collapse" data-bs-target="#faqCollapseThree"
                                         aria-expanded="false" aria-controls="faqCollapseThree">
-                                    Can I schedule a campus tour?
+                                    Do you provide speech therapy for non-verbal children?
                                 </button>
                             </h2>
                             <div id="faqCollapseThree" class="accordion-collapse collapse"
                                  aria-labelledby="faqThree" data-bs-parent="#contactFaq">
                                 <div class="accordion-body">
-                                    Absolutely! Reach out via the contact form and we'll arrange a
-                                    guided tour at a time that works for your family.
+                                    Yes. Our speech-language therapists work with both verbal
+                                    and non-verbal children, using play-based methods, AAC
+                                    (Augmentative & Alternative Communication) devices, and
+                                    picture-exchange systems to help every child find a way
+                                    to communicate.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-3">
+                            <h2 class="accordion-header" id="faqFour">
+                                <button class="accordion-button collapsed" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faqCollapseFour"
+                                        aria-expanded="false" aria-controls="faqCollapseFour">
+                                    Can I schedule a campus tour?
+                                </button>
+                            </h2>
+                            <div id="faqCollapseFour" class="accordion-collapse collapse"
+                                 aria-labelledby="faqFour" data-bs-parent="#contactFaq">
+                                <div class="accordion-body">
+                                    Absolutely. Reach out through the form above (choose
+                                    "Campus Tour Request" as your subject) or call either
+                                    branch — we'll arrange a quiet, sensory-friendly tour
+                                    at a time that works for your family.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-3">
+                            <h2 class="accordion-header" id="faqFive">
+                                <button class="accordion-button collapsed" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faqCollapseFive"
+                                        aria-expanded="false" aria-controls="faqCollapseFive">
+                                    Do both branches offer the same services?
+                                </button>
+                            </h2>
+                            <div id="faqCollapseFive" class="accordion-collapse collapse"
+                                 aria-labelledby="faqFive" data-bs-parent="#contactFaq">
+                                <div class="accordion-body">
+                                    Yes — both our Head Branch (Dhaka) and Cumilla Branch
+                                    offer the full range of speech therapy, occupational
+                                    therapy, behaviour support, and individualised education
+                                    programs. Whichever campus is closer to you, your child
+                                    will receive the same standard of care.
                                 </div>
                             </div>
                         </div>
