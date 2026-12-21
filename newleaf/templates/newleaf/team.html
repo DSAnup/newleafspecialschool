@@ -1,0 +1,325 @@
+{% extends "newleaf/base.html" %}
+{% load static %}
+
+{% block title %}Our Specialists | New Leaf Special School{% endblock %}
+
+{% block content %}
+
+    <!-- ════════════ Page banner / breadcrumb ════════════ -->
+    <section class="rts-breadcrumb-area rts-section-gapBottom bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-content text-center">
+                        <h1 class="title">Our Specialists</h1>
+                        <nav aria-label="breadcrumb">
+                            <ul class="breadcrumb-list">
+                                <li><a href="{% url 'home' %}">Home</a></li>
+                                <li><i class="fa-light fa-chevron-right"></i></li>
+                                <li class="active">Our Team</li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="shape-image">
+            <div class="shape one" data-speed="0.04" data-revert="true">
+                <img src="{% static 'newleaf/assets/images/banner/shape/11.svg' %}" alt="shape_image">
+            </div>
+            <div class="shape two" data-speed="0.04" data-revert="true">
+                <img src="{% static 'newleaf/assets/images/banner/shape/12.svg' %}" alt="shape_image">
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ Breadcrumb end ════════════ -->
+
+
+    <!-- ════════════ Intro ════════════ -->
+    <section class="rts-about-area rts-shape-move rts-section-gap">
+        <div class="container">
+            <div class="section-title-area text-center">
+                <p class="pre-title justify-content-center">
+                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                    Meet the Team
+                </p>
+                <h2 class="section-title">The People Behind Every Milestone</h2>
+                <p class="desc">
+                    Our multi-disciplinary team brings together certified speech-language therapists,
+                    occupational therapists, behaviour specialists, and special educators — each with
+                    deep experience in supporting children on the autism spectrum.
+                </p>
+            </div>
+
+            <div class="row g-4 text-center justify-content-center">
+                <div class="col-lg-3 col-md-6">
+                    <div class="class-wrapper h-100">
+                        <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
+                            <h3 class="fw-bold mb-1 text-primary">Speech</h3>
+                            <p class="mb-0 text-muted small">Speech-Language Therapists</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="class-wrapper two h-100">
+                        <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
+                            <h3 class="fw-bold mb-1 text-primary">Occupational</h3>
+                            <p class="mb-0 text-muted small">Occupational Therapists</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="class-wrapper three h-100">
+                        <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
+                            <h3 class="fw-bold mb-1 text-primary">Behaviour</h3>
+                            <p class="mb-0 text-muted small">Behaviour Specialists</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="class-wrapper four h-100">
+                        <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
+                            <h3 class="fw-bold mb-1 text-primary">Education</h3>
+                            <p class="mb-0 text-muted small">Special Educators</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="shape-image">
+            <div class="shape one" data-speed="0.04" data-revert="true">
+                <img src="{% static 'newleaf/assets/images/banner/shape/08.svg' %}" alt="shape_image">
+            </div>
+            <div class="shape two" data-speed="0.04" data-revert="true">
+                <img src="{% static 'newleaf/assets/images/banner/shape/09.svg' %}" alt="shape_image">
+            </div>
+            <div class="shape three" data-speed="0.04">
+                <img src="{% static 'newleaf/assets/images/banner/shape/10.svg' %}" alt="shape_image">
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ Intro end ════════════ -->
+
+
+    <!-- ════════════ Team grid ════════════ -->
+    <section class="rts-team-area section-bg rts-section-gap">
+        <div class="container">
+            <div class="section-title-area text-center">
+                <p class="pre-title justify-content-center">
+                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                    Our Specialists
+                </p>
+                <h2 class="section-title">Meet the Team</h2>
+                <p class="desc">
+                    Every specialist at New Leaf is trained in autism-specific interventions and<br>
+                    committed to helping your child reach their full potential.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                {% for s in specialists %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-wrapper h-100">
+                        <div class="wrapper-inner">
+                            <div class="image">
+                                {% if s.photo %}
+                                    <img src="{{ s.photo.url }}" alt="{{ s.name }}">
+                                {% else %}
+                                    <img src="{% static 'newleaf/assets/images/instructor/01.jpg' %}" alt="{{ s.name }}">
+                                {% endif %}
+                                <ul class="social-area">
+                                    {% if s.facebook %}<li><a href="{{ s.facebook }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt="Facebook"></a></li>{% endif %}
+                                    {% if s.instagram %}<li><a href="{{ s.instagram }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt="Instagram"></a></li>{% endif %}
+                                    {% if s.twitter %}<li><a href="{{ s.twitter }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt="Twitter"></a></li>{% endif %}
+                                    {% if s.linkedin %}<li><a href="{{ s.linkedin }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt="LinkedIn"></a></li>{% endif %}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="content">
+                            <h4 class="title">
+                                <a href="{% url 'team_details' s.slug %}">{{ s.name }}</a>
+                            </h4>
+                            <p class="desig">{{ s.designation }}</p>
+                            {% if s.branch %}
+                            <p class="small text-muted mb-0">
+                                <i class="fa-regular fa-location-dot me-1"></i>
+                                {{ s.branch.name }}
+                            </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <!-- Fallback grid if no specialists added yet -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-wrapper h-100">
+                        <div class="wrapper-inner">
+                            <div class="image">
+                                <img src="{% static 'newleaf/assets/images/instructor/01.jpg' %}" alt="Lead Speech-Language Therapist">
+                                <ul class="social-area">
+                                    <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
+                                    <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
+                                    <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>
+                                    <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="content">
+                            <h4 class="title"><a href="#">Ms. Ayesha Rahman</a></h4>
+                            <p class="desig">Lead Speech-Language Therapist</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-wrapper h-100">
+                        <div class="wrapper-inner">
+                            <div class="image">
+                                <img src="{% static 'newleaf/assets/images/instructor/02.jpg' %}" alt="Occupational Therapist">
+                                <ul class="social-area">
+                                    <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
+                                    <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
+                                    <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>
+                                    <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="content">
+                            <h4 class="title"><a href="#">Ms. Priya Nair</a></h4>
+                            <p class="desig">Occupational Therapist</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-wrapper h-100">
+                        <div class="wrapper-inner">
+                            <div class="image">
+                                <img src="{% static 'newleaf/assets/images/instructor/03.jpg' %}" alt="Special Educator">
+                                <ul class="social-area">
+                                    <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
+                                    <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
+                                    <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>
+                                    <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="content">
+                            <h4 class="title"><a href="#">Ms. Farah Khan</a></h4>
+                            <p class="desig">Special Educator &amp; Life-Skills Coach</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <img class="banner-bg-shape-3" src="{% static 'newleaf/assets/images/banner/banner-bg-2.png' %}" alt="">
+    </section>
+    <!-- ════════════ Team grid end ════════════ -->
+
+
+    <!-- ════════════ Why our team matters ════════════ -->
+    <section class="rts-class-area rts-section-gap">
+        <div class="container">
+            <div class="section-title-area text-center">
+                <p class="pre-title justify-content-center">
+                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                    What Sets Us Apart
+                </p>
+                <h2 class="section-title">More Than Just Qualified</h2>
+                <p class="desc">
+                    Every member of our team brings both credentials and heart —<br>
+                    the combination that changes outcomes for children on the spectrum.
+                </p>
+            </div>
+
+            <div class="section-inner">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="class-wrapper h-100">
+                            <div class="wrapper-inner h-100">
+                                <div class="icon">
+                                    <img src="{% static 'newleaf/assets/images/icon/01.svg' %}" alt="">
+                                </div>
+                                <h4 class="title">Certified &amp; Trained</h4>
+                                <p class="desc">
+                                    All specialists hold professional certifications in their
+                                    field and regularly attend autism-specific continuing
+                                    education.
+                                </p>
+                                <div class="shape-icon">
+                                    <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="class-wrapper two h-100">
+                            <div class="wrapper-inner h-100">
+                                <div class="icon">
+                                    <img src="{% static 'newleaf/assets/images/icon/02.svg' %}" alt="">
+                                </div>
+                                <h4 class="title">Collaborative Approach</h4>
+                                <p class="desc">
+                                    Speech therapists, OTs, and educators share notes weekly —
+                                    so your child's plan stays coherent across every session.
+                                </p>
+                                <div class="shape-icon">
+                                    <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="class-wrapper three h-100">
+                            <div class="wrapper-inner h-100">
+                                <div class="icon">
+                                    <img src="{% static 'newleaf/assets/images/icon/03.svg' %}" alt="">
+                                </div>
+                                <h4 class="title">Family Coaching Included</h4>
+                                <p class="desc">
+                                    Therapy doesn't stop at our doors. Every specialist trains
+                                    parents and caregivers to reinforce skills at home.
+                                </p>
+                                <div class="shape-icon">
+                                    <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ Why end ════════════ -->
+
+
+    <!-- ════════════ Join / CTA ════════════ -->
+    <section class="rts-testimonials-area section-bg rts-section-gap">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h2 class="section-title mb-3">
+                        Want to Meet the Team?
+                    </h2>
+                    <p class="desc mb-4">
+                        Book a free consultation and we'll match your child with the right<br>
+                        specialist from our team.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 justify-content-center">
+                        <a href="{% url 'contact' %}" class="rts-btn btn-primary border-radius">
+                            <i class="fa-light fa-calendar-check me-2"></i>
+                            Book a Consultation
+                        </a>
+                        <a href="{% url 'contact' %}" class="rts-btn btn-border border-radius">
+                            <i class="fa-light fa-location-dot me-2"></i>
+                            Visit a Campus
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ CTA end ════════════ -->
+
+{% endblock %}

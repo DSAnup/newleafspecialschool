@@ -21,3 +21,9 @@ def about(request):
 
 def contact(request):
     return render(request, 'newleaf/contact.html')
+
+def team(request):
+    return render(request, 'newleaf/team.html')
+
+def gallery(request):
+    return render(request, 'newleaf/gallery.html')

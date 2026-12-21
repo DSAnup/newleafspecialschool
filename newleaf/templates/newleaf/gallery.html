@@ -1,0 +1,400 @@
+{% extends "newleaf/base.html" %}
+{% load static %}
+
+{% block title %}Gallery | New Leaf Special School{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'newleaf/assets/css/gallery.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <!-- ════════════ Page banner / breadcrumb ════════════ -->
+    <section class="rts-breadcrumb-area rts-section-gapBottom bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-content text-center">
+                        <h1 class="title">Gallery</h1>
+                        <nav aria-label="breadcrumb">
+                            <ul class="breadcrumb-list">
+                                <li><a href="{% url 'home' %}">Home</a></li>
+                                <li><i class="fa-light fa-chevron-right"></i></li>
+                                <li class="active">Gallery</li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="shape-image">
+            <div class="shape one" data-speed="0.04" data-revert="true">
+                <img src="{% static 'newleaf/assets/images/banner/shape/11.svg' %}" alt="shape_image">
+            </div>
+            <div class="shape two" data-speed="0.04" data-revert="true">
+                <img src="{% static 'newleaf/assets/images/banner/shape/12.svg' %}" alt="shape_image">
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ Breadcrumb end ════════════ -->
+
+
+    <!-- ════════════ Gallery ════════════ -->
+    <section class="rts-gallery-area rts-section-gap">
+        <div class="container">
+
+            <div class="section-title-area text-center">
+                <p class="pre-title justify-content-center">
+                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                    Moments at New Leaf
+                </p>
+                <h2 class="section-title">Life in Pictures</h2>
+                <p class="desc">
+                    Real moments from therapy sessions, classrooms, awareness events,<br>
+                    and celebrations across our Dhaka and Cumilla campuses.
+                </p>
+            </div>
+
+            <!-- ═══ Category filter bar ═══ -->
+            <div class="gallery-filter-bar text-center mb-5">
+                <ul class="gallery-filter-list">
+                    <li>
+                        <button class="gallery-filter-btn active" data-filter="all" type="button">
+                            <i class="fa-light fa-border-all me-1"></i> All
+                            <span class="gallery-count">12</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="gallery-filter-btn" data-filter="speech-therapy" type="button">
+                            <i class="fa-light fa-microphone-lines me-1"></i> Speech Therapy
+                            <span class="gallery-count">3</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="gallery-filter-btn" data-filter="occupational-therapy" type="button">
+                            <i class="fa-light fa-hand-holding-heart me-1"></i> Occupational Therapy
+                            <span class="gallery-count">2</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="gallery-filter-btn" data-filter="classroom" type="button">
+                            <i class="fa-light fa-chalkboard-user me-1"></i> Classroom
+                            <span class="gallery-count">3</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="gallery-filter-btn" data-filter="events" type="button">
+                            <i class="fa-light fa-calendar-star me-1"></i> Events
+                            <span class="gallery-count">2</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="gallery-filter-btn" data-filter="outdoor" type="button">
+                            <i class="fa-light fa-tree me-1"></i> Outdoor
+                            <span class="gallery-count">2</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ═══ Masonry grid — 12 demo images ═══ -->
+            <div class="gallery-grid" id="galleryGrid">
+
+                {# ─── Speech Therapy #1 ─── #}
+                <figure class="gallery-item" data-category="speech-therapy">
+                    <a href="https://picsum.photos/seed/nl-speech-1/900/1200"
+                       class="gallery-link"
+                       data-title="One-on-One Speech Session"
+                       data-caption="Therapist working with a child on articulation using picture cards."
+                       data-category-name="Speech Therapy">
+                        <img src="https://picsum.photos/seed/nl-speech-1/600/800"
+                             alt="Speech therapist working with a child using picture cards"
+                             class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-inner">
+                                <span class="gallery-cat-tag">Speech Therapy</span>
+                                <h5 class="gallery-title">One-on-One Speech Session</h5>
+                                <p class="gallery-caption">Therapist working with a child on articulation using picture cards.</p>
+                                <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </figure>
+
+                {# ─── Speech Therapy #2 ─── #}
+                <figure class="gallery-item" data-category="speech-therapy">
+                    <a href="https://picsum.photos/seed/nl-speech-2/900/700"
+                       class="gallery-link"
+                       data-title="AAC Device Practice"
+                       data-caption="Learning to communicate with augmentative and alternative communication tools."
+                       data-category-name="Speech Therapy">
+                        <img src="https://picsum.photos/seed/nl-speech-2/600/467"
+                             alt="Child learning with an AAC communication device"
+                             class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-inner">
+                                <span class="gallery-cat-tag">Speech Therapy</span>
+                                <h5 class="gallery-title">AAC Device Practice</h5>
+                                <p class="gallery-caption">Learning to communicate with augmentative and alternative communication tools.</p>
+                                <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </figure>
+
+                {# ─── Speech Therapy #3 ─── #}
+                <figure class="gallery-item" data-category="speech-therapy">
+                    <a href="https://picsum.photos/seed/nl-speech-3/900/900"
+                       class="gallery-link"
+                       data-title="Storytime &amp; Language"
+                       data-caption="Building vocabulary and comprehension through picture books."
+                       data-category-name="Speech Therapy">
+                        <img src="https://picsum.photos/seed/nl-speech-3/600/600"
+                             alt="Therapist reading a picture book with a child"
+                             class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-inner">
+                                <span class="gallery-cat-tag">Speech Therapy</span>
+                                <h5 class="gallery-title">Storytime &amp; Language</h5>
+                                <p class="gallery-caption">Building vocabulary and comprehension through picture books.</p>
+                                <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </figure>
+
+                {# ─── Occupational Therapy #1 ─── #}
+                <figure class="gallery-item" data-category="occupational-therapy">
+                    <a href="https://picsum.photos/seed/nl-ot-1/900/1200"
+                       class="gallery-link"
+                       data-title="Sensory Play Station"
+                       data-caption="Exploring textures and colours in a calm, sensory-friendly corner."
+                       data-category-name="Occupational Therapy">
+                        <img src="https://picsum.photos/seed/nl-ot-1/600/800"
+                             alt="Child exploring sensory play materials"
+                             class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-inner">
+                                <span class="gallery-cat-tag">Occupational Therapy</span>
+                                <h5 class="gallery-title">Sensory Play Station</h5>
+                                <p class="gallery-caption">Exploring textures and colours in a calm, sensory-friendly corner.</p>
+                                <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </figure>
+
+                {# ─── Occupational Therapy #2 ─── #}
+                <figure class="gallery-item" data-category="occupational-therapy">
+                    <a href="https://picsum.photos/seed/nl-ot-2/900/700"
+                       class="gallery-link"
+                       data-title="Fine-Motor Skills Practice"
+                       data-caption="Working with blocks, beads and puzzles to develop hand control."
+                       data-category-name="Occupational Therapy">
+                        <img src="https://picsum.photos/seed/nl-ot-2/600/467"
+                             alt="Child practising fine-motor skills with blocks and beads"
+                             class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-inner">
+                                <span class="gallery-cat-tag">Occupational Therapy</span>
+                                <h5 class="gallery-title">Fine-Motor Skills Practice</h5>
+                                <p class="gallery-caption">Working with blocks, beads and puzzles to develop hand control.</p>
+                                <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </figure>
+
+                {# ─── Classroom #1 ─── #}
+                <figure class="gallery-item" data-category="classroom">
+                    <a href="https://picsum.photos/seed/nl-class-1/900/700"
+                       class="gallery-link"
+                       data-title="Pre-Academic Classroom"
+                       data-caption="Small-group learning with visual schedules and sensory supports."
+                       data-category-name="Classroom">
+                        <img src="https://picsum.photos/seed/nl-class-1/600/467"
+                             alt="Small-group classroom with visual schedules"
+                             class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-inner">
+                                <span class="gallery-cat-tag">Classroom</span>
+                                <h5 class="gallery-title">Pre-Academic Classroom</h5>
+                                <p class="gallery-caption">Small-group learning with visual schedules and sensory supports.</p>
+                                <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </figure>
+
+                {# ─── Classroom #2 ─── #}
+                <figure class="gallery-item" data-category="classroom">
+                    <a href="https://picsum.photos/seed/nl-class-2/900/1200"
+                       class="gallery-link"
+                       data-title="Art &amp; Creativity Session"
+                       data-caption="Expressing feelings through colours, shapes and safe art materials."
+                       data-category-name="Classroom">
+                        <img src="https://picsum.photos/seed/nl-class-2/600/800"
+                             alt="Child painting with support in an art session"
+                             class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-inner">
+                                <span class="gallery-cat-tag">Classroom</span>
+                                <h5 class="gallery-title">Art &amp; Creativity Session</h5>
+                                <p class="gallery-caption">Expressing feelings through colours, shapes and safe art materials.</p>
+                                <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </figure>
+
+                {# ─── Classroom #3 ─── #}
+                <figure class="gallery-item" data-category="classroom">
+                    <a href="https://picsum.photos/seed/nl-class-3/900/900"
+                       class="gallery-link"
+                       data-title="Story Circle"
+                       data-caption="Building social attention and turn-taking through group stories."
+                       data-category-name="Classroom">
+                        <img src="https://picsum.photos/seed/nl-class-3/600/600"
+                             alt="Children sitting in a story circle"
+                             class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-inner">
+                                <span class="gallery-cat-tag">Classroom</span>
+                                <h5 class="gallery-title">Story Circle</h5>
+                                <p class="gallery-caption">Building social attention and turn-taking through group stories.</p>
+                                <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </figure>
+
+                {# ─── Events #1 ─── #}
+                <figure class="gallery-item" data-category="events">
+                    <a href="https://picsum.photos/seed/nl-event-1/900/700"
+                       class="gallery-link"
+                       data-title="World Autism Awareness Day"
+                       data-caption="Families, therapists and children came together for our open house."
+                       data-category-name="Events">
+                        <img src="https://picsum.photos/seed/nl-event-1/600/467"
+                             alt="Families gathered at World Autism Awareness Day open house"
+                             class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-inner">
+                                <span class="gallery-cat-tag">Events</span>
+                                <h5 class="gallery-title">World Autism Awareness Day</h5>
+                                <p class="gallery-caption">Families, therapists and children came together for our open house.</p>
+                                <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </figure>
+
+                {# ─── Events #2 ─── #}
+                <figure class="gallery-item" data-category="events">
+                    <a href="https://picsum.photos/seed/nl-event-2/900/1200"
+                       class="gallery-link"
+                       data-title="Parent Workshop"
+                       data-caption="A hands-on workshop on supporting speech at home."
+                       data-category-name="Events">
+                        <img src="https://picsum.photos/seed/nl-event-2/600/800"
+                             alt="Parents attending a speech-at-home workshop"
+                             class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-inner">
+                                <span class="gallery-cat-tag">Events</span>
+                                <h5 class="gallery-title">Parent Workshop</h5>
+                                <p class="gallery-caption">A hands-on workshop on supporting speech at home.</p>
+                                <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </figure>
+
+                {# ─── Outdoor #1 ─── #}
+                <figure class="gallery-item" data-category="outdoor">
+                    <a href="https://picsum.photos/seed/nl-out-1/900/900"
+                       class="gallery-link"
+                       data-title="Sensory-Friendly Sports Day"
+                       data-caption="A quiet-paced sports day designed for children with sensory sensitivities."
+                       data-category-name="Outdoor">
+                        <img src="https://picsum.photos/seed/nl-out-1/600/600"
+                             alt="Children on the outdoor field during a sensory-friendly sports day"
+                             class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-inner">
+                                <span class="gallery-cat-tag">Outdoor</span>
+                                <h5 class="gallery-title">Sensory-Friendly Sports Day</h5>
+                                <p class="gallery-caption">A quiet-paced sports day designed for children with sensory sensitivities.</p>
+                                <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </figure>
+
+                {# ─── Outdoor #2 ─── #}
+                <figure class="gallery-item" data-category="outdoor">
+                    <a href="https://picsum.photos/seed/nl-out-2/900/700"
+                       class="gallery-link"
+                       data-title="Garden Playtime"
+                       data-caption="Outdoor play supporting motor skills and gentle social interaction."
+                       data-category-name="Outdoor">
+                        <img src="https://picsum.photos/seed/nl-out-2/600/467"
+                             alt="Child in the school garden with a therapist nearby"
+                             class="gallery-img" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-inner">
+                                <span class="gallery-cat-tag">Outdoor</span>
+                                <h5 class="gallery-title">Garden Playtime</h5>
+                                <p class="gallery-caption">Outdoor play supporting motor skills and gentle social interaction.</p>
+                                <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </figure>
+
+            </div>
+            {# ═══ End demo grid ═══ #}
+
+        </div>
+    </section>
+    <!-- ════════════ Gallery end ════════════ -->
+
+
+    <!-- ════════════ Lightbox Modal ════════════ -->
+    <div class="modal fade gallery-lightbox-modal" id="galleryLightbox" tabindex="-1"
+         aria-hidden="true" aria-labelledby="galleryLightboxLabel">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content bg-dark border-0 overflow-hidden">
+
+                <button type="button" class="btn-close btn-close-white gallery-lb-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+
+                <div class="gallery-lb-body position-relative">
+                    <button class="gallery-lb-nav gallery-lb-prev" id="lbPrev" aria-label="Previous">
+                        <i class="fa-light fa-chevron-left"></i>
+                    </button>
+                    <img src="" alt="" id="lbImage" class="gallery-lb-image">
+                    <button class="gallery-lb-nav gallery-lb-next" id="lbNext" aria-label="Next">
+                        <i class="fa-light fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="gallery-lb-footer p-3 text-center">
+                    <span class="badge bg-primary mb-2" id="lbCategory"></span>
+                    <h5 class="text-white mb-1" id="galleryLightboxLabel"></h5>
+                    <p class="text-white-50 small mb-0" id="lbCaption"></p>
+                    <p class="text-white-50 small mb-0 mt-1">
+                        <span id="lbCounter"></span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ════════════ Lightbox end ════════════ -->
+
+{% endblock %}
+
+
+{% block extra_js %}
+    <script src="{% static 'newleaf/assets/js/gallery.js' %}"></script>
+{% endblock %}

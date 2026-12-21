@@ -1,0 +1,708 @@
+{% extends "newleaf/base.html" %}
+{% load static %}
+
+{% block title %}About Us | New Leaf Special School{% endblock %}
+
+{% block content %}
+
+    <!-- ════════════ Page banner / breadcrumb ════════════ -->
+    <section class="rts-breadcrumb-area rts-section-gapBottom bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-content text-center">
+                        <h1 class="title">About Us</h1>
+                        <nav aria-label="breadcrumb">
+                            <ul class="breadcrumb-list">
+                                <li><a href="{% url 'home' %}">Home</a></li>
+                                <li><i class="fa-light fa-chevron-right"></i></li>
+                                <li class="active">About Us</li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="shape-image">
+            <div class="shape one" data-speed="0.04" data-revert="true">
+                <img src="{% static 'newleaf/assets/images/banner/shape/11.svg' %}" alt="shape_image">
+            </div>
+            <div class="shape two" data-speed="0.04" data-revert="true">
+                <img src="{% static 'newleaf/assets/images/banner/shape/12.svg' %}" alt="shape_image">
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ Breadcrumb end ════════════ -->
+
+
+    <!-- ════════════ Intro — who we are ════════════ -->
+    <section class="rts-about-area rts-shape-move rts-section-gap">
+        <div class="container">
+            <div class="section-inner">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="about-image position-relative">
+                            <img src="{% static 'newleaf/assets/images/banner/12.jpeg' %}"
+                                 width="630"
+                                 alt="A speech therapy session at New Leaf Special School">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="about-content">
+                            <div class="section-title-area">
+                                <p class="pre-title">
+                                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                                    Who We Are
+                                </p>
+                                <h2 class="section-title">
+                                    Helping Every Child on the Autism Spectrum Find Their Voice
+                                </h2>
+                                <p class="desc">
+                                    New Leaf Special School is a dedicated centre for children with
+                                    autism spectrum disorder and communication challenges. Since our
+                                    founding, we have helped hundreds of families across Dhaka and
+                                    Cumilla turn daily struggles into milestones — with evidence-based
+                                    therapies, individualised education, and a deeply compassionate
+                                    team.
+                                </p>
+                            </div>
+
+                            <ul class="about-wrapper">
+                                <li class="wrapper-list">
+                                    <div class="list-inner">
+                                        <div class="icon">
+                                            <img src="{% static 'newleaf/assets/images/icon/01.svg' %}" alt="">
+                                        </div>
+                                        <div class="content">
+                                            <h4 class="title">Our Mission</h4>
+                                            <p class="desc">
+                                                To help every child with autism reach their fullest
+                                                potential through evidence-based speech and occupational
+                                                therapy, and compassionate, individualised education.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="wrapper-list">
+                                    <div class="list-inner">
+                                        <div class="icon">
+                                            <img src="{% static 'newleaf/assets/images/icon/02.svg' %}" alt="">
+                                        </div>
+                                        <div class="content">
+                                            <h4 class="title">Our Vision</h4>
+                                            <p class="desc">
+                                                A Bangladesh where every child on the autism spectrum has
+                                                access to quality therapy, inclusive education, and a
+                                                community that understands them.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+
+                            <div class="about-btn-area">
+                                <a href="{% url 'contact' %}" class="rts-btn btn-primary border-radius">
+                                    Book a Consultation
+                                </a>
+                                <a href="{% url 'contact' %}" class="rts-btn btn-border border-radius ms-2">
+                                    Visit Our Campuses
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="shape-image">
+            <div class="shape one" data-speed="0.04" data-revert="true">
+                <img src="{% static 'newleaf/assets/images/banner/shape/08.svg' %}" alt="shape_image">
+            </div>
+            <div class="shape two" data-speed="0.04" data-revert="true">
+                <img src="{% static 'newleaf/assets/images/banner/shape/09.svg' %}" alt="shape_image">
+            </div>
+            <div class="shape three" data-speed="0.04">
+                <img src="{% static 'newleaf/assets/images/banner/shape/10.svg' %}" alt="shape_image">
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ Intro end ════════════ -->
+
+
+    <!-- ════════════ Impact statistics ════════════ -->
+    <section class="rts-counter-area rts-section-gapBottom">
+        <div class="container">
+            <div class="row g-4 text-center">
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="class-wrapper h-100">
+                        <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
+                            <h2 class="fw-bold mb-1 display-5 text-primary">500+</h2>
+                            <p class="mb-0 text-muted">Children Supported</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="class-wrapper two h-100">
+                        <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
+                            <h2 class="fw-bold mb-1 display-5 text-primary">25+</h2>
+                            <p class="mb-0 text-muted">Certified Specialists</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="class-wrapper three h-100">
+                        <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
+                            <h2 class="fw-bold mb-1 display-5 text-primary">2</h2>
+                            <p class="mb-0 text-muted">Branches (Dhaka &amp; Cumilla)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="class-wrapper four h-100">
+                        <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
+                            <h2 class="fw-bold mb-1 display-5 text-primary">10+</h2>
+                            <p class="mb-0 text-muted">Years of Combined Experience</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ Stats end ════════════ -->
+
+
+    <!-- ════════════ Our story / why we exist ════════════ -->
+    <section class="rts-course-area rts-shape-move section-bg">
+        <div class="container">
+            <div class="section-title-area text-center">
+                <p class="pre-title justify-content-center">
+                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                    Our Story
+                </p>
+                <h2 class="section-title">Why New Leaf Exists</h2>
+                <p class="desc">
+                    A personal story became a school — and that school became a community.
+                </p>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-4">
+                    <div class="course-wrapper h-100">
+                        <div class="wrapper-inner h-100 d-flex flex-column">
+                            <div class="image">
+                                <img src="{% static 'newleaf/assets/images/course/01.jpg' %}"
+                                     alt="A parent and child at the beginning of their journey">
+                            </div>
+                            <div class="content">
+                                <h4 class="title">The Beginning</h4>
+                                <p class="desc">
+                                    New Leaf started when a small group of parents and therapists
+                                    realised how few options existed in Bangladesh for children
+                                    with autism — and how many families were navigating the
+                                    journey alone.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="course-wrapper two h-100">
+                        <div class="wrapper-inner h-100 d-flex flex-column">
+                            <div class="image">
+                                <img src="{% static 'newleaf/assets/images/course/02.jpg' %}"
+                                     alt="Specialists collaborating on a child's therapy plan">
+                            </div>
+                            <div class="content">
+                                <h4 class="title">Growing Together</h4>
+                                <p class="desc">
+                                    What began as one small therapy room is now a multi-disciplinary
+                                    team of speech therapists, occupational therapists, behaviour
+                                    specialists, and special educators across two branches.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="course-wrapper three h-100">
+                        <div class="wrapper-inner h-100 d-flex flex-column">
+                            <div class="image">
+                                <img src="{% static 'newleaf/assets/images/course/03.jpg' %}"
+                                     alt="A child celebrating a milestone with their therapist">
+                            </div>
+                            <div class="content">
+                                <h4 class="title">Where We Are Today</h4>
+                                <p class="desc">
+                                    We serve hundreds of families across Dhaka and Cumilla — with
+                                    individualised therapy plans, inclusive classrooms, parent
+                                    training, and community awareness programs.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="shape-image">
+            <div class="shape one" data-speed="0.04" data-revert="true">
+                <img src="{% static 'newleaf/assets/images/banner/shape/11.svg' %}" alt="shape_image">
+            </div>
+            <div class="shape two" data-speed="0.04" data-revert="true">
+                <img src="{% static 'newleaf/assets/images/banner/shape/12.svg' %}" alt="shape_image">
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ Story end ════════════ -->
+
+
+    <!-- ════════════ Core values ════════════ -->
+    <section class="rts-class-area rts-section-gap">
+        <div class="container">
+            <div class="section-title-area text-center">
+                <p class="pre-title justify-content-center">
+                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                    Our Values
+                </p>
+                <h2 class="section-title">What Guides Everything We Do</h2>
+                <p class="desc">
+                    Four principles shape every therapy session, every classroom moment,<br>
+                    and every conversation with a parent.
+                </p>
+            </div>
+
+            <div class="section-inner">
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="class-wrapper h-100">
+                            <div class="wrapper-inner h-100">
+                                <div class="icon">
+                                    <img src="{% static 'newleaf/assets/images/icon/03.svg' %}" alt="">
+                                </div>
+                                <h4 class="title">Child First</h4>
+                                <p class="desc">
+                                    Every decision begins with one question — what is best for
+                                    this child today?
+                                </p>
+                                <div class="shape-icon">
+                                    <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="class-wrapper two h-100">
+                            <div class="wrapper-inner h-100">
+                                <div class="icon">
+                                    <img src="{% static 'newleaf/assets/images/icon/04.svg' %}" alt="">
+                                </div>
+                                <h4 class="title">Evidence-Based</h4>
+                                <p class="desc">
+                                    Our therapies are grounded in proven, peer-reviewed research
+                                    — not fads or guesses.
+                                </p>
+                                <div class="shape-icon">
+                                    <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="class-wrapper three h-100">
+                            <div class="wrapper-inner h-100">
+                                <div class="icon">
+                                    <img src="{% static 'newleaf/assets/images/icon/05.svg' %}" alt="">
+                                </div>
+                                <h4 class="title">Family Partnership</h4>
+                                <p class="desc">
+                                    Parents are co-therapists. We train, coach, and walk
+                                    alongside every family.
+                                </p>
+                                <div class="shape-icon">
+                                    <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="class-wrapper four h-100">
+                            <div class="wrapper-inner h-100">
+                                <div class="icon">
+                                    <img src="{% static 'newleaf/assets/images/icon/06.svg' %}" alt="">
+                                </div>
+                                <h4 class="title">Respect &amp; Dignity</h4>
+                                <p class="desc">
+                                    Every child is treated with the dignity, patience, and
+                                    respect they deserve.
+                                </p>
+                                <div class="shape-icon">
+                                    <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ Values end ════════════ -->
+
+
+    <!-- ════════════ What we offer ════════════ -->
+    <section class="rts-team-area section-bg rts-section-gap">
+        <div class="container">
+            <div class="section-title-area text-center">
+                <p class="pre-title justify-content-center">
+                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                    What We Offer
+                </p>
+                <h2 class="section-title">A Complete Support System for Your Child</h2>
+                <p class="desc">
+                    Every service we provide is designed to work together — so your child<br>
+                    receives consistent, coordinated care across every therapy and classroom.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="class-wrapper h-100">
+                        <div class="wrapper-inner h-100">
+                            <div class="icon">
+                                <img src="{% static 'newleaf/assets/images/icon/07.svg' %}" alt="">
+                            </div>
+                            <h4 class="title">Speech &amp; Language Therapy</h4>
+                            <p class="desc">
+                                One-on-one and group sessions for verbal, non-verbal, and
+                                minimally-verbal children — including AAC support.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="class-wrapper two h-100">
+                        <div class="wrapper-inner h-100">
+                            <div class="icon">
+                                <img src="{% static 'newleaf/assets/images/icon/08.svg' %}" alt="">
+                            </div>
+                            <h4 class="title">Occupational Therapy</h4>
+                            <p class="desc">
+                                Sensory integration, fine-motor support, and daily-living
+                                independence — tailored to each child's sensory profile.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="class-wrapper three h-100">
+                        <div class="wrapper-inner h-100">
+                            <div class="icon">
+                                <img src="{% static 'newleaf/assets/images/icon/09.svg' %}" alt="">
+                            </div>
+                            <h4 class="title">Behaviour &amp; Social Skills</h4>
+                            <p class="desc">
+                                ABA-informed strategies to reduce challenging behaviour
+                                and build meaningful social connections.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="class-wrapper four h-100">
+                        <div class="wrapper-inner h-100">
+                            <div class="icon">
+                                <img src="{% static 'newleaf/assets/images/icon/10.svg' %}" alt="">
+                            </div>
+                            <h4 class="title">Individualised Education</h4>
+                            <p class="desc">
+                                Sensory-friendly classrooms, pre-academic skills, and
+                                inclusive learning plans.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="class-wrapper h-100">
+                        <div class="wrapper-inner h-100">
+                            <div class="icon">
+                                <img src="{% static 'newleaf/assets/images/icon/11.svg' %}" alt="">
+                            </div>
+                            <h4 class="title">Parent Training</h4>
+                            <p class="desc">
+                                Workshops and one-on-one coaching so families can carry
+                                therapy strategies into everyday life.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="class-wrapper two h-100">
+                        <div class="wrapper-inner h-100">
+                            <div class="icon">
+                                <img src="{% static 'newleaf/assets/images/icon/03.svg' %}" alt="">
+                            </div>
+                            <h4 class="title">Community Awareness</h4>
+                            <p class="desc">
+                                Awareness days, school outreach, and advocacy — because a
+                                supportive community changes outcomes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <img class="banner-bg-shape-3" src="{% static 'newleaf/assets/images/banner/banner-bg-2.png' %}" alt="">
+    </section>
+    <!-- ════════════ What we offer end ════════════ -->
+
+
+    <!-- ════════════ Our team (specialists) ════════════ -->
+    <section class="rts-team-area rts-section-gap">
+        <div class="container">
+            <div class="section-title-area text-center">
+                <p class="pre-title justify-content-center">
+                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                    Our Team
+                </p>
+                <h2 class="section-title">Meet the Specialists Behind Every Milestone</h2>
+                <p class="desc">
+                    Certified speech-language therapists, occupational therapists,<br>
+                    and special educators with deep experience in autism support.
+                </p>
+            </div>
+
+            <div class="slider-inner">
+                <div class="swiper mySwiper-category-1 swiper-data" data-swiper='{
+                            "spaceBetween":30,
+                            "slidesPerView":3,
+                            "loop": true,
+                            "speed": 1500,
+                            "pagination":{
+                                "el": ".swiper-pagination-about-team",
+                                "clickable": "true"
+                            },
+                            "autoplay":{
+                                "delay":"4000"
+                            },
+                            "breakpoints":{
+                            "0":{"slidesPerView":1,"spaceBetween":30},
+                            "320":{"slidesPerView":1,"spaceBetween":30},
+                            "480":{"slidesPerView":1,"spaceBetween":30},
+                            "640":{"slidesPerView":2,"spaceBetween":30},
+                            "840":{"slidesPerView":2,"spaceBetween":30},
+                            "1140":{"slidesPerView":3,"spaceBetween":30}
+                            }
+                        }'>
+                    <div class="swiper-wrapper">
+                        {% for s in specialists %}
+                        <div class="swiper-slide">
+                            <div class="team-wrapper">
+                                <div class="wrapper-inner">
+                                    <div class="image">
+                                        {% if s.photo %}
+                                            <img src="{{ s.photo.url }}" alt="{{ s.name }}">
+                                        {% else %}
+                                            <img src="{% static 'newleaf/assets/images/instructor/01.jpg' %}" alt="{{ s.name }}">
+                                        {% endif %}
+                                        <ul class="social-area">
+                                            {% if s.facebook %}<li><a href="{{ s.facebook }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt="Facebook"></a></li>{% endif %}
+                                            {% if s.instagram %}<li><a href="{{ s.instagram }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt="Instagram"></a></li>{% endif %}
+                                            {% if s.twitter %}<li><a href="{{ s.twitter }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt="Twitter"></a></li>{% endif %}
+                                            {% if s.linkedin %}<li><a href="{{ s.linkedin }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt="LinkedIn"></a></li>{% endif %}
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="content">
+                                    <h4 class="title"><a href="{% url 'team_details' s.slug %}">{{ s.name }}</a></h4>
+                                    <p class="desig">{{ s.designation }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="swiper-slide">
+                            <div class="team-wrapper">
+                                <div class="wrapper-inner">
+                                    <div class="image">
+                                        <img src="{% static 'newleaf/assets/images/instructor/01.jpg' %}" alt="Lead Speech-Language Therapist">
+                                        <ul class="social-area">
+                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
+                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
+                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>
+                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="content">
+                                    <h4 class="title"><a href="#">Ms. Ayesha Rahman</a></h4>
+                                    <p class="desig">Lead Speech-Language Therapist</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="swiper-pagination-about-team"></div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="{% url 'team' %}" class="rts-btn btn-primary border-radius">
+                    View Full Team
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ Team end ════════════ -->
+
+
+    <!-- ════════════ Two branches ════════════ -->
+    <section class="rts-contact-info-area rts-section-gap section-bg">
+        <div class="container">
+            <div class="section-title-area text-center">
+                <p class="pre-title justify-content-center">
+                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                    Our Campuses
+                </p>
+                <h2 class="section-title">Two Branches, One Mission</h2>
+                <p class="desc">
+                    Both of our campuses deliver the full range of therapies — choose the<br>
+                    one closest to your family, or speak to us for a recommendation.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                {% for b in branches %}
+                <div class="col-lg-5 col-md-6">
+                    <div class="class-wrapper {% if not forloop.first %}two{% endif %} h-100">
+                        <div class="wrapper-inner text-center h-100 d-flex flex-column">
+                            <div class="icon">
+                                <img src="{% static 'newleaf/assets/images/icon/01.svg' %}" alt="">
+                            </div>
+                            <h4 class="title">
+                                {{ b.name }}
+                                {% if b.is_main %}
+                                    <span class="badge bg-primary ms-2 align-middle"
+                                          style="font-size:11px; letter-spacing:.5px;">Main</span>
+                                {% endif %}
+                            </h4>
+                            <p class="desc mb-3">
+                                <i class="fa-regular fa-location-dot me-1"></i>
+                                {{ b.address }}
+                            </p>
+                            <p class="desc mb-3">
+                                <a href="tel:{{ b.phone }}" class="d-inline-flex align-items-center gap-2">
+                                    <i class="fa-regular fa-phone"></i> {{ b.phone }}
+                                </a>
+                            </p>
+                            <div class="about-btn-area mt-auto pt-3">
+                                <a href="{% url 'contact' %}?branch={{ b.slug }}"
+                                   class="rts-btn btn-primary border-radius">
+                                    Enquire at {{ b.name }}
+                                </a>
+                            </div>
+                            <div class="shape-icon">
+                                <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-lg-5 col-md-6">
+                    <div class="class-wrapper h-100">
+                        <div class="wrapper-inner text-center h-100 d-flex flex-column">
+                            <div class="icon">
+                                <img src="{% static 'newleaf/assets/images/icon/01.svg' %}" alt="">
+                            </div>
+                            <h4 class="title">
+                                Head Branch
+                                <span class="badge bg-primary ms-2 align-middle"
+                                      style="font-size:11px;">Main</span>
+                            </h4>
+                            <p class="desc mb-3">
+                                <i class="fa-regular fa-location-dot me-1"></i>
+                                383/A, Ekota Sarak, Khilgaon Chowrasta, Dhaka
+                            </p>
+                            <p class="desc mb-3">
+                                <a href="tel:01703846708" class="d-inline-flex align-items-center gap-2">
+                                    <i class="fa-regular fa-phone"></i> 01703846708
+                                </a>
+                            </p>
+                            <div class="about-btn-area mt-auto pt-3">
+                                <a href="{% url 'contact' %}" class="rts-btn btn-primary border-radius">
+                                    Enquire at Head Branch
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-md-6">
+                    <div class="class-wrapper two h-100">
+                        <div class="wrapper-inner text-center h-100 d-flex flex-column">
+                            <div class="icon">
+                                <img src="{% static 'newleaf/assets/images/icon/02.svg' %}" alt="">
+                            </div>
+                            <h4 class="title">Cumilla Branch</h4>
+                            <p class="desc mb-3">
+                                <i class="fa-regular fa-location-dot me-1"></i>
+                                447, Nahar Villa, Nazrul Avenue, Kandirpar, Cumilla
+                            </p>
+                            <p class="desc mb-3">
+                                <a href="tel:01883949993" class="d-inline-flex align-items-center gap-2">
+                                    <i class="fa-regular fa-phone"></i> 01883949993
+                                </a>
+                            </p>
+                            <div class="about-btn-area mt-auto pt-3">
+                                <a href="{% url 'contact' %}" class="rts-btn btn-primary border-radius">
+                                    Enquire at Cumilla Branch
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ Two branches end ════════════ -->
+
+
+    <!-- ════════════ CTA ════════════ -->
+    <section class="rts-testimonials-area rts-section-gap">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h2 class="section-title mb-3">
+                        Ready to Take the Next Step?
+                    </h2>
+                    <p class="desc mb-4">
+                        Whether you're just starting to explore support options or looking for a<br>
+                        new therapy team — we're here to help. Reach out for a free initial
+                        consultation.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 justify-content-center">
+                        <a href="{% url 'contact' %}" class="rts-btn btn-primary border-radius">
+                            <i class="fa-light fa-calendar-check me-2"></i>
+                            Book a Free Consultation
+                        </a>
+                        <a href="{% url 'contact' %}" class="rts-btn btn-border border-radius">
+                            <i class="fa-light fa-location-dot me-2"></i>
+                            Visit a Campus
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ════════════ CTA end ════════════ -->
+
+{% endblock %}
