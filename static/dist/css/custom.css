@@ -56,3 +56,9 @@ svg {
 .dropdown-menu > a.dropdown-item.active {
     color: #2563eb;
 }
+
+/* Counter section - white text on dark background */
+.rts-counter-area h2,
+.rts-counter-area p {
+    color: #fff !important;
+}
