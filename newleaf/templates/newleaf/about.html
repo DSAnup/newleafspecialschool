@@ -509,31 +509,6 @@
                             }
                         }'>
                     <div class="swiper-wrapper">
-                        {% for s in specialists %}
-                        <div class="swiper-slide">
-                            <div class="team-wrapper">
-                                <div class="wrapper-inner">
-                                    <div class="image">
-                                        {% if s.photo %}
-                                            <img src="{{ s.photo.url }}" alt="{{ s.name }}">
-                                        {% else %}
-                                            <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="{{ s.name }}">
-                                        {% endif %}
-                                        <ul class="social-area">
-                                            {% if s.facebook %}<li><a href="{{ s.facebook }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt="Facebook"></a></li>{% endif %}
-                                            {% if s.instagram %}<li><a href="{{ s.instagram }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt="Instagram"></a></li>{% endif %}
-                                            {% if s.twitter %}<li><a href="{{ s.twitter }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt="Twitter"></a></li>{% endif %}
-                                            {% if s.linkedin %}<li><a href="{{ s.linkedin }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt="LinkedIn"></a></li>{% endif %}
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="content">
-                                    <h4 class="title"><a href="{% url 'team' %}">{{ s.name }}</a></h4>
-                                    <p class="desig">{{ s.designation }}</p>
-                                </div>
-                            </div>
-                        </div>
-                        {% empty %}
                         <div class="swiper-slide">
                             <div class="team-wrapper">
                                 <div class="wrapper-inner">
@@ -591,7 +566,6 @@
                                 </div>
                             </div>
                         </div>
-                        {% endfor %}
                     </div>
                 </div>
                 <div class="swiper-pagination-about-team"></div>
@@ -622,42 +596,6 @@
             </div>
 
             <div class="row g-4 justify-content-center">
-                {% for b in branches %}
-                <div class="col-lg-5 col-md-6">
-                    <div class="class-wrapper {% if not forloop.first %}two{% endif %} h-100">
-                        <div class="wrapper-inner text-center h-100 d-flex flex-column">
-                            <div class="icon">
-                                <img src="{% static 'newleaf/assets/images/icon/01.svg' %}" alt="">
-                            </div>
-                            <h4 class="title">
-                                {{ b.name }}
-                                {% if b.is_main %}
-                                    <span class="badge bg-primary ms-2 align-middle"
-                                          style="font-size:11px; letter-spacing:.5px;">Main</span>
-                                {% endif %}
-                            </h4>
-                            <p class="desc mb-3">
-                                <i class="fa-regular fa-location-dot me-1"></i>
-                                {{ b.address }}
-                            </p>
-                            <p class="desc mb-3">
-                                <a href="tel:{{ b.phone }}" class="d-inline-flex align-items-center gap-2">
-                                    <i class="fa-regular fa-phone"></i> {{ b.phone }}
-                                </a>
-                            </p>
-                            <div class="about-btn-area mt-auto pt-3">
-                                <a href="{% url 'contact' %}?branch={{ b.slug }}"
-                                   class="rts-btn btn-primary border-radius">
-                                    Enquire at {{ b.name }}
-                                </a>
-                            </div>
-                            <div class="shape-icon">
-                                <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                {% empty %}
                 <div class="col-lg-5 col-md-6">
                     <div class="class-wrapper h-100">
                         <div class="wrapper-inner text-center h-100 d-flex flex-column">
@@ -710,7 +648,6 @@
                         </div>
                     </div>
                 </div>
-                {% endfor %}
             </div>
         </div>
     </section>

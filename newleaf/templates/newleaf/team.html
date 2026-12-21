@@ -117,39 +117,6 @@
             </div>
 
             <div class="row g-4">
-                {% for s in specialists %}
-                <div class="col-lg-4 col-md-6">
-                    <div class="team-wrapper h-100">
-                        <div class="wrapper-inner">
-                            <div class="image">
-                                {% if s.photo %}
-                                    <img src="{{ s.photo.url }}" alt="{{ s.name }}">
-                                {% else %}
-                                    <img src="{% static 'newleaf/assets/images/instructor/01.jpg' %}" alt="{{ s.name }}">
-                                {% endif %}
-                                <ul class="social-area">
-                                    {% if s.facebook %}<li><a href="{{ s.facebook }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt="Facebook"></a></li>{% endif %}
-                                    {% if s.instagram %}<li><a href="{{ s.instagram }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt="Instagram"></a></li>{% endif %}
-                                    {% if s.twitter %}<li><a href="{{ s.twitter }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt="Twitter"></a></li>{% endif %}
-                                    {% if s.linkedin %}<li><a href="{{ s.linkedin }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt="LinkedIn"></a></li>{% endif %}
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="content">
-                            <h4 class="title">
-                                <a href="{% url 'team' %}">{{ s.name }}</a>
-                            </h4>
-                            <p class="desig">{{ s.designation }}</p>
-                            {% if s.branch %}
-                            <p class="small text-muted mb-0">
-                                <i class="fa-regular fa-location-dot me-1"></i>
-                                {{ s.branch.name }}
-                            </p>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-                {% empty %}
                 <!-- Fallback grid if no specialists added yet -->
                 <div class="col-lg-4 col-md-6">
                     <div class="team-wrapper h-100">
@@ -208,7 +175,6 @@
                         </div>
                     </div>
                 </div>
-                {% endfor %}
             </div>
         </div>
         <img class="banner-bg-shape-3" src="{% static 'newleaf/assets/images/banner/banner-bg-2.png' %}" alt="">
