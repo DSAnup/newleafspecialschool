@@ -101,9 +101,12 @@
                             </ul>
 
                             <div class="about-btn-area d-flex gap-3">
-                                <a href="{% url 'contact' %}" class="rts-btn btn-primary border-radius">
-                                    Book a Consultation
+                                <!-- Book a Free Consultation Modal Trigger -->
+                                <a href="#contactConsultationModal" class="rts-btn btn-primary border-radius" data-bs-toggle="modal">
+                                    <i class="fa-light fa-calendar-check me-2"></i>
+                                    Book a Free Consultation
                                 </a>
+
                                 <a href="{% url 'contact' %}" class="rts-btn btn-border border-radius">
                                     Visit Our Campuses
                                 </a>
@@ -690,7 +693,7 @@
                         consultation.
                     </p>
                     <div class="d-flex flex-wrap gap-3 justify-content-center">
-                        <a href="{% url 'contact' %}" class="rts-btn btn-primary border-radius">
+                        <a href="#contactConsultationModal" class="rts-btn btn-primary border-radius" data-bs-toggle="modal">
                             <i class="fa-light fa-calendar-check me-2"></i>
                             Book a Free Consultation
                         </a>
@@ -705,4 +708,81 @@
     </section>
     <!-- ════════════ CTA end ════════════ -->
 
+<!-- Contact Consultation Modal -->
+<div class="modal fade" id="contactConsultationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fa-light fa-calendar-check me-2 text-primary"></i> Book a Free Consultation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form action="{% url 'contact' %}" method="POST" class="contact-form modal-form" novalidate>
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold" for="id_full_name">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" name="full_name" class="form-control" placeholder="e.g. Sarah Ahmed" required>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label class="form-label fw-semibold" for="id_email">Email <span class="text-danger">*</span></label>
+                                <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label fw-semibold" for="id_phone">Phone</label>
+                                <input type="tel" name="phone" class="form-control" placeholder="01XXXXXXXXX">
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold" for="id_branch">Branch <span class="text-danger">*</span></label>
+                                <select name="branch" class="form-select" required>
+                                    <option value="">— Select a branch —</option>
+                                    <option value="head" {% if request.GET.branch == 'head' %}selected{% endif %}>Head Branch (Dhaka)</option>
+                                    <option value="cumilla" {% if request.GET.branch == 'cumilla' %}selected{% endif %}>Cumilla Branch</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold" for="id_subject">Subject <span class="text-danger">*</span></label>
+                                <select name="subject" class="form-select" required>
+                                    <option value="">— Select a topic —</option>
+                                    <option value="admission">Admission Enquiry</option>
+                                    <option value="speech-therapy">Speech & Language Therapy</option>
+                                    <option value="occupational-therapy">Occupational Therapy</option>
+                                    <option value="assessment">Child Assessment</option>
+                                    <option value="tour">Campus Tour</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold" for="id_message">Message <span class="text-danger">*</span></label>
+                                <textarea name="message" class="form-control" rows="4" placeholder="Tell us about your child's needs…" required></textarea>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 form-check">
+                                <input class="form-check-input" type="checkbox" id="consent" name="consent" required>
+                                <label class="form-check-label small" for="consent">
+                                    I agree that New Leaf may contact me about my enquiry.
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <button type="submit" class="rts-btn btn-primary border-radius w-100">
+                                    <i class="fa-light fa-paper-plane me-2"></i> Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Contact Consultation Modal -->
 {% endblock %}

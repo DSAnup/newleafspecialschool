@@ -62,3 +62,30 @@ svg {
 .rts-counter-area p {
     color: #fff !important;
 }
+
+/* Modal - remove border for professional look */
+.modal .modal-content {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15) !important;
+}
+
+.modal .modal-header,
+.modal .modal-body,
+.modal .modal-footer {
+    border: none !important;
+}
+
+.modal .modal-header {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+}
+
+.modal .modal-body {
+    padding: 2rem !important;
+}
+
+.modal .modal-footer {
+    padding: 1.5rem 2rem 2rem !important;
+    border-top: 1px solid #dee2e6 !important;
+}
