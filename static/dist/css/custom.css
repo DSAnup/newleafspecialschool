@@ -30,3 +30,29 @@ svg {
     height: 60px !important;
     width: 180px !important;
 }
+
+/* Active state for navigation links */
+.nav-link.active {
+    font-weight: 600;
+    color: #2563eb; /* Blue-600 */
+    position: relative;
+    /* padding-bottom: 4px; */
+}
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #2563eb;
+}
+.main.active,
+.mobile-menu-link.active {
+    font-weight: 600;
+    color: #2563eb;
+}
+.nav-item > a.nav-link.active + ul.dropdown-menu,
+.dropdown-menu > a.dropdown-item.active {
+    color: #2563eb;
+}

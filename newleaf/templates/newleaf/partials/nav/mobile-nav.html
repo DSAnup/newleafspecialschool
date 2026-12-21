@@ -1,22 +1,22 @@
 <nav class="nav-main mainmenu-nav mt--30">
     <ul class="mainmenu metismenu" id="mobile-menu-active">
         <li class="has-droupdown">
-            <a href="#" class="main">Home</a>
+            <a href="#" class="main {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
             <ul class="submenu mm-collapse">
-                <li><a class="mobile-menu-link" href="{% url 'home' %}">Home 01</a></li>
+                <li><a class="mobile-menu-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home 01</a></li>
             </ul>
         </li>
         <li class="menu-item">
-            <a href="{% url 'about' %}" class="main">About Us</a>
+            <a href="{% url 'about' %}" class="main {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About Us</a>
         </li>
         <li class="menu-item">
-            <a href="{% url 'team' %}" class="main">Team</a>
+            <a href="{% url 'team' %}" class="main {% if request.resolver_match.url_name == 'team' %}active{% endif %}">Team</a>
         </li>
         <li class="menu-item">
-            <a href="{% url 'gallery' %}" class="main">Gallery</a>
+            <a href="{% url 'gallery' %}" class="main {% if request.resolver_match.url_name == 'gallery' %}active{% endif %}">Gallery</a>
         </li>
         <li class="menu-item">
-            <a href="{% url 'contact' %}" class="main">Contact</a>
+            <a href="{% url 'contact' %}" class="main {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a>
         </li>
     </ul>
 </nav>
