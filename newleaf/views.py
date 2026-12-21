@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from newleaf.models import Specialist
 
 # Create your views here.
 
@@ -17,13 +18,15 @@ def home(request):
     return render(request, 'newleaf/home_one.html', context)
 
 def about(request):
-    return render(request, 'newleaf/about.html')
+    specialists = Specialist.objects.filter(is_active=True).order_by("order", "name")
+    return render(request, 'newleaf/about.html', {"specialists": specialists})
 
 def contact(request):
     return render(request, 'newleaf/contact.html')
 
 def team(request):
-    return render(request, 'newleaf/team.html')
+    specialists = Specialist.objects.filter(is_active=True).select_related("branch").order_by("order", "name")
+    return render(request, 'newleaf/team.html', {"specialists": specialists})
 
 def gallery(request):
     return render(request, 'newleaf/gallery.html')

@@ -89,3 +89,10 @@ svg {
     padding: 1.5rem 2rem 2rem !important;
     border-top: 1px solid #dee2e6 !important;
 }
+
+.breadcrumb-list li{
+    color: #fff !important;
+}
+.breadcrumb-list li i{
+    padding-right: 10px;
+}

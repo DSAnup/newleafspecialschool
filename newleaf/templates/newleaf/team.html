@@ -6,7 +6,7 @@
 {% block content %}
 
     <!-- ════════════ Page banner / breadcrumb ════════════ -->
-    <section class="rts-breadcrumb-area rts-section-gapBottom bg-light">
+    <section class="rts-breadcrumb-area rts-section-gapBottom bg-light" style="background-image: url('{% static 'newleaf/assets/images/banner/3.jpeg' %}'); background-size: cover; background-position: center;">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
@@ -55,32 +55,32 @@
                 <div class="col-lg-3 col-md-6">
                     <div class="class-wrapper h-100">
                         <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
-                            <h3 class="fw-bold mb-1 text-primary">Speech</h3>
-                            <p class="mb-0 text-muted small">Speech-Language Therapists</p>
+                            <h3 class="fw-bold mb-1 text-white">Speech</h3>
+                            <p class="mb-0 text-white-50 small">Speech-Language Therapists</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <div class="class-wrapper two h-100">
                         <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
-                            <h3 class="fw-bold mb-1 text-primary">Occupational</h3>
-                            <p class="mb-0 text-muted small">Occupational Therapists</p>
+                            <h3 class="fw-bold mb-1 text-white">Occupational</h3>
+                            <p class="mb-0 text-white-50 small">Occupational Therapists</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <div class="class-wrapper three h-100">
                         <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
-                            <h3 class="fw-bold mb-1 text-primary">Behaviour</h3>
-                            <p class="mb-0 text-muted small">Behaviour Specialists</p>
+                            <h3 class="fw-bold mb-1 text-white">Behaviour</h3>
+                            <p class="mb-0 text-white-50 small">Behaviour Specialists</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <div class="class-wrapper four h-100">
                         <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
-                            <h3 class="fw-bold mb-1 text-primary">Education</h3>
-                            <p class="mb-0 text-muted small">Special Educators</p>
+                            <h3 class="fw-bold mb-1 text-white">Education</h3>
+                            <p class="mb-0 text-white-50 small">Special Educators</p>
                         </div>
                     </div>
                 </div>
@@ -137,7 +137,7 @@
                         </div>
                         <div class="content">
                             <h4 class="title">
-                                <a href="{% url 'team_details' s.slug %}">{{ s.name }}</a>
+                                <a href="{% url 'team' %}">{{ s.name }}</a>
                             </h4>
                             <p class="desig">{{ s.designation }}</p>
                             {% if s.branch %}

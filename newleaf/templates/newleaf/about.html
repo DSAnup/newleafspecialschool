@@ -6,7 +6,7 @@
 {% block content %}
 
     <!-- ════════════ Page banner / breadcrumb ════════════ -->
-    <section class="rts-breadcrumb-area rts-section-gapBottom bg-light">
+    <section class="rts-breadcrumb-area rts-section-gapBottom bg-light" style="background-image: url('{% static 'newleaf/assets/images/banner/3.jpeg' %}'); background-size: cover; background-position: center;">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
@@ -471,7 +471,7 @@
     <!-- ════════════ What we offer end ════════════ -->
 
 
-    <!-- ════════════ Our team (specialists) ════════════ -->
+    
     <section class="rts-team-area rts-section-gap">
         <div class="container">
             <div class="section-title-area text-center">
@@ -492,20 +492,20 @@
                             "slidesPerView":3,
                             "loop": true,
                             "speed": 1500,
+                            "watchOverflow": true,
                             "pagination":{
                                 "el": ".swiper-pagination-about-team",
-                                "clickable": "true"
+                                "clickable": true
                             },
                             "autoplay":{
-                                "delay":"4000"
+                                "delay":"4000",
+                                "disableOnInteraction": false
                             },
                             "breakpoints":{
-                            "0":{"slidesPerView":1,"spaceBetween":30},
-                            "320":{"slidesPerView":1,"spaceBetween":30},
-                            "480":{"slidesPerView":1,"spaceBetween":30},
-                            "640":{"slidesPerView":2,"spaceBetween":30},
-                            "840":{"slidesPerView":2,"spaceBetween":30},
-                            "1140":{"slidesPerView":3,"spaceBetween":30}
+                            "0":{"slidesPerView":1,"spaceBetween":20},
+                            "576":{"slidesPerView":1,"spaceBetween":20},
+                            "768":{"slidesPerView":2,"spaceBetween":24},
+                            "1200":{"slidesPerView":3,"spaceBetween":30}
                             }
                         }'>
                     <div class="swiper-wrapper">
@@ -517,7 +517,7 @@
                                         {% if s.photo %}
                                             <img src="{{ s.photo.url }}" alt="{{ s.name }}">
                                         {% else %}
-                                            <img src="{% static 'newleaf/assets/images/instructor/01.jpg' %}" alt="{{ s.name }}">
+                                            <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="{{ s.name }}">
                                         {% endif %}
                                         <ul class="social-area">
                                             {% if s.facebook %}<li><a href="{{ s.facebook }}" target="_blank" rel="noopener"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt="Facebook"></a></li>{% endif %}
@@ -528,7 +528,7 @@
                                     </div>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="{% url 'team_details' s.slug %}">{{ s.name }}</a></h4>
+                                    <h4 class="title"><a href="{% url 'team' %}">{{ s.name }}</a></h4>
                                     <p class="desig">{{ s.designation }}</p>
                                 </div>
                             </div>
@@ -538,7 +538,7 @@
                             <div class="team-wrapper">
                                 <div class="wrapper-inner">
                                     <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/instructor/01.jpg' %}" alt="Lead Speech-Language Therapist">
+                                        <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="Lead Speech-Language Therapist">
                                         <ul class="social-area">
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
                                             <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
@@ -548,8 +548,46 @@
                                     </div>
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="#">Ms. Ayesha Rahman</a></h4>
+                                    <h4 class="title"><a href="{% url 'team' %}">Ms. Ayesha Rahman</a></h4>
                                     <p class="desig">Lead Speech-Language Therapist</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="team-wrapper">
+                                <div class="wrapper-inner">
+                                    <div class="image">
+                                        <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="Occupational Therapist">
+                                        <ul class="social-area">
+                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
+                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
+                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>
+                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="content">
+                                    <h4 class="title"><a href="{% url 'team' %}">Ms. Priya Nair</a></h4>
+                                    <p class="desig">Occupational Therapist</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="team-wrapper">
+                                <div class="wrapper-inner">
+                                    <div class="image">
+                                        <img src="{% static 'newleaf/assets/images/instructor/07.jpg' %}" alt="Special Educator">
+                                        <ul class="social-area">
+                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
+                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
+                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>
+                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="content">
+                                    <h4 class="title"><a href="{% url 'team' %}">Mr. Farhan Kabir</a></h4>
+                                    <p class="desig">Special Educator</p>
                                 </div>
                             </div>
                         </div>
@@ -784,5 +822,6 @@
             </div>
         </div>
     </div>
-    <!-- End Contact Consultation Modal -->
+</div>
+<!-- End Contact Consultation Modal -->
 {% endblock %}
