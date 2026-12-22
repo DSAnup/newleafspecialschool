@@ -3,6 +3,9 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.utils.text import slugify
 from django.urls import reverse
+from django.core.validators import FileExtensionValidator
+from imagekit.models import ProcessedImageField # type: ignore
+from imagekit.processors import ResizeToFill # type: ignore
 
 
 # ──────────────────────────────────────────────
@@ -43,6 +46,35 @@ class Branch(models.Model):
         return self.name
 
 
+class HomeOneBanner(models.Model):
+    title       = models.CharField(max_length=120)
+    subtitle    = models.CharField(max_length=200, blank=True)
+    image = ProcessedImageField(upload_to='newleaf/banners/',
+                                               validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])], 
+                                               processors=[ResizeToFill(1344, 1600)],
+                                               options={'quality': 70},  blank=True, null=True)
+    link_url    = models.URLField(blank=True)
+    order       = models.PositiveIntegerField(default=0)
+    is_active   = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.title
+
+class HomeOneAboutSection(models.Model):
+    title       = models.CharField(max_length=120)
+    subtitle    = models.CharField(max_length=200, blank=True)
+    our_mission = models.CharField(max_length=200, blank=True)
+    our_vision  = models.CharField(max_length=200, blank=True)
+    image = ProcessedImageField(upload_to='newleaf/about_section/',
+                                               validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])], 
+                                               processors=[ResizeToFill(1260, 1271)],
+                                               options={'quality': 70},  blank=True, null=True)
+
+    def __str__(self):
+        return self.title
 # ──────────────────────────────────────────────
 #  Program / Stage (Early Intervention / Speech / Pre-Academic / Life Skills)
 # ──────────────────────────────────────────────
@@ -82,7 +114,10 @@ class TherapyService(models.Model):
     title       = models.CharField(max_length=120)
     slug        = models.SlugField(unique=True, blank=True)
     description = models.TextField()
-    image       = models.ImageField(upload_to="newleaf/services/", blank=True)
+    image       = ProcessedImageField(upload_to='newleaf/services/',
+                                        validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                        processors=[ResizeToFill(810, 636)],
+                                        options={'quality': 70},  blank=True, null=True)
     feature_1   = models.CharField(max_length=80, blank=True)   # "Articulation"
     feature_2   = models.CharField(max_length=80, blank=True)   # "AAC Support"
     variant     = models.CharField(max_length=10, choices=VARIANT_CHOICES,
@@ -134,7 +169,10 @@ class Specialist(models.Model):
     name        = models.CharField(max_length=120)
     slug        = models.SlugField(unique=True, blank=True)
     designation = models.CharField(max_length=120)      # "Lead Speech-Language Therapist"
-    photo       = models.ImageField(upload_to="newleaf/specialists/", blank=True)
+    photo       = ProcessedImageField(upload_to='newleaf/specialists/',
+                                        validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                        processors=[ResizeToFill(810, 820)],
+                                        options={'quality': 70},  blank=True, null=True)
     bio         = models.TextField(blank=True)
     branch      = models.ForeignKey(Branch, on_delete=models.SET_NULL,
                                     null=True, blank=True,
@@ -170,7 +208,10 @@ class Session(models.Model):
     ]
     title        = models.CharField(max_length=200)
     slug         = models.SlugField(unique=True, blank=True)
-    image        = models.ImageField(upload_to="newleaf/sessions/", blank=True)
+    image        = ProcessedImageField(upload_to='newleaf/sessions/',
+                                        validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                        processors=[ResizeToFill(592, 400)],
+                                        options={'quality': 70},  blank=True, null=True)
     age_range    = models.CharField(max_length=40)          # "Ages 3-8"
     duration     = models.CharField(max_length=40)          # "45 Min"
     price        = models.DecimalField(max_digits=8, decimal_places=2, default=0)
@@ -216,7 +257,10 @@ class Event(models.Model):
     time_text   = models.CharField(max_length=80)   # "10:00 Am - 2:00 Pm"
     location    = models.CharField(max_length=250)
     description = models.TextField(blank=True)
-    image       = models.ImageField(upload_to="newleaf/events/", blank=True)
+    image       = ProcessedImageField(upload_to='newleaf/events/',
+                                       validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                       processors=[ResizeToFill(810, 636)],
+                                       options={'quality': 70},  blank=True, null=True)
     branch      = models.ForeignKey(Branch, on_delete=models.SET_NULL,
                                     null=True, blank=True,
                                     related_name="events")
@@ -245,7 +289,10 @@ class Testimonial(models.Model):
     designation = models.CharField(max_length=160)
     message     = models.TextField()
     rating      = models.PositiveSmallIntegerField(default=5)
-    avatar      = models.ImageField(upload_to="newleaf/testimonials/", blank=True)
+    avatar      = ProcessedImageField(upload_to='newleaf/testimonials/',
+                                       validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                       processors=[ResizeToFill(810, 636)],
+                                       options={'quality': 70},  blank=True, null=True)
     branch      = models.ForeignKey(Branch, on_delete=models.SET_NULL,
                                     null=True, blank=True,
                                     related_name="testimonials")
@@ -272,7 +319,10 @@ class BlogPost(models.Model):
     slug         = models.SlugField(unique=True, blank=True)
     excerpt      = models.TextField(blank=True)
     content      = models.TextField(blank=True)
-    thumbnail    = models.ImageField(upload_to="newleaf/blog/", blank=True)
+    thumbnail    = ProcessedImageField(upload_to='newleaf/blog/',
+                                        validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                        processors=[ResizeToFill(810, 636)],
+                                        options={'quality': 70},  blank=True, null=True)
     author       = models.ForeignKey(Specialist, on_delete=models.SET_NULL,
                                      null=True, blank=True,
                                      related_name="posts")
@@ -300,7 +350,10 @@ class BlogPost(models.Model):
 # ──────────────────────────────────────────────
 class Partner(models.Model):
     name   = models.CharField(max_length=120)
-    logo   = models.ImageField(upload_to="newleaf/partners/", blank=True)
+    logo   = ProcessedImageField(upload_to='newleaf/partners/',
+                                  validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                  processors=[ResizeToFill(810, 636)],
+                                  options={'quality': 70},  blank=True, null=True)
     url    = models.URLField(blank=True)
     order  = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
