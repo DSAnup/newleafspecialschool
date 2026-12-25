@@ -15,7 +15,7 @@ from newleaf.generic_views import (
 from newleaf.models import (
     Branch, ProgramStage, TherapyService, FocusArea,
     Specialist, Session, Event, Testimonial,
-    BlogPost, Partner, ContactMessage, HomePageTemplate,
+    ContactMessage, HomePageTemplate,
 )
 
 
@@ -469,110 +469,6 @@ def list_testimonial(request):
             "generic/partials/generic_table_rows.html",
             context, request=request)})
     return render(request, "generic/generic_list.html", context)
-
-
-# ═══════════════════════════════════════════════════════
-#  Blog Post
-# ═══════════════════════════════════════════════════════
-@login_required
-@staff_or_permission_required("newleaf.view_blogpost")
-def list_blogpost(request):
-    qs = BlogPost.objects.select_related("author").order_by("-published_at")
-
-    q = request.GET.get("q", "").strip()
-    if q:
-        qs = qs.filter(
-            Q(title__icontains=q) | Q(excerpt__icontains=q) |
-            Q(content__icontains=q)
-        )
-
-    status = request.GET.get("status", "")
-    if status == "active":   qs = qs.filter(is_active=True)
-    if status == "inactive": qs = qs.filter(is_active=False)
-
-    page_obj = paginate(request, qs)
-
-    context = build_list_context(
-        request,
-        page_obj        = page_obj,
-        page_title      = "Blog Posts",
-        model_name      = "blogpost",
-        app_name        = get_app_name(list_blogpost),
-        search_placeholder = "Search title or excerpt…",
-        add_caption     = "Post",
-        table_columns=[
-            {"label": "Title",        "field": "title",          "type": "text"},
-            {"label": "Author",       "field": "author.name",    "type": "text"},
-            {"label": "Published",    "field": "published_at",   "type": "date"},
-            {"label": "Views",        "field": "views",          "type": "text"},
-            {"label": "Active",       "field": "is_active",      "type": "status"},
-        ],
-        row_actions=[
-            {"type": "edit",   "url_name": "change"},
-            {"type": "delete", "url_name": "delete",
-             "permission": "superuser"},
-        ],
-        extra_filters=[active_status_filter()],
-        breadcrumbs=[{"label": "Blog Posts"}],
-    )
-
-    if request.headers.get("x-requested-with") == "XMLHttpRequest":
-        from django.template.loader import render_to_string
-        from django.http import JsonResponse
-        return JsonResponse({"html": render_to_string(
-            "generic/partials/generic_table_rows.html",
-            context, request=request)})
-    return render(request, "generic/generic_list.html", context)
-
-
-# ═══════════════════════════════════════════════════════
-#  Partner
-# ═══════════════════════════════════════════════════════
-@login_required
-@staff_or_permission_required("newleaf.view_partner")
-def list_partner(request):
-    qs = Partner.objects.all().order_by("order", "id")
-
-    q = request.GET.get("q", "").strip()
-    if q: qs = qs.filter(name__icontains=q)
-
-    status = request.GET.get("status", "")
-    if status == "active":   qs = qs.filter(is_active=True)
-    if status == "inactive": qs = qs.filter(is_active=False)
-
-    page_obj = paginate(request, qs)
-
-    context = build_list_context(
-        request,
-        page_obj        = page_obj,
-        page_title      = "Partners",
-        model_name      = "partner",
-        app_name        = get_app_name(list_partner),
-        search_placeholder = "Search partner name…",
-        add_caption     = "Partner",
-        table_columns=[
-            {"label": "Name",   "field": "name",      "type": "text"},
-            {"label": "URL",    "field": "url",       "type": "text"},
-            {"label": "Order",  "field": "order",     "type": "text"},
-            {"label": "Active", "field": "is_active", "type": "status"},
-        ],
-        row_actions=[
-            {"type": "edit",   "url_name": "change"},
-            {"type": "delete", "url_name": "delete",
-             "permission": "superuser"},
-        ],
-        extra_filters=[active_status_filter()],
-        breadcrumbs=[{"label": "Partners"}],
-    )
-
-    if request.headers.get("x-requested-with") == "XMLHttpRequest":
-        from django.template.loader import render_to_string
-        from django.http import JsonResponse
-        return JsonResponse({"html": render_to_string(
-            "generic/partials/generic_table_rows.html",
-            context, request=request)})
-    return render(request, "generic/generic_list.html", context)
-
 
 # ═══════════════════════════════════════════════════════
 #  Contact Messages

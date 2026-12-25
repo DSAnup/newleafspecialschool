@@ -4,7 +4,7 @@ from administrator.mixins import CustomWidgetMixin
 from newleaf.models import (
     Branch, ProgramStage, TherapyService, FocusArea,
     Specialist, Session, Event, Testimonial,
-    BlogPost, Partner, ContactMessage, HomePageTemplate,
+    ContactMessage, HomePageTemplate,
 )
 
 
@@ -92,27 +92,6 @@ class TestimonialForm(CustomWidgetMixin, forms.ModelForm):
             "avatar", "branch", "order", "is_active",
         ]
         widgets = {"message": forms.Textarea(attrs={"rows": 4})}
-
-
-class BlogPostForm(CustomWidgetMixin, forms.ModelForm):
-    class Meta:
-        model  = BlogPost
-        fields = [
-            "title", "slug", "excerpt", "content", "thumbnail",
-            "author", "views", "published_at",
-            "variant", "order", "is_active",
-        ]
-        widgets = {
-            "excerpt": forms.Textarea(attrs={"rows": 3}),
-            "content": forms.Textarea(attrs={"rows": 8}),
-            "published_at": forms.DateInput(attrs={"type": "date"}),
-        }
-
-
-class PartnerForm(CustomWidgetMixin, forms.ModelForm):
-    class Meta:
-        model  = Partner
-        fields = ["name", "logo", "url", "order", "is_active"]
 
 
 class ContactMessageForm(CustomWidgetMixin, forms.ModelForm):

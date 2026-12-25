@@ -305,66 +305,108 @@ class Testimonial(models.Model):
     def __str__(self):
         return self.author
 
-
-# ──────────────────────────────────────────────
-#  Blog Post
-# ──────────────────────────────────────────────
-class BlogPost(models.Model):
-    VARIANT_CHOICES = [
-        ("",      "Default"),
-        ("two",   "Style 2"),
-        ("three", "Style 3"),
-    ]
-    title        = models.CharField(max_length=200)
-    slug         = models.SlugField(unique=True, blank=True)
-    excerpt      = models.TextField(blank=True)
-    content      = models.TextField(blank=True)
-    thumbnail    = ProcessedImageField(upload_to='newleaf/blog/',
-                                        validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
-                                        processors=[ResizeToFill(810, 636)],
-                                        options={'quality': 70},  blank=True, null=True)
-    author       = models.ForeignKey(Specialist, on_delete=models.SET_NULL,
-                                     null=True, blank=True,
-                                     related_name="posts")
-    views        = models.PositiveIntegerField(default=0)
-    published_at = models.DateField()
-    variant      = models.CharField(max_length=10, choices=VARIANT_CHOICES,
-                                    blank=True, default="")
-    order        = models.PositiveIntegerField(default=0)
-    is_active    = models.BooleanField(default=True)
-
-    class Meta:
-        ordering = ["-published_at", "order"]
-
-    def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.title)[:50]
-        super().save(*args, **kwargs)
-
-    def __str__(self):
-        return self.title
-
-
-# ──────────────────────────────────────────────
-#  Partner / Brand logo
-# ──────────────────────────────────────────────
-class Partner(models.Model):
-    name   = models.CharField(max_length=120)
-    logo   = ProcessedImageField(upload_to='newleaf/partners/',
-                                  validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
-                                  processors=[ResizeToFill(810, 636)],
-                                  options={'quality': 70},  blank=True, null=True)
-    url    = models.URLField(blank=True)
-    order  = models.PositiveIntegerField(default=0)
-    is_active = models.BooleanField(default=True)
+class AboutCounter(models.Model):
+    title       = models.CharField(max_length=120)
+    count       = models.PositiveIntegerField(default=0)
+    order       = models.PositiveIntegerField(default=0)
+    is_active   = models.BooleanField(default=True)
 
     class Meta:
         ordering = ["order", "id"]
 
     def __str__(self):
-        return self.name
+        return self.title
+
+class AboutStory(models.Model):
+    title       = models.CharField(max_length=120)
+    description = models.TextField()
+    image = ProcessedImageField(upload_to='newleaf/about_story/',
+                                               validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])], 
+                                               processors=[ResizeToFill(810, 636)],
+                                               options={'quality': 70},  blank=True, null=True)
+    is_active   = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.title
+
+class AboutValues(models.Model):
+    title       = models.CharField(max_length=120)
+    image = ProcessedImageField(upload_to='newleaf/about_values/',
+                                validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                processors=[ResizeToFill(60, 60)],
+                                options={'quality': 70},  blank=True, null=True)
+    description = models.TextField()
+    is_active   = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.title
+
+class AboutOffer(models.Model):
+    title       = models.CharField(max_length=120)
+    image = ProcessedImageField(upload_to='newleaf/about_offer/',
+                                               validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])], 
+                                               processors=[ResizeToFill(94, 96)],
+                                               options={'quality': 70},  blank=True, null=True)
+    description = models.TextField()
+    is_active   = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.title
+    
+class TeamMilestone(models.Model):
+    title       = models.CharField(max_length=120)
+    subtitle    = models.CharField(max_length=200, blank=True)
+    is_active   = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.title
+
+class TeamQualified(models.Model):
+    title       = models.CharField(max_length=120)
+    subtitle    = models.CharField(max_length=200, blank=True)
+    image = ProcessedImageField(upload_to='newleaf/team_qualified/',
+                                validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                processors=[ResizeToFill(60, 60)],
+                                options={'quality': 70},  blank=True, null=True)
+    is_active   = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.title
 
 
+class GalleryCategory(models.Model):
+    title       = models.CharField(max_length=120)
+    is_active   = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.title
+
+class GalleryImage(models.Model):
+    title       = models.CharField(max_length=120)
+    subtitle    = models.CharField(max_length=200, blank=True)
+    category    = models.ForeignKey(GalleryCategory, on_delete=models.SET_NULL,
+                                    null=True, blank=True,
+                                    related_name="images")
+    image = ProcessedImageField(upload_to='newleaf/gallery/',
+                                validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                processors=[ResizeToFill(810, 636)],
+                                options={'quality': 70},  blank=True, null=True)
+    is_active   = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.title
+
+class FAQ(models.Model):
+    question    = models.CharField(max_length=200)
+    answer      = models.TextField()
+    order       = models.PositiveIntegerField(default=0)
+    is_active   = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.question
 # ──────────────────────────────────────────────
 #  Contact Submission (from contact page form)
 # ──────────────────────────────────────────────

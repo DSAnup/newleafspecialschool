@@ -13,8 +13,6 @@ urlpatterns = [
     path("sessions/",            newleaf_admin_views.list_session,           name="list_session"),
     path("events/",              newleaf_admin_views.list_event,             name="list_event"),
     path("testimonials/",        newleaf_admin_views.list_testimonial,       name="list_testimonial"),
-    path("blog-posts/",          newleaf_admin_views.list_blogpost,          name="list_blogpost"),
-    path("partners/",            newleaf_admin_views.list_partner,           name="list_partner"),
     path("contact-messages/",    newleaf_admin_views.list_contactmessage,    name="list_contactmessage"),
     path("home-templates/",      newleaf_admin_views.list_homepagetemplate,  name="list_homepagetemplate"),
 ]
