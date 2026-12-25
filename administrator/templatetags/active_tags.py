@@ -16,10 +16,26 @@ def admin_active_list():
 def newleaf_active_list():
     return [
         'genericsettings', 'homeonebanner', 'homeoneaboutsection',
+        'aboutcounter', 'aboutstory', 'aboutvalues', 'aboutoffer',
         'branch', 'programstage', 'therapyservice', 'focusarea',
         'specialist', 'session', 'event', 'testimonial',
         'blogpost', 'partner', 'contactmessage', 'homepagetemplate',
     ]
+
+
+@register.simple_tag
+def newleaf_home_active_list():
+    return [
+        'genericsettings', 'homeonebanner',
+        'branch', 'programstage', 'therapyservice', 'focusarea',
+        'specialist', 'session', 'event', 'testimonial',
+        'contactmessage', 'homepagetemplate',
+    ]
+
+
+@register.simple_tag
+def newleaf_about_active_list():
+    return ['homeoneaboutsection', 'aboutcounter', 'aboutstory', 'aboutvalues', 'aboutoffer']
 
 @register.filter
 def is_select(field):

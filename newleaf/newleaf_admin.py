@@ -18,8 +18,12 @@ from newleaf.models import (
     Specialist, Session, Event, Testimonial,
     ContactMessage, HomePageTemplate, GenericSettings,
     HomeOneBanner, HomeOneAboutSection,
+    AboutCounter, AboutStory, AboutValues, AboutOffer,
 )
-from newleaf.forms import GenericSettingsForm, HomeOneBannerForm, HomeOneAboutSectionForm
+from newleaf.forms import (
+    GenericSettingsForm, HomeOneBannerForm, HomeOneAboutSectionForm,
+    AboutCounterForm,
+)
 
 
 # ═══════════════════════════════════════════════════════
@@ -679,3 +683,163 @@ def home_one_about_settings(request):
         "breadcrumbs": [{"label": "Home One About Section"}],
     }
     return render(request, "newleaf/admin/generic_settings.html", context)
+
+@login_required
+@staff_or_permission_required("newleaf.view_aboutcounter")
+def about_counter_settings(request):
+    record = AboutCounter.objects.first()
+    if record is None:
+        record = AboutCounter.objects.create(title="About Counter")
+
+    if request.method == "POST":
+        if not request.user.has_perm("newleaf.change_aboutcounter") and not request.user.is_staff:
+            from django.core.exceptions import PermissionDenied
+            raise PermissionDenied
+        form = AboutCounterForm(request.POST, request.FILES or None, instance=record)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "About counter updated successfully.")
+            return redirect("newleaf_admin:about_counter_settings")
+    else:
+        form = AboutCounterForm(instance=record)
+
+    context = {
+        "form": form,
+        "page_title": "About Counter",
+        "model_name": "aboutcounter",
+        "app_name": get_app_name(about_counter_settings),
+        "breadcrumbs": [{"label": "About Counter"}],
+    }
+    return render(request, "newleaf/admin/generic_settings.html", context)
+
+
+# ═══════════════════════════════════════════════════════
+#  About Story (list)
+# ═══════════════════════════════════════════════════════
+@login_required
+@staff_or_permission_required("newleaf.view_aboutstory")
+def list_aboutstory(request):
+    qs = AboutStory.objects.all().order_by("-id")
+
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(Q(title__icontains=q) | Q(description__icontains=q))
+
+    status = request.GET.get("status", "")
+    if status == "active":   qs = qs.filter(is_active=True)
+    if status == "inactive": qs = qs.filter(is_active=False)
+
+    page_obj = paginate(request, qs)
+    context = build_list_context(
+        request,
+        page_obj=page_obj,
+        page_title="About Stories",
+        model_name="aboutstory",
+        app_name=get_app_name(list_aboutstory),
+        search_placeholder="Search title or description...",
+        add_caption="Story",
+        table_columns=[
+            {"label": "Title", "field": "title", "type": "text"},
+            {"label": "Description", "field": "description", "type": "text"},
+            {"label": "Active", "field": "is_active", "type": "status"},
+        ],
+        row_actions=[
+            {"type": "edit", "url_name": "change"},
+            {"type": "delete", "url_name": "delete", "permission": "superuser"},
+        ],
+        extra_filters=[active_status_filter()],
+        breadcrumbs=[{"label": "About Stories"}],
+    )
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        from django.template.loader import render_to_string
+        from django.http import JsonResponse
+        return JsonResponse({"html": render_to_string("generic/partials/generic_table_rows.html", context, request=request)})
+    return render(request, "generic/generic_list.html", context)
+
+
+# ═══════════════════════════════════════════════════════
+#  About Values (list)
+# ═══════════════════════════════════════════════════════
+@login_required
+@staff_or_permission_required("newleaf.view_aboutvalues")
+def list_aboutvalues(request):
+    qs = AboutValues.objects.all().order_by("-id")
+
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(Q(title__icontains=q) | Q(description__icontains=q))
+
+    status = request.GET.get("status", "")
+    if status == "active":   qs = qs.filter(is_active=True)
+    if status == "inactive": qs = qs.filter(is_active=False)
+
+    page_obj = paginate(request, qs)
+    context = build_list_context(
+        request,
+        page_obj=page_obj,
+        page_title="About Values",
+        model_name="aboutvalues",
+        app_name=get_app_name(list_aboutvalues),
+        search_placeholder="Search title or description...",
+        add_caption="Value",
+        table_columns=[
+            {"label": "Title", "field": "title", "type": "text"},
+            {"label": "Description", "field": "description", "type": "text"},
+            {"label": "Active", "field": "is_active", "type": "status"},
+        ],
+        row_actions=[
+            {"type": "edit", "url_name": "change"},
+            {"type": "delete", "url_name": "delete", "permission": "superuser"},
+        ],
+        extra_filters=[active_status_filter()],
+        breadcrumbs=[{"label": "About Values"}],
+    )
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        from django.template.loader import render_to_string
+        from django.http import JsonResponse
+        return JsonResponse({"html": render_to_string("generic/partials/generic_table_rows.html", context, request=request)})
+    return render(request, "generic/generic_list.html", context)
+
+
+# ═══════════════════════════════════════════════════════
+#  About Offer (list)
+# ═══════════════════════════════════════════════════════
+@login_required
+@staff_or_permission_required("newleaf.view_aboutoffer")
+def list_aboutoffer(request):
+    qs = AboutOffer.objects.all().order_by("-id")
+
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(Q(title__icontains=q) | Q(description__icontains=q))
+
+    status = request.GET.get("status", "")
+    if status == "active":   qs = qs.filter(is_active=True)
+    if status == "inactive": qs = qs.filter(is_active=False)
+
+    page_obj = paginate(request, qs)
+    context = build_list_context(
+        request,
+        page_obj=page_obj,
+        page_title="About Offers",
+        model_name="aboutoffer",
+        app_name=get_app_name(list_aboutoffer),
+        search_placeholder="Search title or description...",
+        add_caption="Offer",
+        table_columns=[
+            {"label": "Title", "field": "title", "type": "text"},
+            {"label": "Description", "field": "description", "type": "text"},
+            {"label": "Active", "field": "is_active", "type": "status"},
+        ],
+        row_actions=[
+            {"type": "edit", "url_name": "change"},
+            {"type": "delete", "url_name": "delete", "permission": "superuser"},
+        ],
+        extra_filters=[active_status_filter()],
+        breadcrumbs=[{"label": "About Offers"}],
+    )
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        from django.template.loader import render_to_string
+        from django.http import JsonResponse
+        return JsonResponse({"html": render_to_string("generic/partials/generic_table_rows.html", context, request=request)})
+    return render(request, "generic/generic_list.html", context)

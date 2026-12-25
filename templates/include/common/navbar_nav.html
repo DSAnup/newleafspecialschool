@@ -3,6 +3,8 @@
 {% administrator_active_list as administrator_active %}
 {% admin_active_list as admin_active %}
 {% newleaf_active_list as newleaf_active %}
+{% newleaf_home_active_list as newleaf_home_active %}
+{% newleaf_about_active_list as newleaf_about_active %}
 
 {% if company_settings.company_menu_hover %}
     <link href="{% static 'dist/css/menu_hover.css' %}" rel="stylesheet">
@@ -153,14 +155,14 @@
     {% endif %}
 
     {% if request.user.is_staff or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
-    <li class="nav-item dropdown {% if model_name in newleaf_active %}active{% endif %}">
-        <a class="nav-link dropdown-toggle" href="#navbar-newleaf" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
+    <li class="nav-item dropdown {% if model_name in newleaf_home_active %}active{% endif %}">
+        <a class="nav-link dropdown-toggle" href="#navbar-newleaf-home" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
             <span class="nav-link-icon d-md-none d-lg-inline-block">
                 <i class="bi bi-flower1"></i>
             </span>
-            <span class="nav-link-title">New Leaf</span>
+            <span class="nav-link-title">Home Section</span>
         </a>
-        <div class="dropdown-menu {% if model_name in newleaf_active and company_settings.company_layout == 'A' %}show{% endif %}">
+        <div class="dropdown-menu {% if model_name in newleaf_home_active and company_settings.company_layout == 'A' %}show{% endif %}">
             <div class="dropdown-menu-column">
                 <a href="{% url 'newleaf_admin:generic_settings' %}" class="dropdown-item {% if model_name == 'genericsettings' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-sliders"></i></span>
@@ -169,10 +171,6 @@
                 <a href="{% url 'newleaf_admin:home_one_banner_settings' %}" class="dropdown-item {% if model_name == 'homeonebanner' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-image"></i></span>
                     Home Banner
-                </a>
-                <a href="{% url 'newleaf_admin:home_one_about_settings' %}" class="dropdown-item {% if model_name == 'homeoneaboutsection' %}active{% endif %}">
-                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-info-circle"></i></span>
-                    Home About Section
                 </a>
                 <a href="{% url 'newleaf_admin:list_branch' %}" class="dropdown-item {% if model_name == 'branch' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-geo-alt"></i></span>
@@ -213,6 +211,38 @@
                 <a href="{% url 'newleaf_admin:list_homepagetemplate' %}" class="dropdown-item {% if model_name == 'homepagetemplate' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-layout-text-window"></i></span>
                     Home Templates
+                </a>
+            </div>
+        </div>
+    </li>
+    <li class="nav-item dropdown {% if model_name in newleaf_about_active %}active{% endif %}">
+        <a class="nav-link dropdown-toggle" href="#navbar-newleaf-about" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
+            <span class="nav-link-icon d-md-none d-lg-inline-block">
+                <i class="bi bi-flower1"></i>
+            </span>
+            <span class="nav-link-title">About Section</span>
+        </a>
+        <div class="dropdown-menu {% if model_name in newleaf_about_active and company_settings.company_layout == 'A' %}show{% endif %}">
+            <div class="dropdown-menu-column">
+                <a href="{% url 'newleaf_admin:home_one_about_settings' %}" class="dropdown-item {% if model_name == 'homeoneaboutsection' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-info-circle"></i></span>
+                    Home About Section
+                </a>
+                <a href="{% url 'newleaf_admin:about_counter_settings' %}" class="dropdown-item {% if model_name == 'aboutcounter' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-123"></i></span>
+                    About Counter
+                </a>
+                <a href="{% url 'newleaf_admin:list_aboutstory' %}" class="dropdown-item {% if model_name == 'aboutstory' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-journal-text"></i></span>
+                    About Stories
+                </a>
+                <a href="{% url 'newleaf_admin:list_aboutvalues' %}" class="dropdown-item {% if model_name == 'aboutvalues' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-gem"></i></span>
+                    About Values
+                </a>
+                <a href="{% url 'newleaf_admin:list_aboutoffer' %}" class="dropdown-item {% if model_name == 'aboutoffer' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-gift"></i></span>
+                    About Offers
                 </a>
             </div>
         </div>

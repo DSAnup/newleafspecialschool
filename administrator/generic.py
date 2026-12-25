@@ -77,8 +77,9 @@ def add(request, model_name, columns, m2m=None, add_caption=None):
                 created_record = form.save()
             else:
                 created_record = form.save(commit=False)
-                created_record.created_by = request.user
-                if find_model:
+                if hasattr(created_record, 'created_by') and not created_record.created_by_id:
+                    created_record.created_by = request.user
+                if find_model and hasattr(created_record, 'site'):
                     created_record.site = request.site.id
                 created_record.save()
                 if m2m is not None:
@@ -163,7 +164,8 @@ def add_fk(request, model_name, app_name, field_name, fk_id, m2m=None):
         form = form_class(request.POST, request.FILES if request.FILES else None)
         if form.is_valid():
             created_record = form.save(commit=False)
-            created_record.created_by = request.user
+            if hasattr(created_record, 'created_by') and not created_record.created_by_id:
+                created_record.created_by = request.user
             related_model = apps.get_model(app_label=app_name, model_name=field_name.capitalize())
             fk_instance = related_model.objects.get(pk=fk_id)
             setattr(created_record, field_name, fk_instance)
@@ -230,7 +232,8 @@ def change(request, id, app_name, model_name, columns, m2m=None):
                 log_admin_action(request.user, update_record, CHANGE, f"Changed {update_record}")
             else:
                 update_record = form.save(commit=False)
-                update_record.updated_by = request.user
+                if hasattr(update_record, 'updated_by'):
+                    update_record.updated_by = request.user
                 update_record.save()
                 if m2m is not None:
                     form.save_m2m()
@@ -320,7 +323,8 @@ def change_fk(request, id,  app_name,  model_name, fk_id):
         form = form_class(request.POST, request.FILES if request.FILES else None, instance=record)
         if form.is_valid():
             update_record = form.save(commit=False)
-            update_record.updated_by = request.user
+            if hasattr(update_record, 'updated_by'):
+                update_record.updated_by = request.user
             update_record.save()
             log_admin_action(request.user, update_record, CHANGE, f"Changed Foreign Key {update_record}")
             messages.success(request, f'{record} updated successfully.')

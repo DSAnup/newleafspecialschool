@@ -6,6 +6,7 @@ from newleaf.models import (
     Specialist, Session, Event, Testimonial,
     ContactMessage, HomePageTemplate, GenericSettings,
     HomeOneBanner, HomeOneAboutSection,
+    AboutCounter, AboutStory, AboutValues, AboutOffer,
 )
 
 
@@ -139,3 +140,30 @@ class HomeOneAboutSectionForm(CustomWidgetMixin, forms.ModelForm):
     class Meta:
         model = HomeOneAboutSection
         fields = ['title', 'subtitle', 'our_mission', 'our_vision', 'image']
+
+
+class AboutCounterForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = AboutCounter
+        fields = ['title', 'count', 'order', 'is_active']
+
+
+class AboutStoryForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = AboutStory
+        fields = ['title', 'description', 'image', 'is_active']
+        widgets = {'description': forms.Textarea(attrs={'rows': 4})}
+
+
+class AboutValuesForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = AboutValues
+        fields = ['title', 'image', 'description', 'is_active']
+        widgets = {'description': forms.Textarea(attrs={'rows': 4})}
+
+
+class AboutOfferForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = AboutOffer
+        fields = ['title', 'image', 'description', 'is_active']
+        widgets = {'description': forms.Textarea(attrs={'rows': 4})}
