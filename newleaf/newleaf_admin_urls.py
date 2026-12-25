@@ -5,6 +5,7 @@ from newleaf import newleaf_admin as newleaf_admin_views
 app_name = "newleaf_admin"
 
 urlpatterns = [
+    path("generic-settings/",    newleaf_admin_views.generic_settings,       name="generic_settings"),
     path("branches/",            newleaf_admin_views.list_branch,            name="list_branch"),
     path("program-stages/",      newleaf_admin_views.list_programstage,      name="list_programstage"),
     path("therapy-services/",    newleaf_admin_views.list_therapyservice,    name="list_therapyservice"),

@@ -15,6 +15,7 @@ def admin_active_list():
 @register.simple_tag
 def newleaf_active_list():
     return [
+        'genericsettings',
         'branch', 'programstage', 'therapyservice', 'focusarea',
         'specialist', 'session', 'event', 'testimonial',
         'blogpost', 'partner', 'contactmessage', 'homepagetemplate',

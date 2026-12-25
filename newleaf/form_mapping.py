@@ -2,7 +2,7 @@
 from newleaf.forms import (
     BranchForm, ProgramStageForm, TherapyServiceForm, FocusAreaForm,
     SpecialistForm, SessionForm, EventForm, TestimonialForm,
-    ContactMessageForm, HomePageTemplateForm,
+    ContactMessageForm, HomePageTemplateForm, GenericSettingsForm,
 )
 
 NEWLEAF_FORM_MAPPING = {
@@ -16,4 +16,5 @@ NEWLEAF_FORM_MAPPING = {
     "testimonial":    TestimonialForm,
     "contactmessage": ContactMessageForm,
     "homepagetemplate": HomePageTemplateForm,
+    "genericsettings": GenericSettingsForm,
 }

@@ -45,11 +45,45 @@ class Branch(models.Model):
     def __str__(self):
         return self.name
 
+class GenericSettings(models.Model):
+    class TemplateChoice(models.TextChoices):
+        ONE = 'One', 'Home One (Default)'
+        TWO = 'Two', 'Home Two'
+        THREE = 'Three', 'Home Three'
+        FOUR = 'Four', 'Home Four'
+
+    template = models.CharField(
+        max_length=10,
+        choices=TemplateChoice.choices,
+        default=TemplateChoice.ONE
+    )
+    modal_open = models.BooleanField(default=False)
+    modal_image = ProcessedImageField(upload_to='newleaf/settings/',
+                                validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                processors=[ResizeToFill(810, 636)],
+                                options={'quality': 70},  blank=True, null=True)
+    about_banner = ProcessedImageField(upload_to='newleaf/settings/',
+                                validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                processors=[ResizeToFill(1920, 400)],
+                                options={'quality': 70},  blank=True, null=True)
+    team_banner = ProcessedImageField(upload_to='newleaf/settings/',
+                                validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                processors=[ResizeToFill(1920, 400)],
+                                options={'quality': 70},  blank=True, null=True)
+    gallery_banner = ProcessedImageField(upload_to='newleaf/settings/',
+                                validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                processors=[ResizeToFill(1920, 400)],
+                                options={'quality': 70},  blank=True, null=True)
+    contact_banner = ProcessedImageField(upload_to='newleaf/settings/',
+                                validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                processors=[ResizeToFill(1920, 400)],
+                                options={'quality': 70},  blank=True, null=True)
+
 
 class HomeOneBanner(models.Model):
     title       = models.CharField(max_length=120)
     subtitle    = models.CharField(max_length=200, blank=True)
-    image = ProcessedImageField(upload_to='newleaf/banners/',
+    image       = ProcessedImageField(upload_to='newleaf/banners/',
                                                validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])], 
                                                processors=[ResizeToFill(1344, 1600)],
                                                options={'quality': 70},  blank=True, null=True)
@@ -407,6 +441,8 @@ class FAQ(models.Model):
 
     def __str__(self):
         return self.question
+
+
 # ──────────────────────────────────────────────
 #  Contact Submission (from contact page form)
 # ──────────────────────────────────────────────

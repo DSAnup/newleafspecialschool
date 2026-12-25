@@ -4,7 +4,7 @@ from administrator.mixins import CustomWidgetMixin
 from newleaf.models import (
     Branch, ProgramStage, TherapyService, FocusArea,
     Specialist, Session, Event, Testimonial,
-    ContactMessage, HomePageTemplate,
+    ContactMessage, HomePageTemplate, GenericSettings,
 )
 
 
@@ -117,3 +117,12 @@ class HomePageTemplateForm(CustomWidgetMixin, forms.ModelForm):
                 qs = qs.exclude(pk=self.instance.pk)
             qs.update(is_active=False)       # auto-deactivate others
         return is_active
+
+
+class GenericSettingsForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = GenericSettings
+        fields = [
+            'template', 'modal_open', 'modal_image',
+            'about_banner', 'team_banner', 'gallery_banner', 'contact_banner',
+        ]

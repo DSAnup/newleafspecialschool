@@ -152,69 +152,6 @@
     </li>
     {% endif %}
 
-    {% if request.site.is_accounting_enabled or request.user.is_superuser or request.user.userrole.role == 'system_admin' or 'accounting.view_employee' in perms %}
-    <li class="nav-item dropdown {% if model_name in 'employee,salarystructure,payroll,expense,spreadsheet,employeeadvance' %}active{% endif %}">
-        <a class="nav-link dropdown-toggle" href="#navbar-accounting" data-bs-toggle="dropdown" role="button" aria-expanded="false">
-            <span class="nav-link-icon d-md-none d-lg-inline-block">
-                <i class="bi bi-calculator"></i>
-            </span>
-            <span class="nav-link-title">Accounting</span>
-        </a>
-        <div class="dropdown-menu">
-            <div class="dropdown-menu-column">
-
-                {% if request.site.is_accounting_enabled or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
-                <a href="{% url 'list_employee' %}" class="dropdown-item {% if model_name == 'employee' %}active{% endif %}">
-                    <span class="nav-link-icon d-md-none d-lg-inline-block">
-                        <i class="bi bi-people-fill"></i>
-                    </span>
-                    Employees
-                </a>
-                <a href="{% url 'list_salarystructure' %}" class="dropdown-item {% if model_name == 'salarystructure' %}active{% endif %}">
-                    <span class="nav-link-icon d-md-none d-lg-inline-block">
-                        <i class="bi bi-card-checklist"></i>
-                    </span>
-                    Salary Structures
-                </a>
-                <a href="{% url 'list_employeeadvance' %}" class="dropdown-item {% if model_name == 'employeeadvance' %}active{% endif %}">
-                    <span class="nav-link-icon d-md-none d-lg-inline-block">
-                        <i class="bi bi-cash-coin"></i>
-                    </span>
-                    Employee Advances
-                </a>
-                <a href="{% url 'list_payroll' %}" class="dropdown-item {% if model_name == 'payroll' %}active{% endif %}">
-                    <span class="nav-link-icon d-md-none d-lg-inline-block">
-                        <i class="bi bi-cash-stack"></i>
-                    </span>
-                    Payroll
-                </a>
-                <a href="{% url 'payroll_spreadsheet' %}" class="dropdown-item {% if model_name == 'spreadsheet' %}active{% endif %}">
-                    <span class="nav-link-icon d-md-none d-lg-inline-block">
-                        <i class="bi bi-cash-stack"></i>
-                    </span>
-                    Payroll Spreadsheet
-                </a>
-                <div class="dropdown-divider"></div>
-                <div class="dropdown-header">Expense</div>
-                {% endif %}
-                
-                <a href="{% url 'list_expensecategory' %}" class="dropdown-item {% if model_name == 'expensecategory' %}active{% endif %}">
-                    <span class="nav-link-icon d-md-none d-lg-inline-block">
-                        <i class="bi bi-receipt"></i>
-                    </span>
-                    Expense Categories
-                </a>
-                <a href="{% url 'list_expense' %}" class="dropdown-item {% if model_name == 'expense' %}active{% endif %}">
-                    <span class="nav-link-icon d-md-none d-lg-inline-block">
-                        <i class="bi bi-receipt"></i>
-                    </span>
-                    Expenses
-                </a>
-            </div>
-        </div>
-    </li>
-    {% endif %}
-
     {% if request.user.is_staff or request.user.is_superuser or request.user.userrole.role == 'system_admin' %}
     <li class="nav-item dropdown {% if model_name in newleaf_active %}active{% endif %}">
         <a class="nav-link dropdown-toggle" href="#navbar-newleaf" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
@@ -225,6 +162,10 @@
         </a>
         <div class="dropdown-menu {% if model_name in newleaf_active and company_settings.company_layout == 'A' %}show{% endif %}">
             <div class="dropdown-menu-column">
+                <a href="{% url 'newleaf_admin:generic_settings' %}" class="dropdown-item {% if model_name == 'genericsettings' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-sliders"></i></span>
+                    Generic Settings
+                </a>
                 <a href="{% url 'newleaf_admin:list_branch' %}" class="dropdown-item {% if model_name == 'branch' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-geo-alt"></i></span>
                     Branches
@@ -256,14 +197,6 @@
                 <a href="{% url 'newleaf_admin:list_testimonial' %}" class="dropdown-item {% if model_name == 'testimonial' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-chat-quote"></i></span>
                     Testimonials
-                </a>
-                <a href="{% url 'newleaf_admin:list_blogpost' %}" class="dropdown-item {% if model_name == 'blogpost' %}active{% endif %}">
-                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-journal-text"></i></span>
-                    Blog Posts
-                </a>
-                <a href="{% url 'newleaf_admin:list_partner' %}" class="dropdown-item {% if model_name == 'partner' %}active{% endif %}">
-                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-building"></i></span>
-                    Partners
                 </a>
                 <a href="{% url 'newleaf_admin:list_contactmessage' %}" class="dropdown-item {% if model_name == 'contactmessage' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-envelope"></i></span>

@@ -1,8 +1,9 @@
 # newleaf/views.py — ADMIN LIST VIEWS (append to the end)
 
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.utils.html import format_html
 
 from administrator.decorators import staff_or_permission_required
@@ -15,8 +16,9 @@ from newleaf.generic_views import (
 from newleaf.models import (
     Branch, ProgramStage, TherapyService, FocusArea,
     Specialist, Session, Event, Testimonial,
-    ContactMessage, HomePageTemplate,
+    ContactMessage, HomePageTemplate, GenericSettings,
 )
+from newleaf.forms import GenericSettingsForm
 
 
 # ═══════════════════════════════════════════════════════
@@ -589,3 +591,33 @@ def list_homepagetemplate(request):
             "generic/partials/generic_table_rows.html",
             context, request=request)})
     return render(request, "generic/generic_list.html", context)
+# ═══════════════════════════════════════════════════════
+#  Generic Settings (single-record create/update)
+# ═══════════════════════════════════════════════════════
+@login_required
+@staff_or_permission_required("newleaf.view_genericsettings")
+def generic_settings(request):
+    record = GenericSettings.objects.first()
+    if record is None:
+        record = GenericSettings.objects.create()
+
+    if request.method == "POST":
+        if not request.user.has_perm("newleaf.change_genericsettings") and not request.user.is_staff:
+            from django.core.exceptions import PermissionDenied
+            raise PermissionDenied
+        form = GenericSettingsForm(request.POST, request.FILES or None, instance=record)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Generic settings updated successfully.")
+            return redirect("newleaf_admin:generic_settings")
+    else:
+        form = GenericSettingsForm(instance=record)
+
+    context = {
+        "form": form,
+        "page_title": "Generic Settings",
+        "model_name": "genericsettings",
+        "app_name": get_app_name(generic_settings),
+        "breadcrumbs": [{"label": "Generic Settings"}],
+    }
+    return render(request, "newleaf/admin/generic_settings.html", context)
