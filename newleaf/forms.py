@@ -7,6 +7,7 @@ from newleaf.models import (
     ContactMessage, HomePageTemplate, GenericSettings,
     HomeOneBanner, HomeOneAboutSection,
     AboutCounter, AboutStory, AboutValues, AboutOffer,
+    TeamMilestone, TeamQualified,
 )
 
 
@@ -167,3 +168,15 @@ class AboutOfferForm(CustomWidgetMixin, forms.ModelForm):
         model = AboutOffer
         fields = ['title', 'image', 'description', 'is_active']
         widgets = {'description': forms.Textarea(attrs={'rows': 4})}
+
+
+class TeamMilestoneForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = TeamMilestone
+        fields = ['title', 'subtitle', 'is_active']
+
+
+class TeamQualifiedForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = TeamQualified
+        fields = ['title', 'subtitle', 'image', 'is_active']

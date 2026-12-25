@@ -19,6 +19,7 @@ from newleaf.models import (
     ContactMessage, HomePageTemplate, GenericSettings,
     HomeOneBanner, HomeOneAboutSection,
     AboutCounter, AboutStory, AboutValues, AboutOffer,
+    TeamMilestone, TeamQualified,
 )
 from newleaf.forms import (
     GenericSettingsForm, HomeOneBannerForm, HomeOneAboutSectionForm,
@@ -837,6 +838,93 @@ def list_aboutoffer(request):
         ],
         extra_filters=[active_status_filter()],
         breadcrumbs=[{"label": "About Offers"}],
+    )
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        from django.template.loader import render_to_string
+        from django.http import JsonResponse
+        return JsonResponse({"html": render_to_string("generic/partials/generic_table_rows.html", context, request=request)})
+    return render(request, "generic/generic_list.html", context)
+
+# ═══════════════════════════════════════════════════════
+#  Team Milestone (list)
+# ═══════════════════════════════════════════════════════
+@login_required
+@staff_or_permission_required("newleaf.view_teammilestone")
+def list_teammilestone(request):
+    qs = TeamMilestone.objects.all().order_by("-id")
+
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(Q(title__icontains=q) | Q(subtitle__icontains=q))
+
+    status = request.GET.get("status", "")
+    if status == "active":   qs = qs.filter(is_active=True)
+    if status == "inactive": qs = qs.filter(is_active=False)
+
+    page_obj = paginate(request, qs)
+    context = build_list_context(
+        request,
+        page_obj=page_obj,
+        page_title="Team Milestones",
+        model_name="teammilestone",
+        app_name=get_app_name(list_teammilestone),
+        search_placeholder="Search title or subtitle...",
+        add_caption="Milestone",
+        table_columns=[
+            {"label": "Title", "field": "title", "type": "text"},
+            {"label": "Subtitle", "field": "subtitle", "type": "text"},
+            {"label": "Active", "field": "is_active", "type": "status"},
+        ],
+        row_actions=[
+            {"type": "edit", "url_name": "change"},
+            {"type": "delete", "url_name": "delete", "permission": "superuser"},
+        ],
+        extra_filters=[active_status_filter()],
+        breadcrumbs=[{"label": "Team Milestones"}],
+    )
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        from django.template.loader import render_to_string
+        from django.http import JsonResponse
+        return JsonResponse({"html": render_to_string("generic/partials/generic_table_rows.html", context, request=request)})
+    return render(request, "generic/generic_list.html", context)
+
+
+# ═══════════════════════════════════════════════════════
+#  Team Qualified (list)
+# ═══════════════════════════════════════════════════════
+@login_required
+@staff_or_permission_required("newleaf.view_teamqualified")
+def list_teamqualified(request):
+    qs = TeamQualified.objects.all().order_by("-id")
+
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(Q(title__icontains=q) | Q(subtitle__icontains=q))
+
+    status = request.GET.get("status", "")
+    if status == "active":   qs = qs.filter(is_active=True)
+    if status == "inactive": qs = qs.filter(is_active=False)
+
+    page_obj = paginate(request, qs)
+    context = build_list_context(
+        request,
+        page_obj=page_obj,
+        page_title="Team Qualified",
+        model_name="teamqualified",
+        app_name=get_app_name(list_teamqualified),
+        search_placeholder="Search title or subtitle...",
+        add_caption="Qualified Item",
+        table_columns=[
+            {"label": "Title", "field": "title", "type": "text"},
+            {"label": "Subtitle", "field": "subtitle", "type": "text"},
+            {"label": "Active", "field": "is_active", "type": "status"},
+        ],
+        row_actions=[
+            {"type": "edit", "url_name": "change"},
+            {"type": "delete", "url_name": "delete", "permission": "superuser"},
+        ],
+        extra_filters=[active_status_filter()],
+        breadcrumbs=[{"label": "Team Qualified"}],
     )
     if request.headers.get("x-requested-with") == "XMLHttpRequest":
         from django.template.loader import render_to_string

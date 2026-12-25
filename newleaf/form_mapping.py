@@ -5,6 +5,7 @@ from newleaf.forms import (
     ContactMessageForm, HomePageTemplateForm, GenericSettingsForm,
     HomeOneBannerForm, HomeOneAboutSectionForm,
     AboutCounterForm, AboutStoryForm, AboutValuesForm, AboutOfferForm,
+    TeamMilestoneForm, TeamQualifiedForm,
 )
 
 NEWLEAF_FORM_MAPPING = {
@@ -25,4 +26,6 @@ NEWLEAF_FORM_MAPPING = {
     "aboutstory": AboutStoryForm,
     "aboutvalues": AboutValuesForm,
     "aboutoffer": AboutOfferForm,
+    "teammilestone": TeamMilestoneForm,
+    "teamqualified": TeamQualifiedForm,
 }

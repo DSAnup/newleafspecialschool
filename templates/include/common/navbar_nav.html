@@ -5,6 +5,7 @@
 {% newleaf_active_list as newleaf_active %}
 {% newleaf_home_active_list as newleaf_home_active %}
 {% newleaf_about_active_list as newleaf_about_active %}
+{% newleaf_team_active_list as newleaf_team_active %}
 
 {% if company_settings.company_menu_hover %}
     <link href="{% static 'dist/css/menu_hover.css' %}" rel="stylesheet">
@@ -72,7 +73,7 @@
                         </span>
                         Subscription Plan
                     </a>
-                    {% endif %}
+                {% endif %}
                 {% if 'auth.view_sitesettings' in perms or request.user.is_superuser or request.user.userrole.role|is_allowed_admin or request.user.userrole.role == 'system_admin' %}
                 <a href="{% url 'list_sitesettings' %}" class="dropdown-item {% if model_name == 'sitesettings' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block">
@@ -243,6 +244,26 @@
                 <a href="{% url 'newleaf_admin:list_aboutoffer' %}" class="dropdown-item {% if model_name == 'aboutoffer' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-gift"></i></span>
                     About Offers
+                </a>
+            </div>
+        </div>
+    </li>
+    <li class="nav-item dropdown {% if model_name in newleaf_team_active %}active{% endif %}">
+        <a class="nav-link dropdown-toggle" href="#navbar-newleaf-team" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
+            <span class="nav-link-icon d-md-none d-lg-inline-block">
+                <i class="bi bi-people"></i>
+            </span>
+            <span class="nav-link-title">Team Section</span>
+        </a>
+        <div class="dropdown-menu {% if model_name in newleaf_team_active and company_settings.company_layout == 'A' %}show{% endif %}">
+            <div class="dropdown-menu-column">
+                <a href="{% url 'newleaf_admin:list_teammilestone' %}" class="dropdown-item {% if model_name == 'teammilestone' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-flag"></i></span>
+                    Team Milestones
+                </a>
+                <a href="{% url 'newleaf_admin:list_teamqualified' %}" class="dropdown-item {% if model_name == 'teamqualified' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-patch-check"></i></span>
+                    Team Qualified
                 </a>
             </div>
         </div>
