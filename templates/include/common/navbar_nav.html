@@ -6,6 +6,7 @@
 {% newleaf_home_active_list as newleaf_home_active %}
 {% newleaf_about_active_list as newleaf_about_active %}
 {% newleaf_team_active_list as newleaf_team_active %}
+{% newleaf_gallery_active_list as newleaf_gallery_active %}
 
 {% if company_settings.company_menu_hover %}
     <link href="{% static 'dist/css/menu_hover.css' %}" rel="stylesheet">
@@ -264,6 +265,26 @@
                 <a href="{% url 'newleaf_admin:list_teamqualified' %}" class="dropdown-item {% if model_name == 'teamqualified' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-patch-check"></i></span>
                     Team Qualified
+                </a>
+            </div>
+        </div>
+    </li>
+    <li class="nav-item dropdown {% if model_name in newleaf_gallery_active %}active{% endif %}">
+        <a class="nav-link dropdown-toggle" href="#navbar-newleaf-gallery" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
+            <span class="nav-link-icon d-md-none d-lg-inline-block">
+                <i class="bi bi-images"></i>
+            </span>
+            <span class="nav-link-title">Gallery Section</span>
+        </a>
+        <div class="dropdown-menu {% if model_name in newleaf_gallery_active and company_settings.company_layout == 'A' %}show{% endif %}">
+            <div class="dropdown-menu-column">
+                <a href="{% url 'newleaf_admin:list_gallerycategory' %}" class="dropdown-item {% if model_name == 'gallerycategory' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-tags"></i></span>
+                    Gallery Categories
+                </a>
+                <a href="{% url 'newleaf_admin:list_galleryimage' %}" class="dropdown-item {% if model_name == 'galleryimage' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-image"></i></span>
+                    Gallery Images
                 </a>
             </div>
         </div>

@@ -8,6 +8,7 @@ from newleaf.models import (
     HomeOneBanner, HomeOneAboutSection,
     AboutCounter, AboutStory, AboutValues, AboutOffer,
     TeamMilestone, TeamQualified,
+    GalleryCategory, GalleryImage,
 )
 
 
@@ -180,3 +181,15 @@ class TeamQualifiedForm(CustomWidgetMixin, forms.ModelForm):
     class Meta:
         model = TeamQualified
         fields = ['title', 'subtitle', 'image', 'is_active']
+
+
+class GalleryCategoryForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = GalleryCategory
+        fields = ['title', 'is_active']
+
+
+class GalleryImageForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = GalleryImage
+        fields = ['title', 'subtitle', 'category', 'image', 'is_active']

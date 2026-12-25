@@ -20,6 +20,7 @@ from newleaf.models import (
     HomeOneBanner, HomeOneAboutSection,
     AboutCounter, AboutStory, AboutValues, AboutOffer,
     TeamMilestone, TeamQualified,
+    GalleryCategory, GalleryImage,
 )
 from newleaf.forms import (
     GenericSettingsForm, HomeOneBannerForm, HomeOneAboutSectionForm,
@@ -925,6 +926,107 @@ def list_teamqualified(request):
         ],
         extra_filters=[active_status_filter()],
         breadcrumbs=[{"label": "Team Qualified"}],
+    )
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        from django.template.loader import render_to_string
+        from django.http import JsonResponse
+        return JsonResponse({"html": render_to_string("generic/partials/generic_table_rows.html", context, request=request)})
+    return render(request, "generic/generic_list.html", context)
+
+# ═══════════════════════════════════════════════════════
+#  Gallery Category (list)
+# ═══════════════════════════════════════════════════════
+@login_required
+@staff_or_permission_required("newleaf.view_gallerycategory")
+def list_gallerycategory(request):
+    qs = GalleryCategory.objects.all().order_by("title", "id")
+
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(title__icontains=q)
+
+    status = request.GET.get("status", "")
+    if status == "active":   qs = qs.filter(is_active=True)
+    if status == "inactive": qs = qs.filter(is_active=False)
+
+    page_obj = paginate(request, qs)
+    context = build_list_context(
+        request,
+        page_obj=page_obj,
+        page_title="Gallery Categories",
+        model_name="gallerycategory",
+        app_name=get_app_name(list_gallerycategory),
+        search_placeholder="Search title...",
+        add_caption="Category",
+        table_columns=[
+            {"label": "Title", "field": "title", "type": "text"},
+            {"label": "Active", "field": "is_active", "type": "status"},
+        ],
+        row_actions=[
+            {"type": "edit", "url_name": "change"},
+            {"type": "delete", "url_name": "delete", "permission": "superuser"},
+        ],
+        extra_filters=[active_status_filter()],
+        breadcrumbs=[{"label": "Gallery Categories"}],
+    )
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        from django.template.loader import render_to_string
+        from django.http import JsonResponse
+        return JsonResponse({"html": render_to_string("generic/partials/generic_table_rows.html", context, request=request)})
+    return render(request, "generic/generic_list.html", context)
+
+
+# ═══════════════════════════════════════════════════════
+#  Gallery Image (list)
+# ═══════════════════════════════════════════════════════
+@login_required
+@staff_or_permission_required("newleaf.view_galleryimage")
+def list_galleryimage(request):
+    qs = GalleryImage.objects.select_related("category").order_by("-id")
+
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(Q(title__icontains=q) | Q(subtitle__icontains=q) | Q(category__title__icontains=q))
+
+    status = request.GET.get("status", "")
+    if status == "active":   qs = qs.filter(is_active=True)
+    if status == "inactive": qs = qs.filter(is_active=False)
+
+    category = request.GET.get("category", "")
+    if category:
+        qs = qs.filter(category_id=category)
+
+    page_obj = paginate(request, qs)
+    context = build_list_context(
+        request,
+        page_obj=page_obj,
+        page_title="Gallery Images",
+        model_name="galleryimage",
+        app_name=get_app_name(list_galleryimage),
+        search_placeholder="Search title, subtitle, category...",
+        add_caption="Image",
+        table_columns=[
+            {"label": "Title", "field": "title", "type": "text"},
+            {"label": "Subtitle", "field": "subtitle", "type": "text"},
+            {"label": "Category", "field": "category.title", "type": "badge", "badge_class": "bg-azure-lt"},
+            {"label": "Active", "field": "is_active", "type": "status"},
+        ],
+        row_actions=[
+            {"type": "edit", "url_name": "change"},
+            {"type": "delete", "url_name": "delete", "permission": "superuser"},
+        ],
+        extra_filters=[
+            {
+                "label": "Category",
+                "name": "category",
+                "options": [
+                    {"value": "", "label": "All Categories"},
+                    *[{"value": c.pk, "label": c.title} for c in GalleryCategory.objects.filter(is_active=True).order_by("title")],
+                ],
+            },
+            active_status_filter(),
+        ],
+        breadcrumbs=[{"label": "Gallery Images"}],
     )
     if request.headers.get("x-requested-with") == "XMLHttpRequest":
         from django.template.loader import render_to_string
