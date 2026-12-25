@@ -166,6 +166,14 @@
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-sliders"></i></span>
                     Generic Settings
                 </a>
+                <a href="{% url 'newleaf_admin:home_one_banner_settings' %}" class="dropdown-item {% if model_name == 'homeonebanner' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-image"></i></span>
+                    Home Banner
+                </a>
+                <a href="{% url 'newleaf_admin:home_one_about_settings' %}" class="dropdown-item {% if model_name == 'homeoneaboutsection' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-info-circle"></i></span>
+                    Home About Section
+                </a>
                 <a href="{% url 'newleaf_admin:list_branch' %}" class="dropdown-item {% if model_name == 'branch' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-geo-alt"></i></span>
                     Branches

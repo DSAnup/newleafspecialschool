@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Generic Settings{% endblock %}
+{% block title %}{{ page_title }}{% endblock %}
 
 {% block content %}
 <div class="page">
@@ -16,7 +16,7 @@
               <form method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 <div class="card-body">
-                  <h3 class="card-title">New Leaf Generic Settings</h3>
+                  <h3 class="card-title">{{ page_title }}</h3>
                   <p class="text-secondary">Single-record settings. Save to create or update.</p>
                   <div class="row">
                     {% for field in form %}
@@ -42,8 +42,7 @@
                 </div>
                 <div class="card-footer bg-transparent mt-auto">
                   <div class="btn-list justify-content-end">
-                    <a href="{% url 'newleaf_admin:generic_settings' %}" class="btn">Cancel</a>
-                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
                   </div>
                 </div>
               </form>

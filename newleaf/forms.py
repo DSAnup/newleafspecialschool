@@ -5,6 +5,7 @@ from newleaf.models import (
     Branch, ProgramStage, TherapyService, FocusArea,
     Specialist, Session, Event, Testimonial,
     ContactMessage, HomePageTemplate, GenericSettings,
+    HomeOneBanner, HomeOneAboutSection,
 )
 
 
@@ -126,3 +127,15 @@ class GenericSettingsForm(CustomWidgetMixin, forms.ModelForm):
             'template', 'modal_open', 'modal_image',
             'about_banner', 'team_banner', 'gallery_banner', 'contact_banner',
         ]
+
+
+class HomeOneBannerForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = HomeOneBanner
+        fields = ['title', 'subtitle', 'image', 'link_url', 'order', 'is_active']
+
+
+class HomeOneAboutSectionForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = HomeOneAboutSection
+        fields = ['title', 'subtitle', 'our_mission', 'our_vision', 'image']

@@ -3,6 +3,7 @@ from newleaf.forms import (
     BranchForm, ProgramStageForm, TherapyServiceForm, FocusAreaForm,
     SpecialistForm, SessionForm, EventForm, TestimonialForm,
     ContactMessageForm, HomePageTemplateForm, GenericSettingsForm,
+    HomeOneBannerForm, HomeOneAboutSectionForm,
 )
 
 NEWLEAF_FORM_MAPPING = {
@@ -17,4 +18,6 @@ NEWLEAF_FORM_MAPPING = {
     "contactmessage": ContactMessageForm,
     "homepagetemplate": HomePageTemplateForm,
     "genericsettings": GenericSettingsForm,
+    "homeonebanner": HomeOneBannerForm,
+    "homeoneaboutsection": HomeOneAboutSectionForm,
 }

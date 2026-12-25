@@ -17,8 +17,9 @@ from newleaf.models import (
     Branch, ProgramStage, TherapyService, FocusArea,
     Specialist, Session, Event, Testimonial,
     ContactMessage, HomePageTemplate, GenericSettings,
+    HomeOneBanner, HomeOneAboutSection,
 )
-from newleaf.forms import GenericSettingsForm
+from newleaf.forms import GenericSettingsForm, HomeOneBannerForm, HomeOneAboutSectionForm
 
 
 # ═══════════════════════════════════════════════════════
@@ -619,5 +620,62 @@ def generic_settings(request):
         "model_name": "genericsettings",
         "app_name": get_app_name(generic_settings),
         "breadcrumbs": [{"label": "Generic Settings"}],
+    }
+    return render(request, "newleaf/admin/generic_settings.html", context)
+
+@login_required
+@staff_or_permission_required("newleaf.view_homeonebanner")
+def home_one_banner_settings(request):
+    record = HomeOneBanner.objects.first()
+    if record is None:
+        record = HomeOneBanner.objects.create(title="Home Banner")
+
+    if request.method == "POST":
+        if not request.user.has_perm("newleaf.change_homeonebanner") and not request.user.is_staff:
+            from django.core.exceptions import PermissionDenied
+            raise PermissionDenied
+        form = HomeOneBannerForm(request.POST, request.FILES or None, instance=record)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Home banner updated successfully.")
+            return redirect("newleaf_admin:home_one_banner_settings")
+    else:
+        form = HomeOneBannerForm(instance=record)
+
+    context = {
+        "form": form,
+        "page_title": "Home One Banner",
+        "model_name": "homeonebanner",
+        "app_name": get_app_name(home_one_banner_settings),
+        "breadcrumbs": [{"label": "Home One Banner"}],
+    }
+    return render(request, "newleaf/admin/generic_settings.html", context)
+
+
+@login_required
+@staff_or_permission_required("newleaf.view_homeoneaboutsection")
+def home_one_about_settings(request):
+    record = HomeOneAboutSection.objects.first()
+    if record is None:
+        record = HomeOneAboutSection.objects.create(title="About Section")
+
+    if request.method == "POST":
+        if not request.user.has_perm("newleaf.change_homeoneaboutsection") and not request.user.is_staff:
+            from django.core.exceptions import PermissionDenied
+            raise PermissionDenied
+        form = HomeOneAboutSectionForm(request.POST, request.FILES or None, instance=record)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Home about section updated successfully.")
+            return redirect("newleaf_admin:home_one_about_settings")
+    else:
+        form = HomeOneAboutSectionForm(instance=record)
+
+    context = {
+        "form": form,
+        "page_title": "Home One About Section",
+        "model_name": "homeoneaboutsection",
+        "app_name": get_app_name(home_one_about_settings),
+        "breadcrumbs": [{"label": "Home One About Section"}],
     }
     return render(request, "newleaf/admin/generic_settings.html", context)
