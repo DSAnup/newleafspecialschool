@@ -57,6 +57,8 @@ class GenericSettings(models.Model):
         choices=TemplateChoice.choices,
         default=TemplateChoice.ONE
     )
+    hotline = models.CharField(max_length=40, blank=True)
+    hotline_msg = models.CharField(max_length=80, blank=True)
     modal_open = models.BooleanField(default=False)
     modal_image = ProcessedImageField(upload_to='newleaf/settings/',
                                 validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],

@@ -128,7 +128,7 @@ class GenericSettingsForm(CustomWidgetMixin, forms.ModelForm):
     class Meta:
         model = GenericSettings
         fields = [
-            'template', 'modal_open', 'modal_image',
+            'template', 'hotline', 'hotline_msg', 'modal_open', 'modal_image',
             'about_banner', 'team_banner', 'gallery_banner', 'contact_banner',
         ]
 
