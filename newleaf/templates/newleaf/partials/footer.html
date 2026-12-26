@@ -1,100 +1,173 @@
 {% load static %}
-<div class="rts-footer-area section-bg">
+<div class="rts-footer-area section-bg nl-footer">
     <div class="container">
-        <div class="footer-top">
-            <form action="#">
-                <h3 class="form-title">Don’t Miss Awesome Story From Our Alumni</h3>
+        <div class="footer-top nl-footer-cta">
+            <div class="nl-footer-cta__text">
+                <span class="nl-footer-eyebrow"><i class="fa-regular fa-envelope-open-text"></i> Stay Connected</span>
+                <h3 class="form-title">Get Updates, Stories &amp; School News</h3>
+                <p class="nl-footer-cta__sub">Join our community and stay informed about programs, events, and student milestones.</p>
+            </div>
+            <form action="#" class="nl-footer-form">
                 <div class="form-inner">
-                    <input type="email" name="Email" placeholder="Enter Your mail" required>
-                    <button type="submit" class="rts-btn btn-primary border-radius">Subscribe Now</button>
+                    <input type="email" name="Email" placeholder="Enter your email address" required>
+                    <button type="submit" class="rts-btn btn-primary border-radius">Subscribe</button>
                 </div>
             </form>
         </div>
-        <div class="row ptb--65">
-            <div class="col-lg-12">
-                <div class="footer-one-main-wrapper">
-                    <div class="footer-single-wized left-logo">
-                        <div class="head">
-                            <a href="{% url 'home' %}">
-                                <img src="{% static 'newleaf/assets/images/logo/logo.jpeg' %}" alt="logo" loading="lazy" style="width: 100px; height: 100px;">
+
+        <div class="row ptb--65 g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-single-wized left-logo nl-footer-brand">
+                    <div class="head">
+                        <a href="{% url 'home' %}" class="nl-footer-logo-link">
+                            <img src="{% static 'newleaf/assets/images/logo/logo.jpeg' %}" alt="New Leaf Special School logo" loading="lazy">
+                            <span class="nl-footer-brand-name">New Leaf <small>Special School</small></span>
+                        </a>
+                    </div>
+                    <div class="body">
+                        <p>New Leaf Special School is dedicated to quality education and compassionate support for students with special needs, empowering every child to reach their full potential.</p>
+                        <div class="nl-footer-social">
+                            <a href="https://www.facebook.com/share/1AWY8RUWgy/" target="_blank" rel="noopener noreferrer" aria-label="Facebook - Head Branch" class="nl-social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://wa.me/8801703846708" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="nl-social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+                            <a href="tel:01703846708" aria-label="Call Head Branch" class="nl-social-btn"><i class="fa-regular fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6 col-6">
+                <div class="footer-single-wized">
+                    <div class="head"><h6 class="title">Quick Links</h6></div>
+                    <div class="body">
+                        <ul class="menu">
+                            <li><a href="{% url 'home' %}">Home</a></li>
+                            <li><a href="{% url 'about' %}">About Us</a></li>
+                            <li><a href="{% url 'team' %}">Teachers</a></li>
+                            <li><a href="{% url 'gallery' %}">Gallery</a></li>
+                            <li><a href="{% url 'contact' %}">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-single-wized nl-branch-card">
+                    <div class="head">
+                        <h6 class="title">Head Branch</h6>
+                        <span class="nl-branch-badge">Dhaka</span>
+                    </div>
+                    <div class="body">
+                        <ul class="menu nl-branch-info">
+                            <li><i class="fa-regular fa-location-dot"></i><span>383/A, Ekota Sarak, Khilgaon Chowrasta, Dhaka.</span></li>
+                            <li><i class="fa-regular fa-phone"></i><a href="tel:01703846708">01703846708</a></li>
+                            <li><i class="fa-brands fa-facebook-f"></i><a href="https://www.facebook.com/share/1AWY8RUWgy/" target="_blank" rel="noopener noreferrer">facebook.com/newleaf.dhaka</a></li>
+                        </ul>
+                        <div class="nl-branch-qr">
+                            <a href="https://www.facebook.com/share/1AWY8RUWgy/" target="_blank" rel="noopener noreferrer" class="nl-qr-link" aria-label="Open Head Branch Facebook page">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&amp;data=https%3A%2F%2Fwww.facebook.com%2Fnewleaf.dhaka&amp;color=1a3a2a&amp;bgcolor=ffffff&amp;margin=0" alt="QR code for Head Branch Facebook page" loading="lazy" width="110" height="110">
                             </a>
-                        </div>
-                        <div class="body">
-                            <p>New Leaf Special School is a leading educational institution dedicated to providing quality education and support for students with special needs. Our mission is to empower every child to reach their full potential through personalized learning and compassionate care.</p>
+                            <span class="nl-qr-label"><i class="fa-solid fa-qrcode"></i> Scan for Facebook</span>
                         </div>
                     </div>
+                </div>
+            </div>
 
-                    <div class="footer-single-wized">
-                        <div class="head"><h6 class="title">Head Branch</h6></div>
-                        <div class="body">
-                            <ul class="menu">
-                                <li><i class="fa-regular fa-location-dot"></i>383/A, Ekota Sarak, khilgaon chowrasta, Dhaka. </li>
-                                <li><i class="fa-regular fa-phone"></i><a href="tel:+4733378901">01703846708</a></li>
-                            </ul>
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-single-wized nl-branch-card">
+                    <div class="head">
+                        <h6 class="title">Cumilla Branch</h6>
+                        <span class="nl-branch-badge">Cumilla</span>
+                    </div>
+                    <div class="body">
+                        <ul class="menu nl-branch-info">
+                            <li><i class="fa-regular fa-location-dot"></i><span>447, Nahar Villa, Nazrul Avenue, Kandirpar, Cumilla.</span></li>
+                            <li><i class="fa-regular fa-phone"></i><a href="tel:01883949993">01883949993</a></li>
+                            <li><i class="fa-brands fa-facebook-f"></i><a href="https://www.facebook.com/share/14w9E29Gmhm/" target="_blank" rel="noopener noreferrer">facebook.com/newleaf.cumilla</a></li>
+                        </ul>
+                        <div class="nl-branch-qr">
+                            <a href="https://www.facebook.com/share/14w9E29Gmhm/" target="_blank" rel="noopener noreferrer" class="nl-qr-link" aria-label="Open Cumilla Branch Facebook page">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&amp;data=https%3A%2F%2Fwww.facebook.com%2Fnewleaf.cumilla&amp;color=1a3a2a&amp;bgcolor=ffffff&amp;margin=0" alt="QR code for Cumilla Branch Facebook page" loading="lazy" width="110" height="110">
+                            </a>
+                            <span class="nl-qr-label"><i class="fa-solid fa-qrcode"></i> Scan for Facebook</span>
                         </div>
                     </div>
-
-                    <div class="footer-single-wized">
-                        <div class="head"><h6 class="title">Cumilla Branch</h6></div>
-                        <div class="body">
-                            <ul class="menu">
-                                <li><i class="fa-regular fa-location-dot"></i>447, Nahar villa, Nazrul Avenue, Kandirpar, Cumilla.</li>
-                                <li><i class="fa-regular fa-phone"></i><a href="tel:+4733378901">01883949993</a></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="footer-single-wized">
-                        <div class="head"><h6 class="title">Quick Access</h6></div>
-                        <div class="body">
-                            <ul class="menu">
-                                <li><a href="{% url 'about' %}">About Us</a></li>
-                                <li><a href="{% url 'team' %}">Teachers</a></li>
-                                <li><a href="{% url 'gallery' %}">Gallery</a></li>
-                                <li><a href="{% url 'contact' %}">Contact</a></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    {% comment %} <div class="footer-single-wized input-area">
-                        <div class="head"><h6 class="title">Recent Post</h6></div>
-                        <div class="body">
-                            <ul>
-                                <li class="post-area">
-                                    <div class="image">
-                                        <a href="#"><img src="{% static 'newleaf/assets/images/blog/blog-07.jpg' %}" width="80" alt=""></a>
-                                    </div>
-                                    <div class="content">
-                                        <p class="date">October 29, 2023</p>
-                                        <h6 class="post-title"><a href="#">Avoid These 4 Common When Managing Remote Teams</a></h6>
-                                    </div>
-                                </li>
-                                <li class="post-area">
-                                    <div class="image">
-                                        <a href="#"><img src="{% static 'newleaf/assets/images/blog/blog-08.jpg' %}" width="80" alt=""></a>
-                                    </div>
-                                    <div class="content">
-                                        <p class="date">October 29, 2023</p>
-                                        <h6 class="post-title"><a href="#">How To Draw Realistic Lips In 7 Simple Steps</a></h6>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div> {% endcomment %}
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="copyright-area-one-border">
+    <div class="copyright-area-one-border nl-footer-bottom">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-6 col-md-6">
                     <div class="copyright-area-one">
-                        <p>Copyright © 2027 All Rights Reserved by Wapssolution</p>
+                        <p>&copy; 2027 New Leaf Special School. All Rights Reserved by <a href="https://wapssolution.com" target="_blank" rel="noopener noreferrer">Wapssolution</a>.</p>
                     </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <ul class="nl-footer-bottom-links">
+                        <li><a href="{% url 'about' %}">About</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                        <li><a href="https://www.facebook.com/share/1AWY8RUWgy/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+                        <li><a href="https://wa.me/8801703846708" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+                    </ul>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<style>
+.section-bg { background-color: #FFF9E6; }
+.nl-footer { color: inherit; background: linear-gradient(180deg, #FFFBEA 0%, #FFF3C4 100%); }
+.nl-footer .footer-top { border-bottom: 1px solid rgba(212, 160, 23, .28); }
+.nl-footer-cta { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.nl-footer-cta__text { flex: 1 1 320px; }
+.nl-footer-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #B7791F; margin-bottom: 10px; }
+.nl-footer-cta .form-title { margin-bottom: 8px; color: #5C3D00; }
+.nl-footer-cta__sub { margin: 0; color: #6B5A2B; max-width: 560px; font-size: 15px; line-height: 1.7; }
+.nl-footer-form { flex: 1 1 320px; max-width: 520px; width: 100%; }
+.nl-footer-form .form-inner { display: flex; gap: 10px; align-items: stretch; }
+.nl-footer-form input[type="email"] { flex: 1; min-width: 0; background: #FFFDF3; border: 1px solid #E6CC7A; }
+.nl-footer-form input[type="email"]:focus { border-color: #D4A017; box-shadow: 0 0 0 3px rgba(212,160,23,.15); outline: none; }
+.nl-footer-form .rts-btn { white-space: nowrap; }
+.nl-footer-logo-link { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+.nl-footer-logo-link img { width: 72px; height: 72px; object-fit: cover; border-radius: 14px; border: 3px solid #F5D76E; box-shadow: 0 8px 24px rgba(184,134,11,.18); background: #fff; }
+.nl-footer-brand-name { font-size: 22px; font-weight: 700; line-height: 1.2; color: #4A3728; }
+.nl-footer-brand-name small { display: block; font-size: 13px; font-weight: 700; color: #B7791F; margin-top: 4px; letter-spacing: .02em; }
+.nl-footer-brand .body p { margin-top: 18px; line-height: 1.85; color: #5C4A1E; }
+.nl-footer-social { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.nl-social-btn { width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: #FBEAA0; color: #8A5A00; text-decoration: none; transition: all .25s ease; font-size: 16px; border: 1px solid #F0D46A; }
+.nl-social-btn:hover { background: #E6B800; color: #fff; transform: translateY(-2px); border-color: #E6B800; }
+.nl-footer .title { color: #4A3728; }
+.nl-footer .menu li a, .nl-footer .menu li span { color: #5C4A1E; }
+.nl-footer .menu li a:hover { color: #B7791F; }
+.nl-branch-card .head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.nl-branch-card .head .title { margin-bottom: 0; }
+.nl-branch-badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 4px 10px; border-radius: 999px; background: #FCE588; color: #7A4B00; border: 1px solid #F0D46A; }
+.nl-branch-info li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; line-height: 1.7; color: #5C4A1E; }
+.nl-branch-info li i { margin-top: 4px; color: #D4A017; width: 16px; flex-shrink: 0; }
+.nl-branch-info li a { word-break: break-word; color: #5C4A1E; }
+.nl-branch-info li a:hover { color: #B7791F; }
+.nl-branch-qr { margin-top: 18px; padding: 14px; background: #FFFDF2; border: 1px solid #ECD97A; border-radius: 14px; display: inline-flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 8px 20px rgba(184,134,11,.10); }
+.nl-qr-link { display: block; line-height: 0; border-radius: 8px; overflow: hidden; background: #fff; padding: 6px; }
+.nl-qr-link img { display: block; width: 110px; height: 110px; }
+.nl-qr-label { font-size: 12px; font-weight: 700; color: #7A5A00; display: inline-flex; align-items: center; gap: 6px; }
+.nl-qr-label i { color: #D4A017; }
+.nl-footer-bottom { border-top: 1px solid rgba(212, 160, 23, .28); }
+.nl-footer-bottom .copyright-area-one p { margin: 0; color: #5C4A1E; }
+.nl-footer-bottom .copyright-area-one a { color: #B7791F; font-weight: 700; }
+.nl-footer-bottom-links { list-style: none; margin: 0; padding: 0; display: flex; justify-content: flex-end; align-items: center; gap: 18px; flex-wrap: wrap; }
+.nl-footer-bottom-links li a { color: #5C4A1E; text-decoration: none; font-weight: 600; }
+.nl-footer-bottom-links li a:hover { color: #B7791F; }
+@media (max-width: 991px) {
+    .nl-footer-cta { align-items: flex-start; }
+    .nl-footer-form { max-width: 100%; }
+}
+@media (max-width: 767px) {
+    .nl-footer-form .form-inner { flex-direction: column; }
+    .nl-footer-form .rts-btn { width: 100%; justify-content: center; }
+    .nl-footer-bottom-links { justify-content: flex-start; margin-top: 6px; }
+    .nl-branch-qr { width: 100%; max-width: 180px; }
+}
+</style>
