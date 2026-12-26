@@ -1,0 +1,25 @@
+﻿<div>
+  <div class="mb-3">
+    <div class="text-secondary small">Client</div>
+    <div class="fw-semibold">{{ obj.full_name }} — <a href="tel:{{ obj.phone }}">{{ obj.phone }}</a></div>
+  </div>
+  {% if history %}
+    <div class="list-group list-group-flush border rounded">
+      {% for f in history %}
+        <div class="list-group-item">
+          <div class="d-flex justify-content-between gap-2">
+            <div>
+              <span class="badge bg-azure-lt">{{ f.get_status_display }}</span>
+              {% if f.next_follow_up %}<span class="badge bg-warning-lt ms-1">Next: {{ f.next_follow_up|date:"d M Y" }}</span>{% endif %}
+            </div>
+            <div class="text-secondary small">{{ f.created_at|date:"d M Y, h:i A" }}</div>
+          </div>
+          <div class="small text-secondary mt-1">By {{ f.created_by.get_username|default:"System" }}{% if f.contacted_at %} · Contacted: {{ f.contacted_at|date:"d M Y, h:i A" }}{% endif %}</div>
+          <div class="mt-2" style="white-space: pre-wrap;">{{ f.note|default:"(No note)" }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-muted">No follow-up history yet.</div>
+  {% endif %}
+</div>

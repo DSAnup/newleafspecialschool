@@ -440,7 +440,6 @@ new GenericAjaxTable({
 <script src="{% static 'dist/js/modal_delete_action.js' %}" defer></script>
 <script src="{% static 'dist/js/modal_delete_multi_action.js' %}" defer></script>
 
-{% endblock %}
 <div class="modal fade" id="genericViewModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-scrollable">
     <div class="modal-content">
@@ -455,22 +454,65 @@ new GenericAjaxTable({
   </div>
 </div>
 <script>
-document.addEventListener('click', function (e) {
-  const btn = e.target.closest('.js-view-modal');
-  if (!btn) return;
-  e.preventDefault();
-  const url = btn.getAttribute('data-url');
-  const title = btn.getAttribute('data-title') || 'Details';
-  const modalEl = document.getElementById('genericViewModal');
-  const body = document.getElementById('genericViewModalBody');
-  const titleEl = document.getElementById('genericViewModalTitle');
-  titleEl.textContent = title;
-  body.innerHTML = '<div class="text-muted">Loading...</div>';
-  const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
-  modal.show();
-  fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-    .then(r => r.text())
-    .then(html => { body.innerHTML = html; })
-    .catch(() => { body.innerHTML = '<div class="text-danger">Failed to load details.</div>'; });
-});
+(function () {
+  function getModal() {
+    var el = document.getElementById('genericViewModal');
+    if (!el || !window.bootstrap) return null;
+    return window.bootstrap.Modal.getOrCreateInstance(el);
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.js-view-modal');
+    if (!btn) return;
+    e.preventDefault();
+    var url = btn.getAttribute('data-url');
+    var title = btn.getAttribute('data-title') || 'Details';
+    var body = document.getElementById('genericViewModalBody');
+    var titleEl = document.getElementById('genericViewModalTitle');
+    if (titleEl) titleEl.textContent = title;
+    if (body) body.innerHTML = '<div class="text-muted">Loading...</div>';
+    var modal = getModal();
+    if (modal) modal.show();
+    fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      })
+      .then(function (html) { if (body) body.innerHTML = html; })
+      .catch(function () { if (body) body.innerHTML = '<div class="text-danger">Failed to load details.</div>'; });
+  });
+
+  document.addEventListener('submit', async function (e) {
+    var form = e.target.closest('.js-ajax-modal-form');
+    if (!form) return;
+    e.preventDefault();
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      var res = await fetch(form.action, {
+        method: (form.method || 'POST').toUpperCase(),
+        body: new FormData(form),
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        credentials: 'same-origin'
+      });
+      var ct = (res.headers.get('content-type') || '');
+      if (ct.indexOf('application/json') !== -1) {
+        var data = await res.json();
+        if (!res.ok || data.ok === false) throw new Error('save failed');
+        var modal = getModal();
+        if (modal) modal.hide();
+        window.location.reload();
+        return;
+      }
+      var html = await res.text();
+      var body = document.getElementById('genericViewModalBody');
+      if (body) body.innerHTML = html;
+    } catch (err) {
+      if (submitBtn) submitBtn.disabled = false;
+      alert('Could not save. Please try again.');
+    }
+  });
+})();
 </script>
+
+{% endblock %}

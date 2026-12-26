@@ -9,7 +9,7 @@ from newleaf.models import (
     AboutCounter, AboutStory, AboutValues, AboutOffer,
     TeamMilestone, TeamQualified,
     GalleryCategory, GalleryImage,
-    FAQ,
+    FAQ, ClientEnquiry,
 )
 
 
@@ -201,3 +201,19 @@ class FAQForm(CustomWidgetMixin, forms.ModelForm):
         model = FAQ
         fields = ['question', 'answer', 'order', 'is_active']
         widgets = {'answer': forms.Textarea(attrs={'rows': 4})}
+
+
+class ClientEnquiryForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = ClientEnquiry
+        fields = [
+            'full_name', 'phone', 'email', 'source', 'branch',
+            'interested_in', 'message', 'status', 'assigned_to',
+            'next_follow_up', 'last_contacted_at', 'notes',
+        ]
+        widgets = {
+            'message': forms.Textarea(attrs={'rows': 3}),
+            'notes': forms.Textarea(attrs={'rows': 4}),
+            'next_follow_up': forms.DateInput(attrs={'type': 'date'}),
+            'last_contacted_at': forms.DateTimeInput(attrs={'type': 'datetime-local'}),
+        }

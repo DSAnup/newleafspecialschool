@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
+from django.utils import timezone
 from django.utils.html import format_html
 
 from administrator.decorators import staff_or_permission_required
@@ -21,7 +22,7 @@ from newleaf.models import (
     AboutCounter, AboutStory, AboutValues, AboutOffer,
     TeamMilestone, TeamQualified,
     GalleryCategory, GalleryImage,
-    FAQ,
+    FAQ, ClientEnquiry, ClientEnquiryFollowUp,
 )
 from newleaf.forms import (
     GenericSettingsForm, HomeOneBannerForm, HomeOneAboutSectionForm,
@@ -1086,3 +1087,145 @@ def view_contactmessage(request, pk):
         obj.is_read = True
         obj.save(update_fields=["is_read"])
     return render(request, "newleaf/admin/partials/contact_message_detail.html", {"obj": obj})
+
+# ═══════════════════════════════════════════════════════
+#  Client Enquiry / Lead (list)
+# ═══════════════════════════════════════════════════════
+@login_required
+@staff_or_permission_required("newleaf.view_clientenquiry")
+def list_clientenquiry(request):
+    qs = ClientEnquiry.objects.select_related("branch", "assigned_to").order_by("-created_at")
+
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(
+            Q(full_name__icontains=q) | Q(phone__icontains=q) |
+            Q(email__icontains=q) | Q(interested_in__icontains=q) |
+            Q(message__icontains=q) | Q(notes__icontains=q)
+        )
+
+    status = request.GET.get("status", "")
+    if status:
+        qs = qs.filter(status=status)
+
+    source = request.GET.get("source", "")
+    if source:
+        qs = qs.filter(source=source)
+
+    branch = request.GET.get("branch")
+    if branch:
+        qs = qs.filter(branch_id=branch)
+
+    page_obj = paginate(request, qs)
+    context = build_list_context(
+        request,
+        page_obj=page_obj,
+        page_title="Client Enquiries",
+        model_name="clientenquiry",
+        app_name=get_app_name(list_clientenquiry),
+        search_placeholder="Search name, phone, email, notes...",
+        add_caption="Enquiry",
+        table_columns=[
+            {"label": "Name", "field": "full_name", "type": "text"},
+            {"label": "Phone", "field": "phone", "type": "phone"},
+            {"label": "Source", "field": "get_source_display", "type": "badge", "badge_class": "bg-blue-lt"},
+            {"label": "Status", "field": "get_status_display", "type": "badge", "badge_class": "bg-azure-lt"},
+            {"label": "Branch", "field": "branch.name", "type": "badge", "badge_class": "bg-secondary-lt"},
+            {"label": "Follow Up", "field": "next_follow_up", "type": "date"},
+            {"label": "Assigned", "field": "assigned_to.username", "type": "text"},
+            {"label": "Created", "field": "created_at", "type": "datetime"},
+        ],
+        row_actions=[
+            {"type": "modal_view", "url_name": "newleaf_admin:view_clientenquiry", "label": "View", "icon": "bi bi-eye"},
+            {"type": "modal_view", "url_name": "newleaf_admin:followup_clientenquiry", "label": "Follow Up", "icon": "bi bi-telephone-plus", "btn_class": "btn-ghost-success"},
+            {"type": "modal_view", "url_name": "newleaf_admin:history_clientenquiry", "label": "History", "icon": "bi bi-clock-history", "btn_class": "btn-ghost-secondary"},
+            {"type": "edit", "url_name": "change"},
+            {"type": "delete", "url_name": "delete", "permission": "superuser"},
+        ],
+        extra_filters=[
+            {
+                "label": "Status",
+                "name": "status",
+                "options": [{"value": "", "label": "All Status"}] + [{"value": k, "label": v} for k, v in ClientEnquiry.Status.choices],
+            },
+            {
+                "label": "Source",
+                "name": "source",
+                "options": [{"value": "", "label": "All Sources"}] + [{"value": k, "label": v} for k, v in ClientEnquiry.Source.choices],
+            },
+            branch_filter(),
+        ],
+        breadcrumbs=[{"label": "Client Enquiries"}],
+    )
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        from django.template.loader import render_to_string
+        from django.http import JsonResponse
+        return JsonResponse({"html": render_to_string("generic/partials/generic_table_rows.html", context, request=request)})
+    return render(request, "generic/generic_list.html", context)
+
+@login_required
+@staff_or_permission_required("newleaf.view_clientenquiry")
+def view_clientenquiry(request, pk):
+    obj = get_object_or_404(ClientEnquiry.objects.select_related("branch", "assigned_to"), pk=pk)
+    recent = obj.followups.select_related("created_by")[:5]
+    return render(request, "newleaf/admin/partials/client_enquiry_detail.html", {"obj": obj, "recent_followups": recent})
+
+
+@login_required
+@staff_or_permission_required("newleaf.change_clientenquiry")
+def followup_clientenquiry(request, pk):
+    obj = get_object_or_404(ClientEnquiry.objects.select_related("branch", "assigned_to"), pk=pk)
+    if request.method == "POST":
+        status = request.POST.get("status") or obj.status
+        note = (request.POST.get("note") or "").strip()
+        next_follow_up = request.POST.get("next_follow_up") or None
+        contacted_at_raw = (request.POST.get("contacted_at") or "").strip()
+        contacted_at = timezone.now()
+        if contacted_at_raw:
+            dt = timezone.datetime.fromisoformat(contacted_at_raw)
+            if timezone.is_naive(dt):
+                contacted_at = timezone.make_aware(dt) if timezone.is_aware(timezone.now()) else dt
+            else:
+                contacted_at = dt
+
+        valid_status = {k for k, _ in ClientEnquiry.Status.choices}
+        if status not in valid_status:
+            status = obj.status
+
+        ClientEnquiryFollowUp.objects.create(
+            enquiry=obj,
+            status=status,
+            note=note,
+            next_follow_up=next_follow_up or None,
+            contacted_at=contacted_at,
+            created_by=request.user if request.user.is_authenticated else None,
+        )
+        obj.status = status
+        obj.next_follow_up = next_follow_up or None
+        obj.last_contacted_at = contacted_at
+        if note:
+            stamp_dt = timezone.localtime(contacted_at) if timezone.is_aware(contacted_at) else contacted_at
+            stamp = stamp_dt.strftime("%Y-%m-%d %H:%M")
+            line = f"[{stamp}] {request.user}: {note}"
+            obj.notes = (line + "\n" + obj.notes).strip() if obj.notes else line
+        obj.save(update_fields=["status", "next_follow_up", "last_contacted_at", "notes", "updated_at"])
+
+        if request.headers.get("x-requested-with") == "XMLHttpRequest":
+            from django.http import JsonResponse
+            return JsonResponse({"ok": True, "message": "Follow-up saved."})
+        messages.success(request, "Follow-up saved.")
+        return redirect("newleaf_admin:list_clientenquiry")
+
+    return render(request, "newleaf/admin/partials/client_enquiry_followup.html", {
+        "obj": obj,
+        "status_choices": ClientEnquiry.Status.choices,
+        "now_value": timezone.localtime(timezone.now()).strftime("%Y-%m-%dT%H:%M") if timezone.is_aware(timezone.now()) else timezone.now().strftime("%Y-%m-%dT%H:%M"),
+    })
+
+
+@login_required
+@staff_or_permission_required("newleaf.view_clientenquiry")
+def history_clientenquiry(request, pk):
+    obj = get_object_or_404(ClientEnquiry.objects.select_related("branch", "assigned_to"), pk=pk)
+    history = obj.followups.select_related("created_by").all()
+    return render(request, "newleaf/admin/partials/client_enquiry_history.html", {"obj": obj, "history": history})

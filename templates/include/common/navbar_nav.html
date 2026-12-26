@@ -295,6 +295,10 @@
         </a>
         <div class="dropdown-menu {% if model_name in newleaf_contact_active and company_settings.company_layout == 'A' %}show{% endif %}">
             <div class="dropdown-menu-column">
+                <a href="{% url 'newleaf_admin:list_clientenquiry' %}" class="dropdown-item {% if model_name == 'clientenquiry' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-headset"></i></span>
+                    Client Enquiries
+                </a>
                 <a href="{% url 'newleaf_admin:list_faq' %}" class="dropdown-item {% if model_name == 'faq' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-question-circle"></i></span>
                     FAQs

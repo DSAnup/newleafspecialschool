@@ -159,11 +159,11 @@
         {% elif col.type == 'phone' %}
             {% with val=obj|get_nested_attr:col.field %}
             {% if val %}
-                <span class="text-muted">
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm me-1" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
-                    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>
-                </svg>{{ val }}
-                </span>
+                <a href="tel:{{ val }}" class="text-muted text-decoration-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm me-1" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
+                        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>
+                    </svg>{{ val }}
+                </a>
             {% else %}<span class="text-muted">—</span>{% endif %}
             {% endwith %}
 

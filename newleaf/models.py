@@ -467,6 +467,63 @@ class ContactMessage(models.Model):
         return f"{self.full_name} <{self.email}>"
 
 
+class ClientEnquiry(models.Model):
+    class Source(models.TextChoices):
+        FACEBOOK = 'facebook', 'Facebook'
+        WHATSAPP = 'whatsapp', 'WhatsApp'
+        PHONE = 'phone', 'Phone Call'
+        WEBSITE = 'website', 'Website'
+        REFERRAL = 'referral', 'Referral'
+        WALK_IN = 'walk_in', 'Walk-in'
+        OTHER = 'other', 'Other'
+
+    class Status(models.TextChoices):
+        NEW = 'new', 'New'
+        CONTACTED = 'contacted', 'Contacted'
+        FOLLOW_UP = 'follow_up', 'Follow Up'
+        CONVERTED = 'converted', 'Converted'
+        CLOSED = 'closed', 'Closed'
+
+    full_name = models.CharField(max_length=150)
+    phone = models.CharField(max_length=40)
+    email = models.EmailField(blank=True)
+    source = models.CharField(max_length=20, choices=Source.choices, default=Source.PHONE)
+    branch = models.ForeignKey(Branch, on_delete=models.SET_NULL,
+                               null=True, blank=True, related_name='enquiries')
+    interested_in = models.CharField(max_length=200, blank=True, help_text="Service/program interested in")
+    message = models.TextField(blank=True)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.NEW)
+    next_follow_up = models.DateField(null=True, blank=True)
+    last_contacted_at = models.DateTimeField(null=True, blank=True)
+    assigned_to = models.ForeignKey(User, on_delete=models.SET_NULL,
+                                    null=True, blank=True, related_name='assigned_enquiries')
+    notes = models.TextField(blank=True, help_text="Call center notes / follow-up details")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.full_name} ({self.phone})"
+
+
+class ClientEnquiryFollowUp(models.Model):
+    enquiry = models.ForeignKey(ClientEnquiry, on_delete=models.CASCADE, related_name='followups')
+    status = models.CharField(max_length=20, choices=ClientEnquiry.Status.choices, default=ClientEnquiry.Status.CONTACTED)
+    note = models.TextField(blank=True)
+    next_follow_up = models.DateField(null=True, blank=True)
+    contacted_at = models.DateTimeField(null=True, blank=True)
+    created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='enquiry_followups')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"Follow up: {self.enquiry.full_name} ({self.status})"
+
+
 # ──────────────────────────────────────────────
 #  Site Page (for the "which home template" system)
 # ──────────────────────────────────────────────

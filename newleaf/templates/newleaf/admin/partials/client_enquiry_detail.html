@@ -1,0 +1,69 @@
+﻿<div class="row g-3">
+  <div class="col-md-6">
+    <div class="text-secondary small">Name</div>
+    <div class="fw-semibold">{{ obj.full_name }}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Phone</div>
+    <div>{% if obj.phone %}<a href="tel:{{ obj.phone }}">{{ obj.phone }}</a>{% else %}—{% endif %}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Email</div>
+    <div>{% if obj.email %}<a href="mailto:{{ obj.email }}">{{ obj.email }}</a>{% else %}—{% endif %}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Source</div>
+    <div>{{ obj.get_source_display }}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Status</div>
+    <div><span class="badge bg-azure-lt">{{ obj.get_status_display }}</span></div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Branch</div>
+    <div>{{ obj.branch.name|default:"—" }}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Interested In</div>
+    <div>{{ obj.interested_in|default:"—" }}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Assigned To</div>
+    <div>{{ obj.assigned_to.get_username|default:"—" }}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Next Follow Up</div>
+    <div>{{ obj.next_follow_up|date:"d M Y"|default:"—" }}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Last Contacted</div>
+    <div>{{ obj.last_contacted_at|date:"d M Y, h:i A"|default:"—" }}</div>
+  </div>
+  <div class="col-12">
+    <div class="text-secondary small">Message / Enquiry</div>
+    <div class="border rounded p-3 bg-light" style="white-space: pre-wrap;">{{ obj.message|default:"—" }}</div>
+  </div>
+  <div class="col-12">
+    <div class="text-secondary small">Notes</div>
+    <div class="border rounded p-3 bg-light" style="white-space: pre-wrap;">{{ obj.notes|default:"—" }}</div>
+  </div>
+  <div class="col-12">
+    <div class="text-secondary small mb-2">Recent Follow-ups</div>
+    {% if recent_followups %}
+      <div class="list-group list-group-flush border rounded">
+        {% for f in recent_followups %}
+          <div class="list-group-item">
+            <div class="d-flex justify-content-between gap-2">
+              <div class="fw-semibold">{{ f.get_status_display }}</div>
+              <div class="text-secondary small">{{ f.created_at|date:"d M Y, h:i A" }}</div>
+            </div>
+            <div class="small text-secondary">By {{ f.created_by.get_username|default:"System" }}{% if f.next_follow_up %} · Next: {{ f.next_follow_up|date:"d M Y" }}{% endif %}</div>
+            {% if f.note %}<div class="mt-1" style="white-space: pre-wrap;">{{ f.note }}</div>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-muted">No follow-up history yet.</div>
+    {% endif %}
+  </div>
+</div>
