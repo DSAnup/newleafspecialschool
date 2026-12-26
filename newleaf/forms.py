@@ -9,6 +9,7 @@ from newleaf.models import (
     AboutCounter, AboutStory, AboutValues, AboutOffer,
     TeamMilestone, TeamQualified,
     GalleryCategory, GalleryImage,
+    FAQ,
 )
 
 
@@ -193,3 +194,10 @@ class GalleryImageForm(CustomWidgetMixin, forms.ModelForm):
     class Meta:
         model = GalleryImage
         fields = ['title', 'subtitle', 'category', 'image', 'is_active']
+
+
+class FAQForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = FAQ
+        fields = ['question', 'answer', 'order', 'is_active']
+        widgets = {'answer': forms.Textarea(attrs={'rows': 4})}

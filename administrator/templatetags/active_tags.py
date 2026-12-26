@@ -19,6 +19,7 @@ def newleaf_active_list():
         'aboutcounter', 'aboutstory', 'aboutvalues', 'aboutoffer',
         'teammilestone', 'teamqualified',
         'gallerycategory', 'galleryimage',
+        'faq',
         'branch', 'programstage', 'therapyservice', 'focusarea',
         'specialist', 'session', 'event', 'testimonial',
         'blogpost', 'partner', 'contactmessage', 'homepagetemplate',
@@ -31,7 +32,7 @@ def newleaf_home_active_list():
         'genericsettings', 'homeonebanner',
         'branch', 'programstage', 'therapyservice', 'focusarea',
         'specialist', 'session', 'event', 'testimonial',
-        'contactmessage', 'homepagetemplate',
+        'homepagetemplate',
     ]
 
 
@@ -48,6 +49,11 @@ def newleaf_team_active_list():
 @register.simple_tag
 def newleaf_gallery_active_list():
     return ['gallerycategory', 'galleryimage']
+
+
+@register.simple_tag
+def newleaf_contact_active_list():
+    return ['faq', 'contactmessage']
 
 @register.filter
 def is_select(field):

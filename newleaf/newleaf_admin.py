@@ -3,7 +3,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.utils.html import format_html
 
 from administrator.decorators import staff_or_permission_required
@@ -21,6 +21,7 @@ from newleaf.models import (
     AboutCounter, AboutStory, AboutValues, AboutOffer,
     TeamMilestone, TeamQualified,
     GalleryCategory, GalleryImage,
+    FAQ,
 )
 from newleaf.forms import (
     GenericSettingsForm, HomeOneBannerForm, HomeOneAboutSectionForm,
@@ -520,7 +521,7 @@ def list_contactmessage(request):
         page_title      = "Contact Messages",
         model_name      = "contactmessage",
         app_name        = get_app_name(list_contactmessage),
-        search_placeholder = "Search name, email, message…",
+        search_placeholder = "Search name, email, messageâ€¦",
         add_caption     = None,                # contact form submissions aren't added here
         show_actions    = True,
         table_columns=[
@@ -534,7 +535,7 @@ def list_contactmessage(request):
             {"label": "Sent",    "field": "created_at", "type": "datetime"},
         ],
         row_actions=[
-            {"type": "edit",   "url_name": "change"},
+            {"type": "modal_view", "url_name": "newleaf_admin:view_contactmessage", "label": "View", "icon": "bi bi-eye"},
             {"type": "delete", "url_name": "delete",
              "permission": "superuser"},
         ],
@@ -1033,3 +1034,55 @@ def list_galleryimage(request):
         from django.http import JsonResponse
         return JsonResponse({"html": render_to_string("generic/partials/generic_table_rows.html", context, request=request)})
     return render(request, "generic/generic_list.html", context)
+
+# ═══════════════════════════════════════════════════════
+#  FAQ (list)
+# ═══════════════════════════════════════════════════════
+@login_required
+@staff_or_permission_required("newleaf.view_faq")
+def list_faq(request):
+    qs = FAQ.objects.all().order_by("order", "id")
+
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(Q(question__icontains=q) | Q(answer__icontains=q))
+
+    status = request.GET.get("status", "")
+    if status == "active":   qs = qs.filter(is_active=True)
+    if status == "inactive": qs = qs.filter(is_active=False)
+
+    page_obj = paginate(request, qs)
+    context = build_list_context(
+        request,
+        page_obj=page_obj,
+        page_title="FAQs",
+        model_name="faq",
+        app_name=get_app_name(list_faq),
+        search_placeholder="Search question or answer...",
+        add_caption="FAQ",
+        table_columns=[
+            {"label": "Question", "field": "question", "type": "text"},
+            {"label": "Order", "field": "order", "type": "text"},
+            {"label": "Active", "field": "is_active", "type": "status"},
+        ],
+        row_actions=[
+            {"type": "edit", "url_name": "change"},
+            {"type": "delete", "url_name": "delete", "permission": "superuser"},
+        ],
+        extra_filters=[active_status_filter()],
+        breadcrumbs=[{"label": "FAQs"}],
+    )
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        from django.template.loader import render_to_string
+        from django.http import JsonResponse
+        return JsonResponse({"html": render_to_string("generic/partials/generic_table_rows.html", context, request=request)})
+    return render(request, "generic/generic_list.html", context)
+
+@login_required
+@staff_or_permission_required("newleaf.view_contactmessage")
+def view_contactmessage(request, pk):
+    obj = get_object_or_404(ContactMessage.objects.select_related("branch"), pk=pk)
+    if not obj.is_read:
+        obj.is_read = True
+        obj.save(update_fields=["is_read"])
+    return render(request, "newleaf/admin/partials/contact_message_detail.html", {"obj": obj})

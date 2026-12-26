@@ -441,3 +441,36 @@ new GenericAjaxTable({
 <script src="{% static 'dist/js/modal_delete_multi_action.js' %}" defer></script>
 
 {% endblock %}
+<div class="modal fade" id="genericViewModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="genericViewModalTitle">Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="genericViewModalBody">
+        <div class="text-muted">Loading...</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.addEventListener('click', function (e) {
+  const btn = e.target.closest('.js-view-modal');
+  if (!btn) return;
+  e.preventDefault();
+  const url = btn.getAttribute('data-url');
+  const title = btn.getAttribute('data-title') || 'Details';
+  const modalEl = document.getElementById('genericViewModal');
+  const body = document.getElementById('genericViewModalBody');
+  const titleEl = document.getElementById('genericViewModalTitle');
+  titleEl.textContent = title;
+  body.innerHTML = '<div class="text-muted">Loading...</div>';
+  const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+  modal.show();
+  fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+    .then(r => r.text())
+    .then(html => { body.innerHTML = html; })
+    .catch(() => { body.innerHTML = '<div class="text-danger">Failed to load details.</div>'; });
+});
+</script>

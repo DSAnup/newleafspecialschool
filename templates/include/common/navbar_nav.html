@@ -7,6 +7,7 @@
 {% newleaf_about_active_list as newleaf_about_active %}
 {% newleaf_team_active_list as newleaf_team_active %}
 {% newleaf_gallery_active_list as newleaf_gallery_active %}
+{% newleaf_contact_active_list as newleaf_contact_active %}
 
 {% if company_settings.company_menu_hover %}
     <link href="{% static 'dist/css/menu_hover.css' %}" rel="stylesheet">
@@ -206,10 +207,6 @@
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-chat-quote"></i></span>
                     Testimonials
                 </a>
-                <a href="{% url 'newleaf_admin:list_contactmessage' %}" class="dropdown-item {% if model_name == 'contactmessage' %}active{% endif %}">
-                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-envelope"></i></span>
-                    Contact Messages
-                </a>
                 <a href="{% url 'newleaf_admin:list_homepagetemplate' %}" class="dropdown-item {% if model_name == 'homepagetemplate' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-layout-text-window"></i></span>
                     Home Templates
@@ -285,6 +282,26 @@
                 <a href="{% url 'newleaf_admin:list_galleryimage' %}" class="dropdown-item {% if model_name == 'galleryimage' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-image"></i></span>
                     Gallery Images
+                </a>
+            </div>
+        </div>
+    </li>
+    <li class="nav-item dropdown {% if model_name in newleaf_contact_active %}active{% endif %}">
+        <a class="nav-link dropdown-toggle" href="#navbar-newleaf-contact" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
+            <span class="nav-link-icon d-md-none d-lg-inline-block">
+                <i class="bi bi-chat-dots"></i>
+            </span>
+            <span class="nav-link-title">Enquiry & FAQ</span>
+        </a>
+        <div class="dropdown-menu {% if model_name in newleaf_contact_active and company_settings.company_layout == 'A' %}show{% endif %}">
+            <div class="dropdown-menu-column">
+                <a href="{% url 'newleaf_admin:list_faq' %}" class="dropdown-item {% if model_name == 'faq' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-question-circle"></i></span>
+                    FAQs
+                </a>
+                <a href="{% url 'newleaf_admin:list_contactmessage' %}" class="dropdown-item {% if model_name == 'contactmessage' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-envelope"></i></span>
+                    Contact Messages
                 </a>
             </div>
         </div>

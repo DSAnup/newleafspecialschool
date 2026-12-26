@@ -1,0 +1,37 @@
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="text-secondary small">Name</div>
+    <div class="fw-semibold">{{ obj.full_name }}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Email</div>
+    <div>{% if obj.email %}<a href="mailto:{{ obj.email }}">{{ obj.email }}</a>{% else %}—{% endif %}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Phone</div>
+    <div>{% if obj.phone %}<a href="tel:{{ obj.phone }}">{{ obj.phone }}</a>{% else %}—{% endif %}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Branch</div>
+    <div>{{ obj.branch.name|default:"—" }}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Subject</div>
+    <div>{{ obj.subject|default:"—" }}</div>
+  </div>
+  <div class="col-md-6">
+    <div class="text-secondary small">Received</div>
+    <div>{{ obj.created_at|date:"d M Y, h:i A" }}</div>
+  </div>
+  <div class="col-12">
+    <div class="text-secondary small">Message</div>
+    <div class="border rounded p-3 bg-light" style="white-space: pre-wrap;">{{ obj.message }}</div>
+  </div>
+  <div class="col-12">
+    {% if obj.is_read %}
+      <span class="badge bg-success-lt text-success">Read</span>
+    {% else %}
+      <span class="badge bg-warning-lt text-warning">Marked as read</span>
+    {% endif %}
+  </div>
+</div>

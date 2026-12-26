@@ -16,6 +16,9 @@ urlpatterns = [
     path("team-qualified/",      newleaf_admin_views.list_teamqualified,       name="list_teamqualified"),
     path("gallery-categories/",  newleaf_admin_views.list_gallerycategory,     name="list_gallerycategory"),
     path("gallery-images/",      newleaf_admin_views.list_galleryimage,        name="list_galleryimage"),
+    path("faqs/",                newleaf_admin_views.list_faq,                 name="list_faq"),
+    path("contact-messages/",    newleaf_admin_views.list_contactmessage,    name="list_contactmessage"),
+    path("contact-messages/<int:pk>/view/", newleaf_admin_views.view_contactmessage, name="view_contactmessage"),
     path("branches/",            newleaf_admin_views.list_branch,            name="list_branch"),
     path("program-stages/",      newleaf_admin_views.list_programstage,      name="list_programstage"),
     path("therapy-services/",    newleaf_admin_views.list_therapyservice,    name="list_therapyservice"),
@@ -24,6 +27,5 @@ urlpatterns = [
     path("sessions/",            newleaf_admin_views.list_session,           name="list_session"),
     path("events/",              newleaf_admin_views.list_event,             name="list_event"),
     path("testimonials/",        newleaf_admin_views.list_testimonial,       name="list_testimonial"),
-    path("contact-messages/",    newleaf_admin_views.list_contactmessage,    name="list_contactmessage"),
     path("home-templates/",      newleaf_admin_views.list_homepagetemplate,  name="list_homepagetemplate"),
 ]
