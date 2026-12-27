@@ -10,7 +10,7 @@
 {% block content %}
 
     <!-- ════════════ Page banner / breadcrumb ════════════ -->
-    <section class="rts-breadcrumb-area rts-section-gapBottom bg-light" style="background-image: url('{% static 'newleaf/assets/images/banner/3.jpeg' %}'); background-size: cover; background-position: center;">
+    <section class="rts-breadcrumb-area rts-section-gapBottom bg-light" style="background-image: url('{% if gallery_banner_url %}{{ gallery_banner_url }}{% else %}{% static 'newleaf/assets/images/banner/3.jpeg' %}{% endif %}'); background-size: cover; background-position: center;">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
@@ -56,14 +56,25 @@
             </div>
 
             <!-- ═══ Category filter bar ═══ -->
+            <!-- Category filter bar -->
             <div class="gallery-filter-bar text-center mb-5">
                 <ul class="gallery-filter-list">
                     <li>
                         <button class="gallery-filter-btn active" data-filter="all" type="button">
                             <i class="fa-light fa-border-all me-1"></i> All
-                            <span class="gallery-count">12</span>
+                            <span class="gallery-count">{% if images %}{{ total_images }}{% else %}12{% endif %}</span>
                         </button>
                     </li>
+                    {% if categories %}
+                        {% for cat in categories %}
+                        <li>
+                            <button class="gallery-filter-btn" data-filter="cat-{{ cat.id }}" type="button">
+                                {{ cat.title }}
+                                <span class="gallery-count">{{ cat.image_count }}</span>
+                            </button>
+                        </li>
+                        {% endfor %}
+                    {% else %}
                     <li>
                         <button class="gallery-filter-btn" data-filter="speech-therapy" type="button">
                             <i class="fa-light fa-microphone-lines me-1"></i> Speech Therapy
@@ -94,13 +105,38 @@
                             <span class="gallery-count">2</span>
                         </button>
                     </li>
+                    {% endif %}
                 </ul>
             </div>
 
-            <!-- ═══ Masonry grid — 12 demo images ═══ -->
             <div class="gallery-grid" id="galleryGrid">
 
-                {# ─── Speech Therapy #1 ─── #}
+                {% if images %}
+                    {% for img in images %}
+                    <figure class="gallery-item" data-category="{% if img.category_id %}cat-{{ img.category_id }}{% else %}uncategorized{% endif %}">
+                        <a href="{% if img.image %}{{ img.image.url }}{% else %}{% static 'newleaf/assets/images/banner/3.jpeg' %}{% endif %}"
+                           class="gallery-link"
+                           data-title="{{ img.title }}"
+                           data-caption="{{ img.subtitle|default:'' }}"
+                           data-category-name="{% if img.category %}{{ img.category.title }}{% endif %}">
+                            {% if img.image %}
+                                <img src="{{ img.image.url }}" alt="{{ img.title }}" class="gallery-img" loading="lazy">
+                            {% else %}
+                                <img src="{% static 'newleaf/assets/images/banner/3.jpeg' %}" alt="{{ img.title }}" class="gallery-img" loading="lazy">
+                            {% endif %}
+                            <div class="gallery-overlay">
+                                <div class="gallery-overlay-inner">
+                                    {% if img.category %}<span class="gallery-cat-tag">{{ img.category.title }}</span>{% endif %}
+                                    <h5 class="gallery-title">{{ img.title }}</h5>
+                                    {% if img.subtitle %}<p class="gallery-caption">{{ img.subtitle }}</p>{% endif %}
+                                    <span class="gallery-zoom-icon"><i class="fa-light fa-magnifying-glass-plus"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </figure>
+                    {% endfor %}
+                {% else %}
+                {# --- Speech Therapy #1 --- #}
                 <figure class="gallery-item" data-category="speech-therapy">
                     <a href="https://picsum.photos/seed/nl-speech-1/900/1200"
                        class="gallery-link"
@@ -121,7 +157,7 @@
                     </a>
                 </figure>
 
-                {# ─── Speech Therapy #2 ─── #}
+                {# --- Speech Therapy #2 --- #}
                 <figure class="gallery-item" data-category="speech-therapy">
                     <a href="https://picsum.photos/seed/nl-speech-2/900/700"
                        class="gallery-link"
@@ -142,7 +178,7 @@
                     </a>
                 </figure>
 
-                {# ─── Speech Therapy #3 ─── #}
+                {# --- Speech Therapy #3 --- #}
                 <figure class="gallery-item" data-category="speech-therapy">
                     <a href="https://picsum.photos/seed/nl-speech-3/900/900"
                        class="gallery-link"
@@ -163,7 +199,7 @@
                     </a>
                 </figure>
 
-                {# ─── Occupational Therapy #1 ─── #}
+                {# --- Occupational Therapy #1 --- #}
                 <figure class="gallery-item" data-category="occupational-therapy">
                     <a href="https://picsum.photos/seed/nl-ot-1/900/1200"
                        class="gallery-link"
@@ -184,7 +220,7 @@
                     </a>
                 </figure>
 
-                {# ─── Occupational Therapy #2 ─── #}
+                {# --- Occupational Therapy #2 --- #}
                 <figure class="gallery-item" data-category="occupational-therapy">
                     <a href="https://picsum.photos/seed/nl-ot-2/900/700"
                        class="gallery-link"
@@ -205,7 +241,7 @@
                     </a>
                 </figure>
 
-                {# ─── Classroom #1 ─── #}
+                {# --- Classroom #1 --- #}
                 <figure class="gallery-item" data-category="classroom">
                     <a href="https://picsum.photos/seed/nl-class-1/900/700"
                        class="gallery-link"
@@ -226,7 +262,7 @@
                     </a>
                 </figure>
 
-                {# ─── Classroom #2 ─── #}
+                {# --- Classroom #2 --- #}
                 <figure class="gallery-item" data-category="classroom">
                     <a href="https://picsum.photos/seed/nl-class-2/900/1200"
                        class="gallery-link"
@@ -247,7 +283,7 @@
                     </a>
                 </figure>
 
-                {# ─── Classroom #3 ─── #}
+                {# --- Classroom #3 --- #}
                 <figure class="gallery-item" data-category="classroom">
                     <a href="https://picsum.photos/seed/nl-class-3/900/900"
                        class="gallery-link"
@@ -268,7 +304,7 @@
                     </a>
                 </figure>
 
-                {# ─── Events #1 ─── #}
+                {# --- Events #1 --- #}
                 <figure class="gallery-item" data-category="events">
                     <a href="https://picsum.photos/seed/nl-event-1/900/700"
                        class="gallery-link"
@@ -289,7 +325,7 @@
                     </a>
                 </figure>
 
-                {# ─── Events #2 ─── #}
+                {# --- Events #2 --- #}
                 <figure class="gallery-item" data-category="events">
                     <a href="https://picsum.photos/seed/nl-event-2/900/1200"
                        class="gallery-link"
@@ -310,7 +346,7 @@
                     </a>
                 </figure>
 
-                {# ─── Outdoor #1 ─── #}
+                {# --- Outdoor #1 --- #}
                 <figure class="gallery-item" data-category="outdoor">
                     <a href="https://picsum.photos/seed/nl-out-1/900/900"
                        class="gallery-link"
@@ -331,7 +367,7 @@
                     </a>
                 </figure>
 
-                {# ─── Outdoor #2 ─── #}
+                {# --- Outdoor #2 --- #}
                 <figure class="gallery-item" data-category="outdoor">
                     <a href="https://picsum.photos/seed/nl-out-2/900/700"
                        class="gallery-link"
@@ -351,9 +387,9 @@
                         </div>
                     </a>
                 </figure>
+                {% endif %}
 
             </div>
-            {# ═══ End demo grid ═══ #}
 
         </div>
     </section>

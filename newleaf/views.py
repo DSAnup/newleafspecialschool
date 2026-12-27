@@ -1,5 +1,6 @@
+from django.db.models import Count, Q
 from django.shortcuts import render
-from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramStage, TherapyService, FocusArea, Testimonial, HomeOneAboutSection, Event, AboutCounter, AboutStory, AboutValues, AboutOffer, Branch, TeamMilestone, TeamQualified
+from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramStage, TherapyService, FocusArea, Testimonial, HomeOneAboutSection, Event, AboutCounter, AboutStory, AboutValues, AboutOffer, Branch, TeamMilestone, TeamQualified, GalleryCategory, GalleryImage
 
 # Create your views here.
 
@@ -103,4 +104,16 @@ def team(request):
     return render(request, 'newleaf/team.html', context)
 
 def gallery(request):
-    return render(request, 'newleaf/gallery.html')
+    settings_obj = GenericSettings.objects.first()
+    gallery_banner_url = settings_obj.gallery_banner.url if settings_obj and settings_obj.gallery_banner else None
+    categories = GalleryCategory.objects.filter(is_active=True).annotate(
+        image_count=Count("images", filter=Q(images__is_active=True))
+    ).order_by("id")
+    images = GalleryImage.objects.filter(is_active=True).select_related("category").order_by("id")
+    context = {
+        "gallery_banner_url": gallery_banner_url,
+        "categories": categories,
+        "images": images,
+        "total_images": images.count(),
+    }
+    return render(request, 'newleaf/gallery.html', context)
