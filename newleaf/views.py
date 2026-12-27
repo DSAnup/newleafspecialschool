@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramStage, TherapyService, FocusArea, Testimonial, HomeOneAboutSection, Event
+from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramStage, TherapyService, FocusArea, Testimonial, HomeOneAboutSection, Event, AboutCounter, AboutStory, AboutValues, AboutOffer, Branch
 
 # Create your views here.
 
@@ -64,8 +64,26 @@ def home(request):
     return render(request, 'newleaf/home_one.html', context)
 
 def about(request):
-    specialists = Specialist.objects.filter(is_active=True).order_by("order", "name")
-    return render(request, 'newleaf/about.html', {"specialists": specialists})
+    settings_obj = GenericSettings.objects.first()
+    about_banner_url = settings_obj.about_banner.url if settings_obj and settings_obj.about_banner else None
+
+    specialists = Specialist.objects.filter(is_active=True).order_by("order", "name")[:6]
+    about_counters = AboutCounter.objects.filter(is_active=True).order_by("order", "id")
+    about_stories = AboutStory.objects.filter(is_active=True).order_by("id")
+    about_values = AboutValues.objects.filter(is_active=True).order_by("id")
+    about_offers = AboutOffer.objects.filter(is_active=True).order_by("id")
+    branches = Branch.objects.filter(is_active=True).order_by("name")
+    context = {
+        "about_banner_url": about_banner_url,
+        "specialists": specialists,
+        "about_counter": about_counters.first(),
+        "about_counters": about_counters,
+        "about_stories": about_stories,
+        "about_values": about_values,
+        "about_offers": about_offers,
+        "branches": branches,
+    }
+    return render(request, 'newleaf/about.html', context)
 
 def contact(request):
     return render(request, 'newleaf/contact.html')

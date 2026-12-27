@@ -6,7 +6,7 @@
 {% block content %}
 
     <!-- ════════════ Page banner / breadcrumb ════════════ -->
-    <section class="rts-breadcrumb-area rts-section-gapBottom bg-light" style="background-image: url('{% static 'newleaf/assets/images/banner/3.jpeg' %}'); background-size: cover; background-position: center;">
+    <section class="rts-breadcrumb-area rts-section-gapBottom bg-light" style="background-image: url('{% if about_banner_url %}{{ about_banner_url }}{% else %}{% static 'newleaf/assets/images/banner/3.jpeg' %}{% endif %}'); background-size: cover; background-position: center;">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
@@ -135,7 +135,18 @@
     <section class="rts-counter-area rts-section-gapBottom">
         <div class="container">
             <div class="row g-4 text-center">
-
+                {% if about_counters %}
+                    {% for item in about_counters %}
+                    <div class="col-lg-3 col-md-6">
+                        <div class="class-wrapper {% cycle '' 'two' 'three' 'four' %} h-100">
+                            <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
+                                <h2 class="fw-bold mb-1 display-5 {% cycle 'text-danger' 'text-primary' 'text-primary' 'text-danger' %}">{{ item.count }}+</h2>
+                                <p class="mb-0 text-dark">{{ item.title }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
                 <div class="col-lg-3 col-md-6">
                     <div class="class-wrapper h-100">
                         <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
@@ -144,7 +155,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-3 col-md-6">
                     <div class="class-wrapper two h-100">
                         <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
@@ -153,7 +163,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-3 col-md-6">
                     <div class="class-wrapper three h-100">
                         <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
@@ -162,7 +171,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-3 col-md-6">
                     <div class="class-wrapper four h-100">
                         <div class="wrapper-inner h-100 d-flex flex-column justify-content-center align-items-center py-4">
@@ -171,15 +179,15 @@
                         </div>
                     </div>
                 </div>
-
+                {% endif %}
             </div>
         </div>
     </section>
-    <!-- ════════════ Stats end ════════════ -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â• Stats end â•â•â•â•â•â•â•â•â•â•â•â• -->
 
 
-    <!-- ════════════ Our story / why we exist ════════════ -->
-    <section class="rts-course-area rts-shape-move section-bg">
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â• Our story / why we exist â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <section class="rts-course-area rts-shape-move section-bg">    <section class="rts-course-area rts-shape-move section-bg">
         <div class="container">
             <div class="section-title-area text-center">
                 <p class="pre-title justify-content-center">
@@ -193,12 +201,32 @@
             </div>
 
             <div class="row g-4 align-items-stretch">
+                {% if about_stories %}
+                    {% for story in about_stories %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="course-wrapper {% cycle '' 'two' 'three' %} h-100">
+                            <div class="wrapper-inner h-100 d-flex flex-column">
+                                <div class="image">
+                                    {% if story.image %}
+                                        <img src="{{ story.image.url }}" alt="{{ story.title }}">
+                                    {% else %}
+                                        <img src="{% static 'newleaf/assets/images/course/01.jpg' %}" alt="{{ story.title }}">
+                                    {% endif %}
+                                </div>
+                                <div class="content">
+                                    <h4 class="title">{{ story.title }}</h4>
+                                    {% if story.description %}<p class="desc">{{ story.description }}</p>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
                 <div class="col-lg-4">
                     <div class="course-wrapper h-100">
                         <div class="wrapper-inner h-100 d-flex flex-column">
                             <div class="image">
-                                <img src="{% static 'newleaf/assets/images/course/01.jpg' %}"
-                                     alt="A parent and child at the beginning of their journey">
+                                <img src="{% static 'newleaf/assets/images/course/01.jpg' %}" alt="A parent and child at the beginning of their journey">
                             </div>
                             <div class="content">
                                 <h4 class="title">The Beginning</h4>
@@ -212,13 +240,11 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-4">
                     <div class="course-wrapper two h-100">
                         <div class="wrapper-inner h-100 d-flex flex-column">
                             <div class="image">
-                                <img src="{% static 'newleaf/assets/images/course/02.jpg' %}"
-                                     alt="Specialists collaborating on a child's therapy plan">
+                                <img src="{% static 'newleaf/assets/images/course/02.jpg' %}" alt="Specialists collaborating on a child's therapy plan">
                             </div>
                             <div class="content">
                                 <h4 class="title">Growing Together</h4>
@@ -231,13 +257,11 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-4">
                     <div class="course-wrapper three h-100">
                         <div class="wrapper-inner h-100 d-flex flex-column">
                             <div class="image">
-                                <img src="{% static 'newleaf/assets/images/course/03.jpg' %}"
-                                     alt="A child celebrating a milestone with their therapist">
+                                <img src="{% static 'newleaf/assets/images/course/03.jpg' %}" alt="A child celebrating a milestone with their therapist">
                             </div>
                             <div class="content">
                                 <h4 class="title">Where We Are Today</h4>
@@ -250,6 +274,7 @@
                         </div>
                     </div>
                 </div>
+                {% endif %}
             </div>
         </div>
         <div class="shape-image">
@@ -261,11 +286,16 @@
             </div>
         </div>
     </section>
-    <!-- ════════════ Story end ════════════ -->
 
 
-    <!-- ════════════ Core values ════════════ -->
+    <!-- Our values -->
     <section class="rts-class-area rts-section-gap">
+        <div class="container">
+            <div class="section-title-area text-center">
+                <p class="pre-title justify-content-center">
+                    <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
+                    Our Values
+                </p>    <section class="rts-class-area rts-section-gap">
         <div class="container">
             <div class="section-title-area text-center">
                 <p class="pre-title justify-content-center">
@@ -281,77 +311,69 @@
 
             <div class="section-inner">
                 <div class="row g-4">
+                    {% if about_values %}
+                        {% for item in about_values %}
+                        <div class="col-lg-3 col-md-6">
+                            <div class="class-wrapper {% cycle '' 'two' 'three' 'four' %} h-100">
+                                <div class="wrapper-inner h-100">
+                                    <div class="icon">
+                                        {% if item.image %}
+                                            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                                        {% else %}
+                                            <img src="{% static 'newleaf/assets/images/icon/03.svg' %}" alt="">
+                                        {% endif %}
+                                    </div>
+                                    <h4 class="title">{{ item.title }}</h4>
+                                    {% if item.description %}<p class="desc">{{ item.description }}</p>{% endif %}
+                                    <div class="shape-icon">
+                                        <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
                     <div class="col-lg-3 col-md-6">
                         <div class="class-wrapper h-100">
                             <div class="wrapper-inner h-100">
-                                <div class="icon">
-                                    <img src="{% static 'newleaf/assets/images/icon/03.svg' %}" alt="">
-                                </div>
+                                <div class="icon"><img src="{% static 'newleaf/assets/images/icon/03.svg' %}" alt=""></div>
                                 <h4 class="title">Child First</h4>
-                                <p class="desc">
-                                    Every decision begins with one question — what is best for
-                                    this child today?
-                                </p>
-                                <div class="shape-icon">
-                                    <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
-                                </div>
+                                <p class="desc">Every decision begins with one question — what is best for this child today?</p>
+                                <div class="shape-icon"><img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt=""></div>
                             </div>
                         </div>
                     </div>
-
                     <div class="col-lg-3 col-md-6">
                         <div class="class-wrapper two h-100">
                             <div class="wrapper-inner h-100">
-                                <div class="icon">
-                                    <img src="{% static 'newleaf/assets/images/icon/04.svg' %}" alt="">
-                                </div>
+                                <div class="icon"><img src="{% static 'newleaf/assets/images/icon/04.svg' %}" alt=""></div>
                                 <h4 class="title">Evidence-Based</h4>
-                                <p class="desc">
-                                    Our therapies are grounded in proven, peer-reviewed research
-                                    — not fads or guesses.
-                                </p>
-                                <div class="shape-icon">
-                                    <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
-                                </div>
+                                <p class="desc">Our therapies are grounded in proven, peer-reviewed research — not fads or guesses.</p>
+                                <div class="shape-icon"><img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt=""></div>
                             </div>
                         </div>
                     </div>
-
                     <div class="col-lg-3 col-md-6">
                         <div class="class-wrapper three h-100">
                             <div class="wrapper-inner h-100">
-                                <div class="icon">
-                                    <img src="{% static 'newleaf/assets/images/icon/05.svg' %}" alt="">
-                                </div>
+                                <div class="icon"><img src="{% static 'newleaf/assets/images/icon/05.svg' %}" alt=""></div>
                                 <h4 class="title">Family Partnership</h4>
-                                <p class="desc">
-                                    Parents are co-therapists. We train, coach, and walk
-                                    alongside every family.
-                                </p>
-                                <div class="shape-icon">
-                                    <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
-                                </div>
+                                <p class="desc">Parents are co-therapists. We train, coach, and walk alongside every family.</p>
+                                <div class="shape-icon"><img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt=""></div>
                             </div>
                         </div>
                     </div>
-
                     <div class="col-lg-3 col-md-6">
                         <div class="class-wrapper four h-100">
                             <div class="wrapper-inner h-100">
-                                <div class="icon">
-                                    <img src="{% static 'newleaf/assets/images/icon/06.svg' %}" alt="">
-                                </div>
+                                <div class="icon"><img src="{% static 'newleaf/assets/images/icon/06.svg' %}" alt=""></div>
                                 <h4 class="title">Respect &amp; Dignity</h4>
-                                <p class="desc">
-                                    Every child is treated with the dignity, patience, and
-                                    respect they deserve.
-                                </p>
-                                <div class="shape-icon">
-                                    <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
-                                </div>
+                                <p class="desc">Every child is treated with the dignity, patience, and respect they deserve.</p>
+                                <div class="shape-icon"><img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt=""></div>
                             </div>
                         </div>
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -375,95 +397,80 @@
             </div>
 
             <div class="row g-4">
+                {% if about_offers %}
+                    {% for item in about_offers %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="class-wrapper {% cycle '' 'two' 'three' 'four' '' 'two' %} h-100">
+                            <div class="wrapper-inner h-100">
+                                <div class="icon">
+                                    {% if item.image %}
+                                        <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                                    {% else %}
+                                        <img src="{% static 'newleaf/assets/images/icon/07.svg' %}" alt="">
+                                    {% endif %}
+                                </div>
+                                <h4 class="title">{{ item.title }}</h4>
+                                {% if item.description %}<p class="desc">{{ item.description }}</p>{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
                 <div class="col-lg-4 col-md-6">
                     <div class="class-wrapper h-100">
                         <div class="wrapper-inner h-100">
-                            <div class="icon">
-                                <img src="{% static 'newleaf/assets/images/icon/07.svg' %}" alt="">
-                            </div>
+                            <div class="icon"><img src="{% static 'newleaf/assets/images/icon/07.svg' %}" alt=""></div>
                             <h4 class="title">Speech &amp; Language Therapy</h4>
-                            <p class="desc">
-                                One-on-one and group sessions for verbal, non-verbal, and
-                                minimally-verbal children — including AAC support.
-                            </p>
+                            <p class="desc">One-on-one and group sessions for verbal, non-verbal, and minimally-verbal children — including AAC support.</p>
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-4 col-md-6">
                     <div class="class-wrapper two h-100">
                         <div class="wrapper-inner h-100">
-                            <div class="icon">
-                                <img src="{% static 'newleaf/assets/images/icon/08.svg' %}" alt="">
-                            </div>
+                            <div class="icon"><img src="{% static 'newleaf/assets/images/icon/08.svg' %}" alt=""></div>
                             <h4 class="title">Occupational Therapy</h4>
-                            <p class="desc">
-                                Sensory integration, fine-motor support, and daily-living
-                                independence — tailored to each child's sensory profile.
-                            </p>
+                            <p class="desc">Sensory integration, fine-motor support, and daily-living independence — tailored to each child's sensory profile.</p>
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-4 col-md-6">
                     <div class="class-wrapper three h-100">
                         <div class="wrapper-inner h-100">
-                            <div class="icon">
-                                <img src="{% static 'newleaf/assets/images/icon/09.svg' %}" alt="">
-                            </div>
+                            <div class="icon"><img src="{% static 'newleaf/assets/images/icon/09.svg' %}" alt=""></div>
                             <h4 class="title">Behaviour &amp; Social Skills</h4>
-                            <p class="desc">
-                                ABA-informed strategies to reduce challenging behaviour
-                                and build meaningful social connections.
-                            </p>
+                            <p class="desc">ABA-informed strategies to reduce challenging behaviour and build meaningful social connections.</p>
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-4 col-md-6">
                     <div class="class-wrapper four h-100">
                         <div class="wrapper-inner h-100">
-                            <div class="icon">
-                                <img src="{% static 'newleaf/assets/images/icon/10.svg' %}" alt="">
-                            </div>
+                            <div class="icon"><img src="{% static 'newleaf/assets/images/icon/10.svg' %}" alt=""></div>
                             <h4 class="title">Individualised Education</h4>
-                            <p class="desc">
-                                Sensory-friendly classrooms, pre-academic skills, and
-                                inclusive learning plans.
-                            </p>
+                            <p class="desc">Sensory-friendly classrooms, pre-academic skills, and inclusive learning plans.</p>
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-4 col-md-6">
                     <div class="class-wrapper h-100">
                         <div class="wrapper-inner h-100">
-                            <div class="icon">
-                                <img src="{% static 'newleaf/assets/images/icon/11.svg' %}" alt="">
-                            </div>
+                            <div class="icon"><img src="{% static 'newleaf/assets/images/icon/11.svg' %}" alt=""></div>
                             <h4 class="title">Parent Training</h4>
-                            <p class="desc">
-                                Workshops and one-on-one coaching so families can carry
-                                therapy strategies into everyday life.
-                            </p>
+                            <p class="desc">Workshops and one-on-one coaching so families can carry therapy strategies into everyday life.</p>
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-4 col-md-6">
                     <div class="class-wrapper two h-100">
                         <div class="wrapper-inner h-100">
-                            <div class="icon">
-                                <img src="{% static 'newleaf/assets/images/icon/03.svg' %}" alt="">
-                            </div>
+                            <div class="icon"><img src="{% static 'newleaf/assets/images/icon/03.svg' %}" alt=""></div>
                             <h4 class="title">Community Awareness</h4>
-                            <p class="desc">
-                                Awareness days, school outreach, and advocacy — because a
-                                supportive community changes outcomes.
-                            </p>
+                            <p class="desc">Awareness days, school outreach, and advocacy — because a supportive community changes outcomes.</p>
                         </div>
                     </div>
                 </div>
+                {% endif %}
             </div>
         </div>
         <img class="banner-bg-shape-3" src="{% static 'newleaf/assets/images/banner/banner-bg-2.png' %}" alt="">
@@ -509,6 +516,33 @@
                             }
                         }'>
                     <div class="swiper-wrapper">
+                        {% if specialists %}
+                            {% for sp in specialists %}
+                            <div class="swiper-slide">
+                                <div class="team-wrapper">
+                                    <div class="wrapper-inner">
+                                        <div class="image">
+                                            {% if sp.photo %}
+                                                <img src="{{ sp.photo.url }}" alt="{{ sp.name }}">
+                                            {% else %}
+                                                <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="{{ sp.name }}">
+                                            {% endif %}
+                                            <ul class="social-area">
+                                                {% if sp.facebook %}<li><a href="{{ sp.facebook }}" target="_blank" rel="noopener noreferrer"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>{% endif %}
+                                                {% if sp.instagram %}<li><a href="{{ sp.instagram }}" target="_blank" rel="noopener noreferrer"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>{% endif %}
+                                                {% if sp.twitter %}<li><a href="{{ sp.twitter }}" target="_blank" rel="noopener noreferrer"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>{% endif %}
+                                                {% if sp.linkedin %}<li><a href="{{ sp.linkedin }}" target="_blank" rel="noopener noreferrer"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>{% endif %}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="content">
+                                        <h4 class="title"><a href="{% url 'team' %}">{{ sp.name }}</a></h4>
+                                        {% if sp.designation %}<p class="desig">{{ sp.designation }}</p>{% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
                         <div class="swiper-slide">
                             <div class="team-wrapper">
                                 <div class="wrapper-inner">
@@ -566,6 +600,7 @@
                                 </div>
                             </div>
                         </div>
+                        {% endif %}
                     </div>
                 </div>
                 <div class="swiper-pagination-about-team"></div>
@@ -596,6 +631,43 @@
             </div>
 
             <div class="row g-4 justify-content-center">
+                {% if branches %}
+                    {% for branch in branches %}
+                    <div class="col-lg-5 col-md-6">
+                        <div class="class-wrapper {% if not forloop.first %}{% cycle 'two' 'three' 'four' %}{% endif %} h-100">
+                            <div class="wrapper-inner text-center h-100 d-flex flex-column">
+                                <div class="icon">
+                                    <img src="{% static 'newleaf/assets/images/icon/01.svg' %}" alt="">
+                                </div>
+                                <h4 class="title">
+                                    {{ branch.name }}
+                                    {% if branch.is_main %}
+                                        <span class="badge bg-primary ms-2 align-middle" style="font-size:11px;">Main</span>
+                                    {% endif %}
+                                </h4>
+                                {% if branch.address %}
+                                <p class="desc mb-3">
+                                    <i class="fa-regular fa-location-dot me-1"></i>
+                                    {{ branch.address }}
+                                </p>
+                                {% endif %}
+                                {% if branch.phone %}
+                                <p class="desc mb-3">
+                                    <a href="tel:{{ branch.phone }}" class="d-inline-flex align-items-center gap-2">
+                                        <i class="fa-regular fa-phone"></i> {{ branch.phone }}
+                                    </a>
+                                </p>
+                                {% endif %}
+                                <div class="about-btn-area mt-auto pt-3">
+                                    <a href="{% url 'contact' %}" class="rts-btn btn-primary border-radius">
+                                        Enquire at {{ branch.name }}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
                 <div class="col-lg-5 col-md-6">
                     <div class="class-wrapper h-100">
                         <div class="wrapper-inner text-center h-100 d-flex flex-column">
@@ -604,8 +676,7 @@
                             </div>
                             <h4 class="title">
                                 Head Branch
-                                <span class="badge bg-primary ms-2 align-middle"
-                                      style="font-size:11px;">Main</span>
+                                <span class="badge bg-primary ms-2 align-middle" style="font-size:11px;">Main</span>
                             </h4>
                             <p class="desc mb-3">
                                 <i class="fa-regular fa-location-dot me-1"></i>
@@ -648,6 +719,7 @@
                         </div>
                     </div>
                 </div>
+                {% endif %}
             </div>
         </div>
     </section>
