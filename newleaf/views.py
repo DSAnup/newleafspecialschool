@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramStage, TherapyService, FocusArea, Testimonial, HomeOneAboutSection, Event, AboutCounter, AboutStory, AboutValues, AboutOffer, Branch
+from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramStage, TherapyService, FocusArea, Testimonial, HomeOneAboutSection, Event, AboutCounter, AboutStory, AboutValues, AboutOffer, Branch, TeamMilestone, TeamQualified
 
 # Create your views here.
 
@@ -89,8 +89,18 @@ def contact(request):
     return render(request, 'newleaf/contact.html')
 
 def team(request):
+    settings_obj = GenericSettings.objects.first()
+    team_banner_url = settings_obj.team_banner.url if settings_obj and settings_obj.team_banner else None
     specialists = Specialist.objects.filter(is_active=True).select_related("branch").order_by("order", "name")
-    return render(request, 'newleaf/team.html', {"specialists": specialists})
+    milestones = TeamMilestone.objects.filter(is_active=True).order_by("id")
+    qualified = TeamQualified.objects.filter(is_active=True).order_by("id")
+    context = {
+        "team_banner_url": team_banner_url,
+        "specialists": specialists,
+        "milestones": milestones,
+        "qualified": qualified,
+    }
+    return render(request, 'newleaf/team.html', context)
 
 def gallery(request):
     return render(request, 'newleaf/gallery.html')
