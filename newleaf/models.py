@@ -59,6 +59,9 @@ class GenericSettings(models.Model):
     )
     hotline = models.CharField(max_length=40, blank=True)
     hotline_msg = models.CharField(max_length=80, blank=True)
+    meta_title = models.CharField(max_length=200, blank=True, help_text="Default SEO title for home page")
+    meta_keywords = models.CharField(max_length=300, blank=True, help_text="Comma-separated SEO keywords")
+    meta_description = models.TextField(blank=True, help_text="Default SEO meta description")
     modal_open = models.BooleanField(default=False)
     modal_image = ProcessedImageField(upload_to='newleaf/settings/',
                                 validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],

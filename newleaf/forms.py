@@ -128,9 +128,14 @@ class GenericSettingsForm(CustomWidgetMixin, forms.ModelForm):
     class Meta:
         model = GenericSettings
         fields = [
-            'template', 'hotline', 'hotline_msg', 'modal_open', 'modal_image',
+            'template', 'hotline', 'hotline_msg',
+            'meta_title', 'meta_keywords', 'meta_description',
+            'modal_open', 'modal_image',
             'about_banner', 'team_banner', 'gallery_banner', 'contact_banner',
         ]
+        widgets = {
+            'meta_description': forms.Textarea(attrs={'rows': 3}),
+        }
 
 
 class HomeOneBannerForm(CustomWidgetMixin, forms.ModelForm):

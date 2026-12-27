@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from newleaf.models import Specialist
+from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramStage, TherapyService, FocusArea, Testimonial, HomeOneAboutSection, Event
 
 # Create your views here.
 
@@ -7,13 +7,59 @@ def coming_soon(request):
     return render(request, 'newleaf/coming_soon.html')
 
 def home(request):
+    settings_obj = GenericSettings.objects.first()
+    # Default: keep existing static promo banner/content when no record exists.
+    promo_banner = {
+        "enabled": True,
+        "image_url": "newleaf/assets/images/banner/adminision.jpeg",
+        "alt": "New Leaf Special School admission announcement",
+        "is_static": True,
+    }
+    meta_title = "New Leaf Special School | Autism & Speech Therapy"
+    meta_keywords = "New Leaf Special School, autism school, special school, speech therapy, occupational therapy, child development, Dhaka, Cumilla"
+    meta_description = "New Leaf Special School provides autism-friendly education, speech therapy, and occupational therapy to help every child thrive."
+
+    if settings_obj:
+        if settings_obj.modal_image:
+            promo_banner = {
+                "enabled": bool(settings_obj.modal_open),
+                "image_url": settings_obj.modal_image.url,
+                "alt": "New Leaf Special School admission announcement",
+                "is_static": False,
+            }
+        elif not settings_obj.modal_open:
+            promo_banner["enabled"] = False
+
+        if getattr(settings_obj, "meta_title", "") and settings_obj.meta_title.strip():
+            meta_title = settings_obj.meta_title.strip()
+        if getattr(settings_obj, "meta_keywords", "") and settings_obj.meta_keywords.strip():
+            meta_keywords = settings_obj.meta_keywords.strip()
+        if getattr(settings_obj, "meta_description", "") and settings_obj.meta_description.strip():
+            meta_description = settings_obj.meta_description.strip()
+
+    banner_one = HomeOneBanner.objects.filter(is_active=True).order_by("order", "id").first()
+    about_section = HomeOneAboutSection.objects.first()
+    program_stages = ProgramStage.objects.filter(is_active=True).order_by("order")
+    therapy_services = TherapyService.objects.filter(is_active=True).order_by("order")
+    focus_areas = FocusArea.objects.filter(is_active=True).order_by("order")
+    specialists = Specialist.objects.filter(is_active=True).order_by("order", "name")[:6]
+    events = Event.objects.filter(is_active=True).order_by("order", "start_date")[:4]
+    testimonials = Testimonial.objects.filter(is_active=True).order_by("order", "id")[:4]
+
+
     context = {
-        # Future: populate from admin-managed PromoBanner model.
-        "promo_banner": {
-            "enabled": True,
-            "image": "newleaf/assets/images/banner/adminision.jpeg",
-            "alt": "New Leaf Special School admission announcement",
-        }
+        "promo_banner": promo_banner,
+        "meta_title": meta_title,
+        "meta_keywords": meta_keywords,
+        "meta_description": meta_description,
+        "banner_one": banner_one,
+        "about_section": about_section,
+        "program_stages": program_stages,
+        "therapy_services": therapy_services,
+        "focus_areas": focus_areas,
+        "specialists": specialists,
+        "events": events,
+        "testimonials": testimonials,
     }
     return render(request, 'newleaf/home_one.html', context)
 

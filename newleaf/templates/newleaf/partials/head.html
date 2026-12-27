@@ -1,7 +1,9 @@
 {% load static %}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% block title %}New Leaf Special School{% endblock %}</title>
+<title>{% block title %}{{ meta_title|default:"New Leaf Special School" }}{% endblock %}</title>
+{% if meta_description %}<meta name="description" content="{{ meta_description }}">{% endif %}
+{% if meta_keywords %}<meta name="keywords" content="{{ meta_keywords }}">{% endif %}
 <link rel="shortcut icon" type="image/x-icon" href="{% static 'newleaf/assets/images/fav.png' %}">
 <link rel="stylesheet" href="{% static 'newleaf/assets/css/plugins/fontawesome-6.css' %}">
 <link rel="stylesheet" href="{% static 'newleaf/assets/css/plugins/swiper.min.css' %}">
