@@ -8,7 +8,10 @@ from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramSt
 # Create your views here.
 
 def coming_soon(request):
-    return render(request, 'newleaf/coming_soon.html')
+    return render(request, 'newleaf/coming_soon.html', {
+        "generic_settings": GenericSettings.objects.first(),
+        "branches": Branch.objects.filter(is_active=True).order_by("name"),
+    })
 
 def home(request):
     settings_obj = GenericSettings.objects.first()
@@ -52,6 +55,7 @@ def home(request):
 
 
     context = {
+        "generic_settings": settings_obj,
         "promo_banner": promo_banner,
         "meta_title": meta_title,
         "meta_keywords": meta_keywords,
@@ -64,6 +68,7 @@ def home(request):
         "specialists": specialists,
         "events": events,
         "testimonials": testimonials,
+        "branches": Branch.objects.filter(is_active=True).order_by("name"),
     }
     return render(request, 'newleaf/home_one.html', context)
 
@@ -78,6 +83,7 @@ def about(request):
     about_offers = AboutOffer.objects.filter(is_active=True).order_by("id")
     branches = Branch.objects.filter(is_active=True).order_by("name")
     context = {
+        "generic_settings": settings_obj,
         "about_banner_url": about_banner_url,
         "specialists": specialists,
         "about_counter": about_counters.first(),
@@ -112,6 +118,7 @@ def contact(request):
         form = ContactMessageForm()
 
     context = {
+        "generic_settings": settings_obj,
         "contact_banner_url": contact_banner_url,
         "branches": branches,
         "faqs": faqs,
@@ -128,10 +135,12 @@ def team(request):
     milestones = TeamMilestone.objects.filter(is_active=True).order_by("id")
     qualified = TeamQualified.objects.filter(is_active=True).order_by("id")
     context = {
+        "generic_settings": settings_obj,
         "team_banner_url": team_banner_url,
         "specialists": specialists,
         "milestones": milestones,
         "qualified": qualified,
+        "branches": Branch.objects.filter(is_active=True).order_by("name"),
     }
     return render(request, 'newleaf/team.html', context)
 
@@ -143,9 +152,11 @@ def gallery(request):
     ).order_by("id")
     images = GalleryImage.objects.filter(is_active=True).select_related("category").order_by("id")
     context = {
+        "generic_settings": settings_obj,
         "gallery_banner_url": gallery_banner_url,
         "categories": categories,
         "images": images,
         "total_images": images.count(),
+        "branches": Branch.objects.filter(is_active=True).order_by("name"),
     }
     return render(request, 'newleaf/gallery.html', context)

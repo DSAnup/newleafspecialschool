@@ -1,11 +1,12 @@
 {% load static %}
 <div class="rts-footer-area section-bg nl-footer">
     <div class="container">
+        {% with settings_obj=generic_settings %}
         <div class="footer-top nl-footer-cta">
             <div class="nl-footer-cta__text">
                 <span class="nl-footer-eyebrow"><i class="fa-regular fa-envelope-open-text"></i> Stay Connected</span>
-                <h3 class="form-title">Get Updates, Stories &amp; School News</h3>
-                <p class="nl-footer-cta__sub">Join our community and stay informed about programs, events, and student milestones.</p>
+                <h3 class="form-title">{% if settings_obj.meta_title %}{{ settings_obj.meta_title }}{% else %}Get Updates, Stories &amp; School News{% endif %}</h3>
+                <p class="nl-footer-cta__sub">{% if settings_obj.meta_description %}{{ settings_obj.meta_description }}{% else %}Join our community and stay informed about programs, events, and student milestones.{% endif %}</p>
             </div>
             <form action="#" class="nl-footer-form">
                 <div class="form-inner">
@@ -27,7 +28,7 @@
                     <div class="body">
                         <p>New Leaf Special School is dedicated to quality education and compassionate support for students with special needs, empowering every child to reach their full potential.</p>
                         <div class="nl-footer-social">
-                            <a href="https://www.facebook.com/share/1AWY8RUWgy/" target="_blank" rel="noopener noreferrer" aria-label="Facebook - Head Branch" class="nl-social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://www.facebook.com/newleaf.dhaka" target="_blank" rel="noopener noreferrer" aria-label="Facebook - Head Branch" class="nl-social-btn"><i class="fa-brands fa-facebook-f"></i></a>
                             <a href="https://wa.me/8801703846708" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="nl-social-btn"><i class="fa-brands fa-whatsapp"></i></a>
                             <a href="tel:01703846708" aria-label="Call Head Branch" class="nl-social-btn"><i class="fa-regular fa-phone"></i></a>
                         </div>
@@ -50,6 +51,40 @@
                 </div>
             </div>
 
+            {% if branches %}
+                {% for b in branches %}
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-single-wized nl-branch-card">
+                        <div class="head">
+                            <h6 class="title">{{ b.name }}</h6>
+                            {% if b.is_main %}<span class="nl-branch-badge">Main</span>{% endif %}
+                        </div>
+                        <div class="body">
+                            <ul class="menu nl-branch-info">
+                                {% if b.address %}
+                                <li><i class="fa-regular fa-location-dot"></i><span>{{ b.address }}</span></li>
+                                {% endif %}
+                                {% if b.phone %}
+                                <li><i class="fa-regular fa-phone"></i><a href="tel:{{ b.phone }}">{{ b.phone }}</a></li>
+                                {% endif %}
+                                {% if b.email %}
+                                <li><i class="fa-regular fa-envelope"></i><a href="mailto:{{ b.email }}">{{ b.email }}</a></li>
+                                {% endif %}
+                                {% if settings_obj.hotline %}
+                                <li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/{{ settings_obj.hotline }}" target="_blank" rel="noopener noreferrer">Hotline: {{ settings_obj.hotline }}</a></li>
+                                {% endif %}
+                            </ul>
+                            <div class="nl-branch-qr">
+                                <a href="https://www.facebook.com/share/1AWY8RUWgy/" target="_blank" rel="noopener noreferrer" class="nl-qr-link" aria-label="Open {{ b.name }} Facebook page">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&amp;data=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AWY8RUWgy%2F&amp;color=1a3a2a&amp;bgcolor=ffffff&amp;margin=0" alt="QR code for {{ b.name }} Facebook page" loading="lazy" width="110" height="110">
+                                </a>
+                                <span class="nl-qr-label"><i class="fa-solid fa-qrcode"></i> Scan for Facebook</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
             <div class="col-lg-3 col-md-6">
                 <div class="footer-single-wized nl-branch-card">
                     <div class="head">
@@ -60,7 +95,6 @@
                         <ul class="menu nl-branch-info">
                             <li><i class="fa-regular fa-location-dot"></i><span>383/A, Ekota Sarak, Khilgaon Chowrasta, Dhaka.</span></li>
                             <li><i class="fa-regular fa-phone"></i><a href="tel:01703846708">01703846708</a></li>
-                            <li><i class="fa-brands fa-facebook-f"></i><a href="https://www.facebook.com/share/1AWY8RUWgy/" target="_blank" rel="noopener noreferrer">Follow Us</a></li>
                         </ul>
                         <div class="nl-branch-qr">
                             <a href="https://www.facebook.com/share/1AWY8RUWgy/" target="_blank" rel="noopener noreferrer" class="nl-qr-link" aria-label="Open Head Branch Facebook page">
@@ -71,7 +105,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="col-lg-3 col-md-6">
                 <div class="footer-single-wized nl-branch-card">
                     <div class="head">
@@ -82,7 +115,6 @@
                         <ul class="menu nl-branch-info">
                             <li><i class="fa-regular fa-location-dot"></i><span>447, Nahar Villa, Nazrul Avenue, Kandirpar, Cumilla.</span></li>
                             <li><i class="fa-regular fa-phone"></i><a href="tel:01883949993">01883949993</a></li>
-                            <li><i class="fa-brands fa-facebook-f"></i><a href="https://www.facebook.com/share/14w9E29Gmhm/" target="_blank" rel="noopener noreferrer">Follow Us</a></li>
                         </ul>
                         <div class="nl-branch-qr">
                             <a href="https://www.facebook.com/share/14w9E29Gmhm/" target="_blank" rel="noopener noreferrer" class="nl-qr-link" aria-label="Open Cumilla Branch Facebook page">
@@ -93,7 +125,10 @@
                     </div>
                 </div>
             </div>
+            {% endif %}
         </div>
+        {% endwith %}
+
     </div>
 
     <div class="copyright-area-one-border nl-footer-bottom">
@@ -108,7 +143,7 @@
                     <ul class="nl-footer-bottom-links">
                         <li><a href="{% url 'about' %}">About</a></li>
                         <li><a href="{% url 'contact' %}">Contact</a></li>
-                        <li><a href="https://www.facebook.com/share/1AWY8RUWgy/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+                        <li><a href="https://www.facebook.com/newleaf.dhaka" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
                         <li><a href="https://wa.me/8801703846708" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
                     </ul>
                 </div>
@@ -118,9 +153,7 @@
 </div>
 
 <style>
-.section-bg { background-color: #FFF9E6; }
 .nl-footer { color: inherit; background: linear-gradient(180deg, #FFFBEA 0%, #FFF3C4 100%); }
-.nl-footer .footer-top { border-bottom: 1px solid rgba(212, 160, 23, .28); }
 .nl-footer-cta { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .nl-footer-cta__text { flex: 1 1 320px; }
 .nl-footer-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #B7791F; margin-bottom: 10px; }
