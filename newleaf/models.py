@@ -453,8 +453,8 @@ class FAQ(models.Model):
 # ──────────────────────────────────────────────
 class ContactMessage(models.Model):
     full_name  = models.CharField(max_length=150)
-    email      = models.EmailField()
-    phone      = models.CharField(max_length=40, blank=True)
+    email      = models.EmailField(blank=True)
+    phone      = models.CharField(max_length=40)
     subject    = models.CharField(max_length=150, blank=True)
     branch     = models.ForeignKey(Branch, on_delete=models.SET_NULL,
                                    null=True, blank=True,
@@ -509,6 +509,20 @@ class ClientEnquiry(models.Model):
 
     def __str__(self):
         return f"{self.full_name} ({self.phone})"
+
+
+class OpeningHour(models.Model):
+    day_label = models.CharField(max_length=60, help_text="e.g. Sun - Thu / Saturday / Friday")
+    time_text = models.CharField(max_length=120, help_text="e.g. 8:00 AM - 4:00 PM / Closed")
+    note = models.CharField(max_length=120, blank=True)
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return f"{self.day_label}: {self.time_text}"
 
 
 class ClientEnquiryFollowUp(models.Model):

@@ -1,6 +1,9 @@
+from django.contrib import messages
 from django.db.models import Count, Q
-from django.shortcuts import render
-from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramStage, TherapyService, FocusArea, Testimonial, HomeOneAboutSection, Event, AboutCounter, AboutStory, AboutValues, AboutOffer, Branch, TeamMilestone, TeamQualified, GalleryCategory, GalleryImage
+from django.http import JsonResponse
+from django.shortcuts import redirect, render
+from newleaf.forms import ContactMessageForm
+from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramStage, TherapyService, FocusArea, Testimonial, HomeOneAboutSection, Event, AboutCounter, AboutStory, AboutValues, AboutOffer, Branch, TeamMilestone, TeamQualified, GalleryCategory, GalleryImage, FAQ, ContactMessage, OpeningHour
 
 # Create your views here.
 
@@ -87,7 +90,36 @@ def about(request):
     return render(request, 'newleaf/about.html', context)
 
 def contact(request):
-    return render(request, 'newleaf/contact.html')
+    settings_obj = GenericSettings.objects.first()
+    contact_banner_url = settings_obj.contact_banner.url if settings_obj and settings_obj.contact_banner else None
+    branches = Branch.objects.filter(is_active=True).order_by("name")
+    faqs = FAQ.objects.filter(is_active=True).order_by("id")[:5]
+    opening_hours = OpeningHour.objects.filter(is_active=True).order_by("order", "id")
+    selected_branch = request.GET.get("branch", "")
+
+    if request.method == "POST":
+        form = ContactMessageForm(request.POST)
+        if form.is_valid():
+            form.save()
+            success_message = "Thank you for reaching out. Your message has been received and our team will contact you within 24 hours."
+            if request.headers.get("x-requested-with") == "XMLHttpRequest":
+                return JsonResponse({"ok": True, "message": success_message})
+            messages.success(request, success_message)
+            return redirect("contact")
+        if request.headers.get("x-requested-with") == "XMLHttpRequest":
+            return JsonResponse({"ok": False, "errors": form.errors}, status=400)
+    else:
+        form = ContactMessageForm()
+
+    context = {
+        "contact_banner_url": contact_banner_url,
+        "branches": branches,
+        "faqs": faqs,
+        "opening_hours": opening_hours,
+        "form": form,
+        "selected_branch": selected_branch,
+    }
+    return render(request, 'newleaf/contact.html', context)
 
 def team(request):
     settings_obj = GenericSettings.objects.first()

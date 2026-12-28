@@ -16,6 +16,7 @@ urlpatterns = [
     path("team-qualified/",      newleaf_admin_views.list_teamqualified,       name="list_teamqualified"),
     path("gallery-categories/",  newleaf_admin_views.list_gallerycategory,     name="list_gallerycategory"),
     path("gallery-images/",      newleaf_admin_views.list_galleryimage,        name="list_galleryimage"),
+    path("opening-hours/",       newleaf_admin_views.list_openinghour,         name="list_openinghour"),
     path("faqs/",                newleaf_admin_views.list_faq,                 name="list_faq"),
     path("enquiries/",           newleaf_admin_views.list_clientenquiry,       name="list_clientenquiry"),
     path("enquiries/<int:pk>/view/", newleaf_admin_views.view_clientenquiry, name="view_clientenquiry"),

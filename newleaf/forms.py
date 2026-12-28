@@ -9,7 +9,7 @@ from newleaf.models import (
     AboutCounter, AboutStory, AboutValues, AboutOffer,
     TeamMilestone, TeamQualified,
     GalleryCategory, GalleryImage,
-    FAQ, ClientEnquiry,
+    FAQ, ClientEnquiry, OpeningHour,
 )
 
 
@@ -107,6 +107,11 @@ class ContactMessageForm(CustomWidgetMixin, forms.ModelForm):
         widgets = {
             "message": forms.Textarea(attrs={"rows": 5}),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["phone"].required = True
+        self.fields["email"].required = False
 
 
 class HomePageTemplateForm(CustomWidgetMixin, forms.ModelForm):
@@ -206,6 +211,12 @@ class FAQForm(CustomWidgetMixin, forms.ModelForm):
         model = FAQ
         fields = ['question', 'answer', 'order', 'is_active']
         widgets = {'answer': forms.Textarea(attrs={'rows': 4})}
+
+
+class OpeningHourForm(CustomWidgetMixin, forms.ModelForm):
+    class Meta:
+        model = OpeningHour
+        fields = ['day_label', 'time_text', 'note', 'order', 'is_active']
 
 
 class ClientEnquiryForm(CustomWidgetMixin, forms.ModelForm):

@@ -19,7 +19,7 @@ def newleaf_active_list():
         'aboutcounter', 'aboutstory', 'aboutvalues', 'aboutoffer',
         'teammilestone', 'teamqualified',
         'gallerycategory', 'galleryimage',
-        'faq', 'clientenquiry',
+        'faq', 'clientenquiry', 'openinghour',
         'branch', 'programstage', 'therapyservice', 'focusarea',
         'specialist', 'session', 'event', 'testimonial',
         'blogpost', 'partner', 'contactmessage', 'homepagetemplate',
@@ -53,7 +53,7 @@ def newleaf_gallery_active_list():
 
 @register.simple_tag
 def newleaf_contact_active_list():
-    return ['faq', 'contactmessage', 'clientenquiry']
+    return ['faq', 'contactmessage', 'clientenquiry', 'openinghour']
 
 @register.filter
 def is_select(field):

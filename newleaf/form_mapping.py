@@ -7,7 +7,7 @@ from newleaf.forms import (
     AboutCounterForm, AboutStoryForm, AboutValuesForm, AboutOfferForm,
     TeamMilestoneForm, TeamQualifiedForm,
     GalleryCategoryForm, GalleryImageForm,
-    FAQForm, ClientEnquiryForm,
+    FAQForm, ClientEnquiryForm, OpeningHourForm,
 )
 
 NEWLEAF_FORM_MAPPING = {
@@ -34,4 +34,5 @@ NEWLEAF_FORM_MAPPING = {
     "galleryimage": GalleryImageForm,
     "faq": FAQForm,
     "clientenquiry": ClientEnquiryForm,
+    "openinghour": OpeningHourForm,
 }

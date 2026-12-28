@@ -299,6 +299,10 @@
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-headset"></i></span>
                     Client Enquiries
                 </a>
+                <a href="{% url 'newleaf_admin:list_openinghour' %}" class="dropdown-item {% if model_name == 'openinghour' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-clock"></i></span>
+                    Opening Hours
+                </a>
                 <a href="{% url 'newleaf_admin:list_faq' %}" class="dropdown-item {% if model_name == 'faq' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-question-circle"></i></span>
                     FAQs

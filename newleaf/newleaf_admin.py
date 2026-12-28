@@ -22,7 +22,7 @@ from newleaf.models import (
     AboutCounter, AboutStory, AboutValues, AboutOffer,
     TeamMilestone, TeamQualified,
     GalleryCategory, GalleryImage,
-    FAQ, ClientEnquiry, ClientEnquiryFollowUp,
+    FAQ, ClientEnquiry, ClientEnquiryFollowUp, OpeningHour,
 )
 from newleaf.forms import (
     GenericSettingsForm, HomeOneBannerForm, HomeOneAboutSectionForm,
@@ -1041,6 +1041,49 @@ def list_galleryimage(request):
 # ═══════════════════════════════════════════════════════
 @login_required
 @staff_or_permission_required("newleaf.view_faq")
+
+@login_required
+@staff_or_permission_required("newleaf.view_openinghour")
+def list_openinghour(request):
+    qs = OpeningHour.objects.all().order_by("order", "id")
+
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(Q(day_label__icontains=q) | Q(time_text__icontains=q) | Q(note__icontains=q))
+
+    status = request.GET.get("status", "")
+    if status == "active":   qs = qs.filter(is_active=True)
+    if status == "inactive": qs = qs.filter(is_active=False)
+
+    page_obj = paginate(request, qs)
+    context = build_list_context(
+        request,
+        page_obj=page_obj,
+        page_title="Opening Hours",
+        model_name="openinghour",
+        app_name=get_app_name(list_openinghour),
+        search_placeholder="Search day, time, note...",
+        add_caption="Opening Hour",
+        table_columns=[
+            {"label": "Day / Label", "field": "day_label", "type": "text"},
+            {"label": "Time", "field": "time_text", "type": "text"},
+            {"label": "Note", "field": "note", "type": "text"},
+            {"label": "Order", "field": "order", "type": "text"},
+            {"label": "Active", "field": "is_active", "type": "status"},
+        ],
+        row_actions=[
+            {"type": "edit", "url_name": "change"},
+            {"type": "delete", "url_name": "delete", "permission": "superuser"},
+        ],
+        extra_filters=[active_status_filter()],
+        breadcrumbs=[{"label": "Opening Hours"}],
+    )
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        from django.template.loader import render_to_string
+        from django.http import JsonResponse
+        return JsonResponse({"html": render_to_string("generic/partials/generic_table_rows.html", context, request=request)})
+    return render(request, "generic/generic_list.html", context)
+
 def list_faq(request):
     qs = FAQ.objects.all().order_by("order", "id")
 
