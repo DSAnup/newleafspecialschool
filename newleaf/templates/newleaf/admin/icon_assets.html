@@ -1,0 +1,80 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="page">
+  {% include 'include/layout.html' %}
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+        {% include 'include/flash_message.html' %}
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <h3 class="card-title mb-1">Upload Icons</h3>
+            <p class="text-secondary mb-3">Upload multiple icon files to <code>{{ icon_dir }}</code>. No database record is created. Existing files with the same name are kept and the new upload gets a unique name.</p>
+            <form method="post" enctype="multipart/form-data" class="row g-2 align-items-end">
+              {% csrf_token %}
+              <div class="col-md-8">
+                <label class="form-label">Icon files</label>
+                <input type="file" name="icons" class="form-control" multiple accept=".svg,.png,.jpg,.jpeg,.webp,.gif" required>
+                <div class="form-hint">Allowed: {{ allowed_extensions }}</div>
+              </div>
+              <div class="col-md-4">
+                <button type="submit" class="btn btn-primary w-100">
+                  <i class="bi bi-upload me-1"></i>Upload Icons
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title mb-0">Available Icons ({{ icons|length }})</h3>
+            <div class="card-actions">
+              <form method="get" class="d-flex gap-2">
+                <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Search icon name..." style="min-width:220px;">
+                <button type="submit" class="btn btn-sm btn-outline-primary">Search</button>
+                {% if q %}<a href="{% url 'newleaf_admin:icon_assets' %}" class="btn btn-sm btn-outline-secondary">Clear</a>{% endif %}
+              </form>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              {% for icon in icons %}
+              <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                <div class="card h-100">
+                  <div class="card-body p-3 text-center d-flex align-items-center justify-content-center" style="min-height:110px; background:#f8fafc;">
+                    <img src="{% static icon.static_path %}" alt="{{ icon.name }}" style="max-width:72px; max-height:72px; width:auto; height:auto; object-fit:contain;">
+                  </div>
+                  <div class="card-footer p-2">
+                    <div class="small fw-medium text-truncate" title="{{ icon.name }}">{{ icon.name }}</div>
+                    <div class="text-secondary small">{{ icon.ext|upper }} · {{ icon.size_kb }} KB</div>
+                    <div class="d-flex gap-1 mt-2">
+                      <a href="{% static icon.static_path %}" class="btn btn-sm btn-outline-primary w-100" download="{{ icon.name }}">Download</a>
+                      <a href="{% static icon.static_path %}" class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener" title="Open"><i class="bi bi-box-arrow-up-right"></i></a>
+                    </div>
+                    <div class="mt-2">
+                      <input type="text" class="form-control form-control-sm" value="{% static icon.static_path %}" readonly onclick="this.select();" title="Static path (click to copy)">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% empty %}
+              <div class="col-12">
+                <div class="text-secondary">No icons found.</div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% include 'include/footer.html' %}
+  </div>
+</div>
+{% endblock %}

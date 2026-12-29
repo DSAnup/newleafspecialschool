@@ -171,6 +171,10 @@
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-sliders"></i></span>
                     Generic Settings
                 </a>
+                <a href="{% url 'newleaf_admin:icon_assets' %}" class="dropdown-item {% if model_name == 'iconasset' %}active{% endif %}">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-images"></i></span>
+                    Icon Assets
+                </a>
                 <a href="{% url 'newleaf_admin:home_one_banner_settings' %}" class="dropdown-item {% if model_name == 'homeonebanner' %}active{% endif %}">
                     <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="bi bi-image"></i></span>
                     Home Banner

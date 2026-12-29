@@ -29,7 +29,7 @@ def newleaf_active_list():
 @register.simple_tag
 def newleaf_home_active_list():
     return [
-        'genericsettings', 'homeonebanner',
+        'genericsettings', 'iconasset', 'homeonebanner',
         'branch', 'programstage', 'therapyservice', 'focusarea',
         'specialist', 'session', 'event', 'testimonial',
         'homepagetemplate',

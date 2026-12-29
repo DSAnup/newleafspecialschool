@@ -6,6 +6,7 @@ app_name = "newleaf_admin"
 
 urlpatterns = [
     path("generic-settings/",    newleaf_admin_views.generic_settings,       name="generic_settings"),
+    path("icon-assets/",         newleaf_admin_views.icon_assets,            name="icon_assets"),
     path("home-banner/",         newleaf_admin_views.home_one_banner_settings, name="home_one_banner_settings"),
     path("home-about/",          newleaf_admin_views.home_one_about_settings,  name="home_one_about_settings"),
     path("about-counter/",       newleaf_admin_views.about_counter_settings,    name="about_counter_settings"),

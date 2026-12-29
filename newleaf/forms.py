@@ -17,7 +17,7 @@ class BranchForm(CustomWidgetMixin, forms.ModelForm):
     class Meta:
         model  = Branch
         fields = [
-            "name", "slug", "address", "phone", "email",
+            "name", "slug", "address", "phone", "email", 'fb_link',
             "map_embed", "image", "opening_hours",
             "is_main", "order", "is_active",
         ]

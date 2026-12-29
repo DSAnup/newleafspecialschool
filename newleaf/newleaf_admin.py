@@ -1,7 +1,11 @@
 # newleaf/views.py — ADMIN LIST VIEWS (append to the end)
 
+import os
+from datetime import datetime
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.conf import settings
+from django.core.files.storage import FileSystemStorage
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
@@ -1272,3 +1276,81 @@ def history_clientenquiry(request, pk):
     obj = get_object_or_404(ClientEnquiry.objects.select_related("branch", "assigned_to"), pk=pk)
     history = obj.followups.select_related("created_by").all()
     return render(request, "newleaf/admin/partials/client_enquiry_history.html", {"obj": obj, "history": history})
+# -------------------------------------------------------
+#  Icon Assets (file-based, no DB)
+# -------------------------------------------------------
+ICON_DIR = os.path.join(settings.BASE_DIR, "static", "newleaf", "assets", "images", "icon")
+ICON_STATIC_PREFIX = "newleaf/assets/images/icon/"
+ICON_ALLOWED_EXTENSIONS = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"}
+
+
+def _icon_files():
+    os.makedirs(ICON_DIR, exist_ok=True)
+    files = []
+    for name in os.listdir(ICON_DIR):
+        path = os.path.join(ICON_DIR, name)
+        if not os.path.isfile(path):
+            continue
+        ext = os.path.splitext(name)[1].lower()
+        if ext not in ICON_ALLOWED_EXTENSIONS:
+            continue
+        stat = os.stat(path)
+        files.append({
+            "name": name,
+            "ext": ext.lstrip("."),
+            "size_kb": round(stat.st_size / 1024, 1),
+            "modified": datetime.fromtimestamp(stat.st_mtime),
+            "static_path": ICON_STATIC_PREFIX + name,
+            "url": settings.STATIC_URL.rstrip("/") + "/" + ICON_STATIC_PREFIX + name,
+        })
+    files.sort(key=lambda x: x["name"].lower())
+    return files
+
+
+@login_required
+@staff_or_permission_required("newleaf.view_genericsettings")
+def icon_assets(request):
+    if request.method == "POST":
+        if not request.user.has_perm("newleaf.change_genericsettings") and not request.user.is_staff:
+            from django.core.exceptions import PermissionDenied
+            raise PermissionDenied
+        uploads = request.FILES.getlist("icons")
+        if not uploads:
+            messages.error(request, "Select one or more icon files to upload.")
+            return redirect("newleaf_admin:icon_assets")
+
+        os.makedirs(ICON_DIR, exist_ok=True)
+        storage = FileSystemStorage(location=ICON_DIR)
+        saved, skipped = 0, []
+        for f in uploads:
+            ext = os.path.splitext(f.name)[1].lower()
+            if ext not in ICON_ALLOWED_EXTENSIONS:
+                skipped.append(f.name)
+                continue
+            name = os.path.basename(f.name)
+            if storage.exists(name):
+                name = storage.get_available_name(name)
+            storage.save(name, f)
+            saved += 1
+
+        if saved:
+            messages.success(request, f"{saved} icon(s) uploaded successfully.")
+        if skipped:
+            messages.warning(request, "Skipped unsupported file(s): " + ", ".join(skipped))
+        return redirect("newleaf_admin:icon_assets")
+
+    icons = _icon_files()
+    q = (request.GET.get("q") or "").strip().lower()
+    if q:
+        icons = [i for i in icons if q in i["name"].lower()]
+
+    context = {
+        "page_title": "Icon Assets",
+        "model_name": "iconasset",
+        "app_name": get_app_name(icon_assets),
+        "icons": icons,
+        "q": q,
+        "icon_dir": ICON_STATIC_PREFIX,
+        "allowed_extensions": ", ".join(sorted(ICON_ALLOWED_EXTENSIONS)),
+    }
+    return render(request, "newleaf/admin/icon_assets.html", context)
