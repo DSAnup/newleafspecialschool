@@ -64,6 +64,7 @@ class GenericSettings(models.Model):
                                 options={'quality': 70},  blank=True, null=True)
     hotline = models.CharField(max_length=40, blank=True)
     hotline_msg = models.CharField(max_length=80, blank=True)
+    footer_title = models.CharField(max_length=200, blank=True)
 
     @property
     def whatsapp_number(self):

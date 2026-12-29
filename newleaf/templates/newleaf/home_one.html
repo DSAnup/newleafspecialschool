@@ -5,17 +5,17 @@
 
 {% block content %}
     {% if promo_banner.enabled %}
-    <div class="modal fade nl-promo-modal" id="nlPromoModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal fade nl-promo-modal" id="nlPromoModal" tabindex="-1" aria-hidden="true" aria-label="School announcement">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <button type="button" class="nl-promo-close" data-bs-dismiss="modal" aria-label="Close banner">
+                <button type="button" class="nl-promo-close" data-bs-dismiss="modal" aria-label="Close announcement">
                     <i class="fa-sharp fa-regular fa-xmark"></i>
                 </button>
                 <div class="nl-promo-media">
                     {% if promo_banner.is_static %}
-                    <img src="{% static promo_banner.image_url %}" alt="{{ promo_banner.alt }}" class="nl-promo-image" loading="eager">
+                    <img src="{% static promo_banner.image_url %}" alt="{{ promo_banner.alt }}" class="nl-promo-image" loading="eager" decoding="async">
                     {% else %}
-                    <img src="{{ promo_banner.image_url }}" alt="{{ promo_banner.alt }}" class="nl-promo-image" loading="eager">
+                    <img src="{{ promo_banner.image_url }}" alt="{{ promo_banner.alt }}" class="nl-promo-image" loading="eager" decoding="async">
                     {% endif %}
                 </div>
             </div>
@@ -1108,14 +1108,16 @@
 {% block extra_css %}
 {% if promo_banner.enabled %}
 <style>
-  .nl-promo-modal { --nl-promo-w: min(920px, calc(100vw - 2rem)); }
-  .nl-promo-modal .modal-dialog { width: min(920px, calc(100vw - 2rem)); max-width: min(920px, calc(100vw - 2rem)); margin: 1rem auto; }
-  .nl-promo-modal .modal-content { border: 0; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 24px 70px rgba(17, 34, 28, 0.28); }
-  .nl-promo-close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.94); color: #1f3b2f; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,.12); transition: transform .2s ease, background-color .2s ease; }
-  .nl-promo-close:hover { transform: scale(1.04); background: #fff; }
-  .nl-promo-media { background: transparent; line-height: 0; width: 100%; }
-  .nl-promo-image { display: block; width: 100%; max-width: 100%; height: auto; }
+  .nl-promo-modal { --nl-promo-w: min(860px, calc(100vw - 2rem)); --nl-promo-h: calc(100dvh - 2rem); }
+  .nl-promo-modal .modal-dialog { width: min(var(--nl-promo-w), calc(100vw - 2rem)); max-width: min(var(--nl-promo-w), calc(100vw - 2rem)); margin: 1rem auto; }
+  .nl-promo-modal .modal-content { border: 0; border-radius: 18px; overflow: hidden; background: rgba(255,255,255,.98); box-shadow: 0 28px 80px rgba(10, 24, 18, 0.34); }
+  .nl-promo-close { position: absolute; top: 12px; right: 12px; z-index: 5; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.96); color: #1f3b2f; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.16); transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease; }
+  .nl-promo-close:hover { transform: scale(1.05); background: #fff; box-shadow: 0 10px 28px rgba(0,0,0,.2); }
+  .nl-promo-close:focus-visible { outline: 2px solid #2f7d57; outline-offset: 2px; }
+  .nl-promo-media { background: linear-gradient(180deg, #f7faf8 0%, #eef4f1 100%); line-height: 0; width: 100%; max-height: var(--nl-promo-h); display: flex; align-items: center; justify-content: center; }
+  .nl-promo-image { display: block; width: 100%; max-width: 100%; height: auto; max-height: var(--nl-promo-h); object-fit: contain; }
   @media (max-width: 767px) {
+    .nl-promo-modal { --nl-promo-h: calc(100dvh - 1rem); }
     .nl-promo-modal .modal-dialog { width: calc(100vw - 1rem); max-width: calc(100vw - 1rem); margin: .5rem auto; }
     .nl-promo-close { top: 10px; right: 10px; width: 40px; height: 40px; }
   }
@@ -1142,13 +1144,24 @@
 
     var img = modalEl.querySelector('.nl-promo-image');
 
-    // Keep the dialog within the viewport width; the image scales to full width
-    // with auto height so no part of the image is cropped.
+    // Fit dialog to image aspect ratio within the viewport (no crop, no overflow).
     function sizeModal() {
       if (!img) return;
-      var pad = window.innerWidth < 768 ? 16 : 32;
-      var maxW = Math.min(920, window.innerWidth - pad);
-      modalEl.style.setProperty('--nl-promo-w', maxW + 'px');
+      var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      var pad = vw < 768 ? 16 : 32;
+      var maxW = Math.min(860, vw - pad);
+      var maxH = Math.max(240, vh - pad);
+      var width = maxW;
+
+      if (img.naturalWidth && img.naturalHeight) {
+        var ratio = img.naturalWidth / img.naturalHeight;
+        width = Math.min(maxW, Math.floor(maxH * ratio));
+        width = Math.max(280, width);
+      }
+
+      modalEl.style.setProperty('--nl-promo-w', width + 'px');
+      modalEl.style.setProperty('--nl-promo-h', maxH + 'px');
     }
 
     // Fallback used only if the Bootstrap bundle failed to load.

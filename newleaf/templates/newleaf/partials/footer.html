@@ -21,16 +21,38 @@
                 <div class="footer-single-wized left-logo nl-footer-brand">
                     <div class="head">
                         <a href="{% url 'home' %}" class="nl-footer-logo-link">
+                            {% if settings_obj and settings_obj.logo %}
+                            <img src="{{ settings_obj.logo.url }}" alt="New Leaf Special School logo" loading="lazy">
+                            {% else %}
                             <img src="{% static 'newleaf/assets/images/logo/logo.jpeg' %}" alt="New Leaf Special School logo" loading="lazy">
+                            {% endif %}
                             <span class="nl-footer-brand-name">New Leaf <small>Special School</small></span>
                         </a>
                     </div>
                     <div class="body">
-                        <p>New Leaf Special School is dedicated to quality education and compassionate support for students with special needs, empowering every child to reach their full potential.</p>
+                        {% if settings_obj.footer_title %}
+                            <p>{{ settings_obj.footer_title }}</p>
+                        {% else %}
+                            <p>New Leaf Special School is dedicated to providing quality education and support for children with special needs. Our mission is to empower every child to reach their full potential.</p>
+                        {% endif %}
                         <div class="nl-footer-social">
+                            {% if main_branch and main_branch.fb_link %}
+                            <a href="{{ main_branch.fb_link }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook - {{ main_branch.name }}" class="nl-social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                            {% else %}
                             <a href="https://www.facebook.com/newleaf.dhaka" target="_blank" rel="noopener noreferrer" aria-label="Facebook - Head Branch" class="nl-social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                            {% endif %}
+                            {% if settings_obj %}
+                            <a href="{{ settings_obj.whatsapp_link }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="nl-social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+                            {% else %}
                             <a href="https://wa.me/8801703846708" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="nl-social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+                            {% endif %}
+                            {% if main_branch and main_branch.phone %}
+                            <a href="tel:{{ main_branch.phone|cut:' '|cut:'-'|cut:'('|cut:')' }}" aria-label="Call {{ main_branch.name }}" class="nl-social-btn"><i class="fa-regular fa-phone"></i></a>
+                            {% elif settings_obj and settings_obj.hotline %}
+                            <a href="tel:{{ settings_obj.hotline|cut:' '|cut:'-'|cut:'('|cut:')' }}" aria-label="Call hotline" class="nl-social-btn"><i class="fa-regular fa-phone"></i></a>
+                            {% else %}
                             <a href="tel:01703846708" aria-label="Call Head Branch" class="nl-social-btn"><i class="fa-regular fa-phone"></i></a>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
@@ -145,8 +167,8 @@
                     <ul class="nl-footer-bottom-links">
                         <li><a href="{% url 'about' %}">About</a></li>
                         <li><a href="{% url 'contact' %}">Contact</a></li>
-                        <li><a href="https://www.facebook.com/newleaf.dhaka" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
-                        <li><a href="https://wa.me/8801703846708" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
+                        <li><a href="{% if main_branch and main_branch.fb_link %}{{ main_branch.fb_link }}{% else %}https://www.facebook.com/newleaf.dhaka{% endif %}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+                        <li><a href="{% if settings_obj %}{{ settings_obj.whatsapp_link }}{% else %}https://wa.me/8801703846708{% endif %}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></li>
                     </ul>
                 </div>
             </div>

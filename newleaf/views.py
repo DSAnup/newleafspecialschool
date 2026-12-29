@@ -7,14 +7,23 @@ from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramSt
 
 # Create your views here.
 
+def _newleaf_common():
+    settings_obj = GenericSettings.objects.first()
+    branches = Branch.objects.filter(is_active=True).order_by("order", "name")
+    main_branch = Branch.objects.filter(is_active=True, is_main=True).order_by("order", "name").first() or branches.first()
+    return settings_obj, branches, main_branch
+
+
 def coming_soon(request):
+    settings_obj, branches, main_branch = _newleaf_common()
     return render(request, 'newleaf/coming_soon.html', {
-        "generic_settings": GenericSettings.objects.first(),
-        "branches": Branch.objects.filter(is_active=True).order_by("name"),
+        "generic_settings": settings_obj,
+        "branches": branches,
+        "main_branch": main_branch,
     })
 
 def home(request):
-    settings_obj = GenericSettings.objects.first()
+    settings_obj, branches, main_branch = _newleaf_common()
     # Default: keep existing static promo banner/content when no record exists.
     promo_banner = {
         "enabled": True,
@@ -68,12 +77,13 @@ def home(request):
         "specialists": specialists,
         "events": events,
         "testimonials": testimonials,
-        "branches": Branch.objects.filter(is_active=True).order_by("name"),
+        "branches": branches,
+        "main_branch": main_branch,
     }
     return render(request, 'newleaf/home_one.html', context)
 
 def about(request):
-    settings_obj = GenericSettings.objects.first()
+    settings_obj, branches, main_branch = _newleaf_common()
     about_banner_url = settings_obj.about_banner.url if settings_obj and settings_obj.about_banner else None
 
     specialists = Specialist.objects.filter(is_active=True).order_by("order", "name")[:6]
@@ -81,7 +91,6 @@ def about(request):
     about_stories = AboutStory.objects.filter(is_active=True).order_by("id")
     about_values = AboutValues.objects.filter(is_active=True).order_by("id")
     about_offers = AboutOffer.objects.filter(is_active=True).order_by("id")
-    branches = Branch.objects.filter(is_active=True).order_by("name")
     context = {
         "generic_settings": settings_obj,
         "about_banner_url": about_banner_url,
@@ -92,13 +101,13 @@ def about(request):
         "about_values": about_values,
         "about_offers": about_offers,
         "branches": branches,
+        "main_branch": main_branch,
     }
     return render(request, 'newleaf/about.html', context)
 
 def contact(request):
-    settings_obj = GenericSettings.objects.first()
+    settings_obj, branches, main_branch = _newleaf_common()
     contact_banner_url = settings_obj.contact_banner.url if settings_obj and settings_obj.contact_banner else None
-    branches = Branch.objects.filter(is_active=True).order_by("name")
     faqs = FAQ.objects.filter(is_active=True).order_by("id")[:5]
     opening_hours = OpeningHour.objects.filter(is_active=True).order_by("order", "id")
     selected_branch = request.GET.get("branch", "")
@@ -121,6 +130,7 @@ def contact(request):
         "generic_settings": settings_obj,
         "contact_banner_url": contact_banner_url,
         "branches": branches,
+        "main_branch": main_branch,
         "faqs": faqs,
         "opening_hours": opening_hours,
         "form": form,
@@ -129,7 +139,7 @@ def contact(request):
     return render(request, 'newleaf/contact.html', context)
 
 def team(request):
-    settings_obj = GenericSettings.objects.first()
+    settings_obj, branches, main_branch = _newleaf_common()
     team_banner_url = settings_obj.team_banner.url if settings_obj and settings_obj.team_banner else None
     specialists = Specialist.objects.filter(is_active=True).select_related("branch").order_by("order", "name")
     milestones = TeamMilestone.objects.filter(is_active=True).order_by("id")
@@ -140,12 +150,13 @@ def team(request):
         "specialists": specialists,
         "milestones": milestones,
         "qualified": qualified,
-        "branches": Branch.objects.filter(is_active=True).order_by("name"),
+        "branches": branches,
+        "main_branch": main_branch,
     }
     return render(request, 'newleaf/team.html', context)
 
 def gallery(request):
-    settings_obj = GenericSettings.objects.first()
+    settings_obj, branches, main_branch = _newleaf_common()
     gallery_banner_url = settings_obj.gallery_banner.url if settings_obj and settings_obj.gallery_banner else None
     categories = GalleryCategory.objects.filter(is_active=True).annotate(
         image_count=Count("images", filter=Q(images__is_active=True))
@@ -157,6 +168,7 @@ def gallery(request):
         "categories": categories,
         "images": images,
         "total_images": images.count(),
-        "branches": Branch.objects.filter(is_active=True).order_by("name"),
+        "branches": branches,
+        "main_branch": main_branch,
     }
     return render(request, 'newleaf/gallery.html', context)
