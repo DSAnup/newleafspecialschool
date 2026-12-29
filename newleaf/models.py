@@ -5,7 +5,7 @@ from django.utils.text import slugify
 from django.urls import reverse
 from django.core.validators import FileExtensionValidator
 from imagekit.models import ProcessedImageField # type: ignore
-from imagekit.processors import ResizeToFill # type: ignore
+from imagekit.processors import ResizeToFill, ResizeToFit # type: ignore
 
 
 # ──────────────────────────────────────────────
@@ -23,6 +23,7 @@ class Branch(models.Model):
     image         = models.ImageField(upload_to="newleaf/branches/", blank=True)
     opening_hours = models.CharField(max_length=120, blank=True)
     is_main       = models.BooleanField(default=False)
+    fb_link       = models.URLField(blank=True)
     order         = models.PositiveIntegerField(default=0)
     is_active     = models.BooleanField(default=True)
     created_by    = models.ForeignKey(User, on_delete=models.SET_NULL,
@@ -57,16 +58,35 @@ class GenericSettings(models.Model):
         choices=TemplateChoice.choices,
         default=TemplateChoice.ONE
     )
+    logo = ProcessedImageField(upload_to='newleaf/settings/',
+                                validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
+                                processors=[ResizeToFill(406, 414)],
+                                options={'quality': 70},  blank=True, null=True)
     hotline = models.CharField(max_length=40, blank=True)
     hotline_msg = models.CharField(max_length=80, blank=True)
+
+    @property
+    def whatsapp_number(self):
+        digits = "".join(ch for ch in (self.hotline or "") if ch.isdigit())
+        if not digits:
+            return "8801840140920"
+        if digits.startswith("0"):
+            digits = "88" + digits
+        return digits
+
+    @property
+    def whatsapp_link(self):
+        from urllib.parse import quote
+        msg = (self.hotline_msg or "Hello, I would like to know more about New Leaf Special School.").strip()
+        return f"https://wa.me/{self.whatsapp_number}?text={quote(msg)}"
     meta_title = models.CharField(max_length=200, blank=True, help_text="Default SEO title for home page")
     meta_keywords = models.CharField(max_length=300, blank=True, help_text="Comma-separated SEO keywords")
     meta_description = models.TextField(blank=True, help_text="Default SEO meta description")
     modal_open = models.BooleanField(default=False)
     modal_image = ProcessedImageField(upload_to='newleaf/settings/',
                                 validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
-                                processors=[ResizeToFill(810, 636)],
-                                options={'quality': 70},  blank=True, null=True)
+                                processors=[ResizeToFit(1200, 1200, upscale=False)],
+                                options={'quality': 80},  blank=True, null=True)
     about_banner = ProcessedImageField(upload_to='newleaf/settings/',
                                 validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
                                 processors=[ResizeToFill(1920, 400)],

@@ -1109,15 +1109,14 @@
 {% if promo_banner.enabled %}
 <style>
   .nl-promo-modal { --nl-promo-w: min(920px, calc(100vw - 2rem)); }
-  .nl-promo-modal .modal-dialog { width: var(--nl-promo-w); max-width: min(920px, calc(100vw - 2rem)); margin: 1rem auto; }
+  .nl-promo-modal .modal-dialog { width: min(920px, calc(100vw - 2rem)); max-width: min(920px, calc(100vw - 2rem)); margin: 1rem auto; }
   .nl-promo-modal .modal-content { border: 0; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 24px 70px rgba(17, 34, 28, 0.28); }
   .nl-promo-close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.94); color: #1f3b2f; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,.12); transition: transform .2s ease, background-color .2s ease; }
   .nl-promo-close:hover { transform: scale(1.04); background: #fff; }
-  .nl-promo-media { background: transparent; line-height: 0; }
-  .nl-promo-image { display: block; width: 100%; height: auto; }
+  .nl-promo-media { background: transparent; line-height: 0; width: 100%; }
+  .nl-promo-image { display: block; width: 100%; max-width: 100%; height: auto; }
   @media (max-width: 767px) {
-    .nl-promo-modal { --nl-promo-w: calc(100vw - 1rem); }
-    .nl-promo-modal .modal-dialog { max-width: calc(100vw - 1rem); margin: .5rem auto; }
+    .nl-promo-modal .modal-dialog { width: calc(100vw - 1rem); max-width: calc(100vw - 1rem); margin: .5rem auto; }
     .nl-promo-close { top: 10px; right: 10px; width: 40px; height: 40px; }
   }
   @media (prefers-reduced-motion: reduce) { .nl-promo-close { transition: none; } }
@@ -1143,16 +1142,13 @@
 
     var img = modalEl.querySelector('.nl-promo-image');
 
-    // Size the dialog to the image's real aspect ratio so the image fills it
-    // edge-to-edge (no letterbox bands) while staying inside the viewport.
+    // Keep the dialog within the viewport width; the image scales to full width
+    // with auto height so no part of the image is cropped.
     function sizeModal() {
-      if (!img || !img.naturalWidth || !img.naturalHeight) return;
+      if (!img) return;
       var pad = window.innerWidth < 768 ? 16 : 32;
       var maxW = Math.min(920, window.innerWidth - pad);
-      var maxH = window.innerHeight - pad;
-      var scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
-      var width = Math.max(1, Math.round(img.naturalWidth * scale));
-      modalEl.style.setProperty('--nl-promo-w', width + 'px');
+      modalEl.style.setProperty('--nl-promo-w', maxW + 'px');
     }
 
     // Fallback used only if the Bootstrap bundle failed to load.

@@ -74,12 +74,14 @@
                                 <li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/{{ settings_obj.hotline }}" target="_blank" rel="noopener noreferrer">Hotline: {{ settings_obj.hotline }}</a></li>
                                 {% endif %}
                             </ul>
+                            {% if b.fb_link %}
                             <div class="nl-branch-qr">
-                                <a href="https://www.facebook.com/share/1AWY8RUWgy/" target="_blank" rel="noopener noreferrer" class="nl-qr-link" aria-label="Open {{ b.name }} Facebook page">
-                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&amp;data=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AWY8RUWgy%2F&amp;color=1a3a2a&amp;bgcolor=ffffff&amp;margin=0" alt="QR code for {{ b.name }} Facebook page" loading="lazy" width="110" height="110">
+                                <a href="{{ b.fb_link }}" target="_blank" rel="noopener noreferrer" class="nl-qr-link" aria-label="Open {{ b.name }} Facebook page">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&amp;data={{ b.fb_link|urlencode }}&amp;color=1a3a2a&amp;bgcolor=ffffff&amp;margin=0" alt="QR code for {{ b.name }} Facebook page" loading="lazy" width="110" height="110">
                                 </a>
                                 <span class="nl-qr-label"><i class="fa-solid fa-qrcode"></i> Scan for Facebook</span>
                             </div>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
