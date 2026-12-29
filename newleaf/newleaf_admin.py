@@ -1301,6 +1301,7 @@ def _icon_files():
             "size_kb": round(stat.st_size / 1024, 1),
             "modified": datetime.fromtimestamp(stat.st_mtime),
             "static_path": ICON_STATIC_PREFIX + name,
+            "copy_path": "/" + ICON_STATIC_PREFIX + name,
             "url": settings.STATIC_URL.rstrip("/") + "/" + ICON_STATIC_PREFIX + name,
         })
     files.sort(key=lambda x: x["name"].lower())

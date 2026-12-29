@@ -302,7 +302,7 @@
                                         </div>
                                         <div class="content">
                                             <a href="#"><h4 class="title">{{ service.title }}</h4></a>
-                                            {% if service.description %}<p class="desc">{{ service.description }}</p>{% endif %}
+                                            {% if service.description %}<p class="desc">{{ service.description|safe }}</p>{% endif %}
                                             {% if service.feature_1 or service.feature_2 %}
                                             <ul class="feature-wrapper">
                                                 {% if service.feature_1 %}<li class="wrapper-list">{{ service.feature_1 }}</li>{% endif %}

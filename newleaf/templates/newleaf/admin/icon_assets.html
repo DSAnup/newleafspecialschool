@@ -60,7 +60,11 @@
                       <a href="{% static icon.static_path %}" class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener" title="Open"><i class="bi bi-box-arrow-up-right"></i></a>
                     </div>
                     <div class="mt-2">
-                      <input type="text" class="form-control form-control-sm" value="{% static icon.static_path %}" readonly onclick="this.select();" title="Static path (click to copy)">
+                      <label class="form-label small text-secondary mb-1">Copy path</label>
+                      <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" value="{{ icon.copy_path }}" readonly onclick="this.select();" title="Path (click to select)">
+                        <button type="button" class="btn btn-outline-secondary js-copy-icon-path" data-copy-path="{{ icon.copy_path }}" title="Copy path">Copy</button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -78,4 +82,29 @@
     {% include 'include/footer.html' %}
   </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.js-copy-icon-path');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy-path') || '';
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = old; }, 1200);
+      });
+      return;
+    }
+    var tmp = document.createElement('textarea');
+    tmp.value = text;
+    document.body.appendChild(tmp);
+    tmp.select();
+    try { document.execCommand('copy'); btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1200); } catch (err) {}
+    document.body.removeChild(tmp);
+  });
+</script>
 {% endblock %}
