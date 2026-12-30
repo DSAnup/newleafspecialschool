@@ -495,7 +495,7 @@
 
             <div class="slider-inner">
                 <div class="swiper mySwiper-category-1 swiper-data" data-swiper='{
-                            "spaceBetween":30,
+                            "spaceBetween":24,
                             "slidesPerView":3,
                             "loop": true,
                             "speed": 1500,
@@ -509,96 +509,79 @@
                                 "disableOnInteraction": false
                             },
                             "breakpoints":{
-                            "0":{"slidesPerView":1,"spaceBetween":20},
-                            "576":{"slidesPerView":1,"spaceBetween":20},
-                            "768":{"slidesPerView":2,"spaceBetween":24},
-                            "1200":{"slidesPerView":3,"spaceBetween":30}
+                            "0":{"slidesPerView":1,"spaceBetween":16},
+                            "576":{"slidesPerView":1,"spaceBetween":18},
+                            "640":{"slidesPerView":2,"spaceBetween":20},
+                            "992":{"slidesPerView":3,"spaceBetween":24}
                             }
                         }'>
                     <div class="swiper-wrapper">
                         {% if specialists %}
                             {% for sp in specialists %}
                             <div class="swiper-slide">
-                                <div class="team-wrapper">
-                                    <div class="wrapper-inner">
-                                        <div class="image">
-                                            {% if sp.photo %}
-                                                <img src="{{ sp.photo.url }}" alt="{{ sp.name }}">
-                                            {% else %}
-                                                <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="{{ sp.name }}">
-                                            {% endif %}
-                                            <ul class="social-area">
-                                                {% if sp.facebook %}<li><a href="{{ sp.facebook }}" target="_blank" rel="noopener noreferrer"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>{% endif %}
-                                                {% if sp.instagram %}<li><a href="{{ sp.instagram }}" target="_blank" rel="noopener noreferrer"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>{% endif %}
-                                                {% if sp.twitter %}<li><a href="{{ sp.twitter }}" target="_blank" rel="noopener noreferrer"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>{% endif %}
-                                                {% if sp.linkedin %}<li><a href="{{ sp.linkedin }}" target="_blank" rel="noopener noreferrer"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>{% endif %}
-                                            </ul>
-                                        </div>
+                                <article class="nl-team-card">
+                                    <div class="nl-team-card__media">
+                                        {% if sp.photo %}
+                                            <img src="{{ sp.photo.url }}" alt="{{ sp.name }}" loading="lazy" decoding="async">
+                                        {% else %}
+                                            <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="{{ sp.name }}" loading="lazy" decoding="async">
+                                        {% endif %}
+                                        {% if sp.branch %}
+                                        <span class="nl-team-card__branch" title="{{ sp.branch.name }}"><i class="fa-regular fa-location-dot"></i>{{ sp.branch.name }}</span>
+                                        {% endif %}
+                                        {% if sp.facebook or sp.instagram or sp.twitter or sp.linkedin %}
+                                        <ul class="nl-team-card__social">
+                                            {% if sp.facebook %}<li><a href="{{ sp.facebook }}" target="_blank" rel="noopener noreferrer" aria-label="{{ sp.name }} on Facebook"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>{% endif %}
+                                            {% if sp.instagram %}<li><a href="{{ sp.instagram }}" target="_blank" rel="noopener noreferrer" aria-label="{{ sp.name }} on Instagram"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>{% endif %}
+                                            {% if sp.twitter %}<li><a href="{{ sp.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="{{ sp.name }} on X"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>{% endif %}
+                                            {% if sp.linkedin %}<li><a href="{{ sp.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ sp.name }} on LinkedIn"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>{% endif %}
+                                        </ul>
+                                        {% endif %}
                                     </div>
-                                    <div class="content">
-                                        <h4 class="title"><a href="{% url 'team' %}">{{ sp.name }}</a></h4>
-                                        {% if sp.designation %}<p class="desig">{{ sp.designation }}</p>{% endif %}
+                                    <div class="nl-team-card__body">
+                                        <p class="nl-team-card__eyebrow">Specialist</p>
+                                        <h3 class="nl-team-card__name"><a href="{% url 'team' %}">{{ sp.name }}</a></h3>
+                                        {% if sp.designation %}<p class="nl-team-card__role">{{ sp.designation }}</p>{% endif %}
                                     </div>
-                                </div>
+                                </article>
                             </div>
                             {% endfor %}
                         {% else %}
                         <div class="swiper-slide">
-                            <div class="team-wrapper">
-                                <div class="wrapper-inner">
-                                    <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="Lead Speech-Language Therapist">
-                                        <ul class="social-area">
-                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
-                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
-                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>
-                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>
-                                        </ul>
-                                    </div>
+                            <article class="nl-team-card">
+                                <div class="nl-team-card__media">
+                                    <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="Lead Speech-Language Therapist" loading="lazy" decoding="async">
                                 </div>
-                                <div class="content">
-                                    <h4 class="title"><a href="{% url 'team' %}">Ms. Ayesha Rahman</a></h4>
-                                    <p class="desig">Lead Speech-Language Therapist</p>
+                                <div class="nl-team-card__body">
+                                    <p class="nl-team-card__eyebrow">Specialist</p>
+                                    <h3 class="nl-team-card__name"><a href="{% url 'team' %}">Ms. Ayesha Rahman</a></h3>
+                                    <p class="nl-team-card__role">Lead Speech-Language Therapist</p>
                                 </div>
-                            </div>
+                            </article>
                         </div>
                         <div class="swiper-slide">
-                            <div class="team-wrapper">
-                                <div class="wrapper-inner">
-                                    <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="Occupational Therapist">
-                                        <ul class="social-area">
-                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
-                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
-                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>
-                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>
-                                        </ul>
-                                    </div>
+                            <article class="nl-team-card">
+                                <div class="nl-team-card__media">
+                                    <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="Occupational Therapist" loading="lazy" decoding="async">
                                 </div>
-                                <div class="content">
-                                    <h4 class="title"><a href="{% url 'team' %}">Ms. Priya Nair</a></h4>
-                                    <p class="desig">Occupational Therapist</p>
+                                <div class="nl-team-card__body">
+                                    <p class="nl-team-card__eyebrow">Specialist</p>
+                                    <h3 class="nl-team-card__name"><a href="{% url 'team' %}">Ms. Priya Nair</a></h3>
+                                    <p class="nl-team-card__role">Occupational Therapist</p>
                                 </div>
-                            </div>
+                            </article>
                         </div>
                         <div class="swiper-slide">
-                            <div class="team-wrapper">
-                                <div class="wrapper-inner">
-                                    <div class="image">
-                                        <img src="{% static 'newleaf/assets/images/instructor/07.jpg' %}" alt="Special Educator">
-                                        <ul class="social-area">
-                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>
-                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>
-                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>
-                                            <li><a href="#"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>
-                                        </ul>
-                                    </div>
+                            <article class="nl-team-card">
+                                <div class="nl-team-card__media">
+                                    <img src="{% static 'newleaf/assets/images/instructor/07.jpg' %}" alt="Special Educator" loading="lazy" decoding="async">
                                 </div>
-                                <div class="content">
-                                    <h4 class="title"><a href="{% url 'team' %}">Mr. Farhan Kabir</a></h4>
-                                    <p class="desig">Special Educator</p>
+                                <div class="nl-team-card__body">
+                                    <p class="nl-team-card__eyebrow">Specialist</p>
+                                    <h3 class="nl-team-card__name"><a href="{% url 'team' %}">Mr. Farhan Kabir</a></h3>
+                                    <p class="nl-team-card__role">Special Educator</p>
                                 </div>
-                            </div>
+                            </article>
                         </div>
                         {% endif %}
                     </div>

@@ -164,3 +164,4 @@ db.sqlite3
 media/
 .vscode/
 migrations/
+.commandcode/
