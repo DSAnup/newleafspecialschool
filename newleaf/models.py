@@ -391,10 +391,7 @@ class AboutStory(models.Model):
 
 class AboutValues(models.Model):
     title       = models.CharField(max_length=120)
-    image = ProcessedImageField(upload_to='newleaf/about_values/',
-                                validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
-                                processors=[ResizeToFill(60, 60)],
-                                options={'quality': 70},  blank=True, null=True)
+    icon    = models.CharField(max_length=200, blank=True)
     description = models.TextField()
     is_active   = models.BooleanField(default=True)
 
@@ -403,10 +400,7 @@ class AboutValues(models.Model):
 
 class AboutOffer(models.Model):
     title       = models.CharField(max_length=120)
-    image = ProcessedImageField(upload_to='newleaf/about_offer/',
-                                               validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])], 
-                                               processors=[ResizeToFill(94, 96)],
-                                               options={'quality': 70},  blank=True, null=True)
+    icon    = models.CharField(max_length=200, blank=True)
     description = models.TextField()
     is_active   = models.BooleanField(default=True)
 

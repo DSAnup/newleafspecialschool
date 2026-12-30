@@ -184,8 +184,8 @@
         </div>
     </section>
 
-    <section class="rts-shape-move section-bg">
-        <div class="container" style="padding-top: 15px; padding-bottom: 15px;">
+    <section class="rts-shape-move section-bg rts-section-gap nl-story-section">
+        <div class="container">
             <div class="section-title-area text-center">
                 <p class="pre-title justify-content-center">
                     <img src="{% static 'newleaf/assets/images/banner/title-img.svg' %}" alt="">
@@ -201,75 +201,62 @@
                 {% if about_stories %}
                     {% for story in about_stories %}
                     <div class="col-lg-4 col-md-6">
-                        <div class="course-wrapper {% cycle '' 'two' 'three' %} h-100">
-                            <div class="wrapper-inner h-100 d-flex flex-column">
-                                <div class="image">
-                                    {% if story.image %}
-                                        <img src="{{ story.image.url }}" alt="{{ story.title }}">
-                                    {% else %}
-                                        <img src="{% static 'newleaf/assets/images/course/01.jpg' %}" alt="{{ story.title }}">
-                                    {% endif %}
-                                </div>
-                                <div class="content">
-                                    <h4 class="title">{{ story.title }}</h4>
-                                    {% if story.description %}<p class="desc">{{ story.description }}</p>{% endif %}
-                                </div>
+                        <article class="nl-story-card h-100">
+                            <div class="nl-story-card__media">
+                                {% if story.image %}
+                                    <img src="{{ story.image.url }}" alt="{{ story.title }}" loading="lazy" decoding="async">
+                                {% else %}
+                                    <img src="{% static 'newleaf/assets/images/course/01.jpg' %}" alt="{{ story.title }}" loading="lazy" decoding="async">
+                                {% endif %}
+                                <span class="nl-story-card__step" aria-hidden="true">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
                             </div>
-                        </div>
+                            <div class="nl-story-card__body">
+                                <p class="nl-story-card__eyebrow">Our Journey</p>
+                                <h3 class="nl-story-card__title">{{ story.title }}</h3>
+                                {% if story.description %}<p class="nl-story-card__text">{{ story.description }}</p>{% endif %}
+                            </div>
+                        </article>
                     </div>
                     {% endfor %}
                 {% else %}
-                <div class="col-lg-4">
-                    <div class="course-wrapper h-100">
-                        <div class="wrapper-inner h-100 d-flex flex-column">
-                            <div class="image">
-                                <img src="{% static 'newleaf/assets/images/course/01.jpg' %}" alt="A parent and child at the beginning of their journey">
-                            </div>
-                            <div class="content">
-                                <h4 class="title">The Beginning</h4>
-                                <p class="desc">
-                                    New Leaf started when a small group of parents and therapists
-                                    realised how few options existed in Bangladesh for children
-                                    with autism — and how many families were navigating the
-                                    journey alone.
-                                </p>
-                            </div>
+                <div class="col-lg-4 col-md-6">
+                    <article class="nl-story-card h-100">
+                        <div class="nl-story-card__media">
+                            <img src="{% static 'newleaf/assets/images/course/01.jpg' %}" alt="A parent and child at the beginning of their journey" loading="lazy" decoding="async">
+                            <span class="nl-story-card__step" aria-hidden="true">01</span>
                         </div>
-                    </div>
+                        <div class="nl-story-card__body">
+                            <p class="nl-story-card__eyebrow">Our Journey</p>
+                            <h3 class="nl-story-card__title">The Beginning</h3>
+                            <p class="nl-story-card__text">New Leaf started when a small group of parents and therapists realised how few options existed in Bangladesh for children with autism — and how many families were navigating the journey alone.</p>
+                        </div>
+                    </article>
                 </div>
-                <div class="col-lg-4">
-                    <div class="course-wrapper two h-100">
-                        <div class="wrapper-inner h-100 d-flex flex-column">
-                            <div class="image">
-                                <img src="{% static 'newleaf/assets/images/course/02.jpg' %}" alt="Specialists collaborating on a child's therapy plan">
-                            </div>
-                            <div class="content">
-                                <h4 class="title">Growing Together</h4>
-                                <p class="desc">
-                                    What began as one small therapy room is now a multi-disciplinary
-                                    team of speech therapists, occupational therapists, behaviour
-                                    specialists, and special educators across two branches.
-                                </p>
-                            </div>
+                <div class="col-lg-4 col-md-6">
+                    <article class="nl-story-card h-100">
+                        <div class="nl-story-card__media">
+                            <img src="{% static 'newleaf/assets/images/course/02.jpg' %}" alt="Specialists collaborating on a child's therapy plan" loading="lazy" decoding="async">
+                            <span class="nl-story-card__step" aria-hidden="true">02</span>
                         </div>
-                    </div>
+                        <div class="nl-story-card__body">
+                            <p class="nl-story-card__eyebrow">Our Journey</p>
+                            <h3 class="nl-story-card__title">Growing Together</h3>
+                            <p class="nl-story-card__text">What began as one small therapy room is now a multi-disciplinary team of speech therapists, occupational therapists, behaviour specialists, and special educators across two branches.</p>
+                        </div>
+                    </article>
                 </div>
-                <div class="col-lg-4">
-                    <div class="course-wrapper three h-100">
-                        <div class="wrapper-inner h-100 d-flex flex-column">
-                            <div class="image">
-                                <img src="{% static 'newleaf/assets/images/course/03.jpg' %}" alt="A child celebrating a milestone with their therapist">
-                            </div>
-                            <div class="content">
-                                <h4 class="title">Where We Are Today</h4>
-                                <p class="desc">
-                                    We serve hundreds of families across Dhaka and Cumilla — with
-                                    individualised therapy plans, inclusive classrooms, parent
-                                    training, and community awareness programs.
-                                </p>
-                            </div>
+                <div class="col-lg-4 col-md-6">
+                    <article class="nl-story-card h-100">
+                        <div class="nl-story-card__media">
+                            <img src="{% static 'newleaf/assets/images/course/03.jpg' %}" alt="A child celebrating a milestone with their therapist" loading="lazy" decoding="async">
+                            <span class="nl-story-card__step" aria-hidden="true">03</span>
                         </div>
-                    </div>
+                        <div class="nl-story-card__body">
+                            <p class="nl-story-card__eyebrow">Our Journey</p>
+                            <h3 class="nl-story-card__title">Where We Are Today</h3>
+                            <p class="nl-story-card__text">We serve hundreds of families across Dhaka and Cumilla — with individualised therapy plans, inclusive classrooms, parent training, and community awareness programs.</p>
+                        </div>
+                    </article>
                 </div>
                 {% endif %}
             </div>
@@ -308,8 +295,8 @@
                             <div class="class-wrapper {% cycle '' 'two' 'three' 'four' %} h-100">
                                 <div class="wrapper-inner h-100">
                                     <div class="icon">
-                                        {% if item.image %}
-                                            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                                        {% if item.icon %}
+                                            <img src="{% static item.icon %}" alt="{{ item.title }}">
                                         {% else %}
                                             <img src="{% static 'newleaf/assets/images/icon/03.svg' %}" alt="">
                                         {% endif %}
@@ -394,8 +381,8 @@
                         <div class="class-wrapper {% cycle '' 'two' 'three' 'four' '' 'two' %} h-100">
                             <div class="wrapper-inner h-100">
                                 <div class="icon">
-                                    {% if item.image %}
-                                        <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                                    {% if item.icon %}
+                                        <img src="{% static item.icon %}" alt="{{ item.title }}">
                                     {% else %}
                                         <img src="{% static 'newleaf/assets/images/icon/07.svg' %}" alt="">
                                     {% endif %}

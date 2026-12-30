@@ -171,14 +171,14 @@ class AboutStoryForm(CustomWidgetMixin, forms.ModelForm):
 class AboutValuesForm(CustomWidgetMixin, forms.ModelForm):
     class Meta:
         model = AboutValues
-        fields = ['title', 'image', 'description', 'is_active']
+        fields = ['title', 'icon', 'description', 'is_active']
         widgets = {'description': forms.Textarea(attrs={'rows': 4})}
 
 
 class AboutOfferForm(CustomWidgetMixin, forms.ModelForm):
     class Meta:
         model = AboutOffer
-        fields = ['title', 'image', 'description', 'is_active']
+        fields = ['title', 'icon', 'description', 'is_active']
         widgets = {'description': forms.Textarea(attrs={'rows': 4})}
 
 
