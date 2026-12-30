@@ -196,7 +196,9 @@
                                     </div>
                                     <a href="#"><h4 class="title">{{ stage.title }}</h4></a>
                                     {% if stage.age_range %}<p class="period">{{ stage.age_range }}</p>{% endif %}
-                                    {% if stage.description %}<p class="desc">{{ stage.description|safe }}</p>{% endif %}
+                                    {% if stage.description %}
+                                        <div class="desc">{{ stage.description|safe }}</div>
+                                    {% endif %}
                                     <div class="shape-icon"><img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt=""></div>
                                 </div>
                             </div>
@@ -302,7 +304,7 @@
                                         </div>
                                         <div class="content">
                                             <a href="#"><h4 class="title">{{ service.title }}</h4></a>
-                                            {% if service.description %}<p class="desc">{{ service.description|safe }}</p>{% endif %}
+                                            {% if service.description %}<div class="desc">{{ service.description|safe }}</div>{% endif %}
                                             {% if service.feature_1 or service.feature_2 %}
                                             <ul class="feature-wrapper">
                                                 {% if service.feature_1 %}<li class="wrapper-list">{{ service.feature_1 }}</li>{% endif %}
