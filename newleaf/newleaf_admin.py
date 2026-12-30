@@ -694,31 +694,44 @@ def home_one_about_settings(request):
 
 @login_required
 @staff_or_permission_required("newleaf.view_aboutcounter")
-def about_counter_settings(request):
-    record = AboutCounter.objects.first()
-    if record is None:
-        record = AboutCounter.objects.create(title="About Counter")
+def list_aboutcounter(request):
+    qs = AboutCounter.objects.all().order_by("order", "id")
 
-    if request.method == "POST":
-        if not request.user.has_perm("newleaf.change_aboutcounter") and not request.user.is_staff:
-            from django.core.exceptions import PermissionDenied
-            raise PermissionDenied
-        form = AboutCounterForm(request.POST, request.FILES or None, instance=record)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "About counter updated successfully.")
-            return redirect("newleaf_admin:about_counter_settings")
-    else:
-        form = AboutCounterForm(instance=record)
+    q = request.GET.get("q", "").strip()
+    if q:
+        qs = qs.filter(Q(title__icontains=q))
 
-    context = {
-        "form": form,
-        "page_title": "About Counter",
-        "model_name": "aboutcounter",
-        "app_name": get_app_name(about_counter_settings),
-        "breadcrumbs": [{"label": "About Counter"}],
-    }
-    return render(request, "newleaf/admin/generic_settings.html", context)
+    status = request.GET.get("status", "")
+    if status == "active":   qs = qs.filter(is_active=True)
+    if status == "inactive": qs = qs.filter(is_active=False)
+
+    page_obj = paginate(request, qs)
+    context = build_list_context(
+        request,
+        page_obj=page_obj,
+        page_title="About Counters",
+        model_name="aboutcounter",
+        app_name=get_app_name(list_aboutcounter),
+        search_placeholder="Search title...",
+        add_caption="Counter",
+        table_columns=[
+            {"label": "Title", "field": "title", "type": "text"},
+            {"label": "Count", "field": "count", "type": "text"},
+            {"label": "Order", "field": "order", "type": "text"},
+            {"label": "Active", "field": "is_active", "type": "status"},
+        ],
+        row_actions=[
+            {"type": "edit", "url_name": "change"},
+            {"type": "delete", "url_name": "delete", "permission": "superuser"},
+        ],
+        extra_filters=[active_status_filter()],
+        breadcrumbs=[{"label": "About Counters"}],
+    )
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        from django.template.loader import render_to_string
+        from django.http import JsonResponse
+        return JsonResponse({"html": render_to_string("generic/partials/generic_table_rows.html", context, request=request)})
+    return render(request, "generic/generic_list.html", context)
 
 
 # ═══════════════════════════════════════════════════════

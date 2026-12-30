@@ -581,7 +581,7 @@
                                                     </div>
                                                     <p class="author-name">{% if session.specialist %}{{ session.specialist.name }}{% else %}New Leaf Specialist{% endif %}</p>
                                                 </div>
-                                                <h5 class="price">${{ session.price|floatformat:2 }}</h5>
+                                                <h5 class="price">{{ session.price|floatformat:2 }}/=</h5>
                                             </div>
                                         </div>
                                     </div>
@@ -628,7 +628,7 @@
                                                 </div>
                                                 <p class="author-name">Ms. Ayesha Rahman</p>
                                             </div>
-                                            <h5 class="price">$30.00</h5>
+                                            <h5 class="price">{{ session.price|floatformat:2 }}/=</h5>
                                         </div>
                                     </div>
                                 </div>
@@ -673,7 +673,7 @@
                                                 </div>
                                                 <p class="author-name">Ms. Priya Nair</p>
                                             </div>
-                                            <h5 class="price">$35.00</h5>
+                                            <h5 class="price">{{ session.price|floatformat:2 }}/=</h5>
                                         </div>
                                     </div>
                                 </div>
@@ -718,7 +718,7 @@
                                                 </div>
                                                 <p class="author-name">Mr. Daniel Osei</p>
                                             </div>
-                                            <h5 class="price">$20.00</h5>
+                                            <h5 class="price">{{ session.price|floatformat:2 }}/=</h5>
                                         </div>
                                     </div>
                                 </div>
