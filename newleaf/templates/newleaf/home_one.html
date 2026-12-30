@@ -771,25 +771,30 @@
                         {% if specialists %}
                             {% for sp in specialists %}
                             <div class="swiper-slide">
-                                <div class="team-wrapper">
+                                <div class="team-wrapper nl-team-card">
                                     <div class="wrapper-inner">
-                                        <div class="image">
+                                        <div class="image nl-team-card__media">
                                             {% if sp.photo %}
-                                                <img src="{{ sp.photo.url }}" alt="{{ sp.name }}">
+                                                <img src="{{ sp.photo.url }}" alt="{{ sp.name }}" loading="lazy">
                                             {% else %}
-                                                <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="{{ sp.name }}">
+                                                <img src="{% static 'newleaf/assets/images/instructor/09.jpg' %}" alt="{{ sp.name }}" loading="lazy">
+                                            {% endif %}
+                                            {% if sp.branch %}
+                                            <span class="nl-team-card__branch"><i class="fa-regular fa-location-dot"></i>{{ sp.branch.name }}</span>
                                             {% endif %}
                                             <ul class="social-area">
-                                                {% if sp.facebook %}<li><a href="{{ sp.facebook }}" target="_blank" rel="noopener noreferrer"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>{% endif %}
-                                                {% if sp.instagram %}<li><a href="{{ sp.instagram }}" target="_blank" rel="noopener noreferrer"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>{% endif %}
-                                                {% if sp.twitter %}<li><a href="{{ sp.twitter }}" target="_blank" rel="noopener noreferrer"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>{% endif %}
-                                                {% if sp.linkedin %}<li><a href="{{ sp.linkedin }}" target="_blank" rel="noopener noreferrer"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>{% endif %}
+                                                {% if sp.facebook %}<li><a href="{{ sp.facebook }}" target="_blank" rel="noopener noreferrer" aria-label="{{ sp.name }} Facebook"><img src="{% static 'newleaf/assets/images/instructor/social-01.svg' %}" alt=""></a></li>{% endif %}
+                                                {% if sp.instagram %}<li><a href="{{ sp.instagram }}" target="_blank" rel="noopener noreferrer" aria-label="{{ sp.name }} Instagram"><img src="{% static 'newleaf/assets/images/instructor/social-02.svg' %}" alt=""></a></li>{% endif %}
+                                                {% if sp.twitter %}<li><a href="{{ sp.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="{{ sp.name }} X"><img src="{% static 'newleaf/assets/images/instructor/social-03.svg' %}" alt=""></a></li>{% endif %}
+                                                {% if sp.linkedin %}<li><a href="{{ sp.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ sp.name }} LinkedIn"><img src="{% static 'newleaf/assets/images/instructor/social-04.svg' %}" alt=""></a></li>{% endif %}
                                             </ul>
                                         </div>
                                     </div>
-                                    <div class="content">
+                                    <div class="content nl-team-card__body">
+                                        <p class="nl-team-card__label">Specialist</p>
                                         <h4 class="title"><a href="{% url 'team' %}">{{ sp.name }}</a></h4>
-                                        {% if sp.designation %}<p class="desig">{{ sp.designation }}</p>{% endif %}
+                                        {% if sp.designation %}<p class="desig"><span class="nl-team-role{% if sp.branch %} has-branch{% endif %}">{{ sp.designation }}</span></p>{% endif %}
+                                        {% if sp.branch %}<p class="nl-team-card__branch-name"><i class="fa-regular fa-location-dot"></i>{{ sp.branch.name }}</p>{% endif %}
                                     </div>
                                 </div>
                             </div>

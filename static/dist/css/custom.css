@@ -134,4 +134,108 @@ svg {
 .desc p,
 .desc div {
   color: #ffffff;
+}/* -- Team / specialist cards (home + team page) -- */
+.nl-team-card {
+  background: #fff;
+  border: 1px solid rgba(24, 66, 48, 0.08);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(18, 38, 30, 0.06);
+  transition: transform .25s ease, box-shadow .25s ease;
 }
+.nl-team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(18, 38, 30, 0.12);
+}
+.nl-team-card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.7;
+  background: #eef4f1;
+}
+.nl-team-card__media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .45s ease;
+}
+.nl-team-card:hover .nl-team-card__media > img { transform: scale(1.03); }
+.nl-team-card__media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(to top, rgba(16, 34, 27, 0.28), rgba(16, 34, 27, 0));
+  pointer-events: none;
+}
+.nl-team-card__branch {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.94);
+  color: #24543f;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+}
+.nl-team-card__branch i { color: #2f8a62; font-size: 11px; }
+.nl-team-card .social-area { z-index: 3; }
+.nl-team-card__body {
+  padding: 22px 20px 24px;
+  text-align: center;
+}
+.nl-team-card__label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #7a8a84;
+}
+.nl-team-card__body .title {
+  margin: 0 0 10px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.nl-team-card__body .title a { color: #1f2f28; }
+.nl-team-card__body .title a:hover { color: #2f7d57; }
+.nl-team-card__body .desig { margin: 0; }
+.nl-team-role {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #f3f7f5;
+  color: #556a62;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.nl-team-role.has-branch {
+  background: linear-gradient(180deg, #eef8f3 0%, #e3f1ea 100%);
+  color: #2d6a52;
+  border: 1px solid rgba(47, 125, 87, 0.14);
+}
+@media (max-width: 767px) {
+  .nl-team-card__body { padding: 18px 16px 20px; }
+  .nl-team-card__body .title { font-size: 22px; }
+}
+.nl-team-card__branch-name {
+  margin: 10px 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #5f7269;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.nl-team-card__branch-name i { color: #2f8a62; font-size: 12px; }
