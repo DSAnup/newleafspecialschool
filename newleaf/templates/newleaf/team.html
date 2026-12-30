@@ -229,8 +229,8 @@
                             <div class="class-wrapper {% cycle '' 'two' 'three' %} h-100">
                                 <div class="wrapper-inner h-100">
                                     <div class="icon">
-                                        {% if item.image %}
-                                            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                                        {% if item.icon %}
+                                            <img src="{% static item.icon %}" alt="{{ item.title }}">
                                         {% else %}
                                             <img src="{% static 'newleaf/assets/images/icon/01.svg' %}" alt="">
                                         {% endif %}

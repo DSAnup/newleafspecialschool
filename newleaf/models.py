@@ -418,10 +418,7 @@ class TeamMilestone(models.Model):
 class TeamQualified(models.Model):
     title       = models.CharField(max_length=120)
     subtitle    = models.CharField(max_length=200, blank=True)
-    image = ProcessedImageField(upload_to='newleaf/team_qualified/',
-                                validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])],
-                                processors=[ResizeToFill(60, 60)],
-                                options={'quality': 70},  blank=True, null=True)
+    icon        = models.CharField(max_length=200, blank=True)
     is_active   = models.BooleanField(default=True)
 
     def __str__(self):

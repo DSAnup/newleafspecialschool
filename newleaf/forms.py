@@ -191,7 +191,7 @@ class TeamMilestoneForm(CustomWidgetMixin, forms.ModelForm):
 class TeamQualifiedForm(CustomWidgetMixin, forms.ModelForm):
     class Meta:
         model = TeamQualified
-        fields = ['title', 'subtitle', 'image', 'is_active']
+        fields = ['title', 'subtitle', 'icon', 'is_active']
 
 
 class GalleryCategoryForm(CustomWidgetMixin, forms.ModelForm):
