@@ -1,401 +1,228 @@
+﻿{% extends 'base.html' %}
 
-{% extends 'base.html' %}
-
-{% block title %} Dashboard {% endblock %}
+{% block title %}Dashboard{% endblock %}
 
 {% block content %}
-
 {% load static %}
-{% load currency_filters %}
+<div class="page">
+  {% include 'include/layout.html' %}
 
-  <div class="page">
-    
-    {% include 'include/layout.html' %}
-    
-    <div class="page-wrapper">
-      <!-- Page header -->
-      <div class="page-header d-print-none">
-        <div class="container-xl">
-          <div class="row g-2 align-items-center">
-            <div class="col">
-              <!-- Page pre-title -->
-              <div class="page-pretitle">
-                Overview
-              </div>
-              <h2 class="page-title">
-                Welcome to {{ request.user.username|capfirst }}
-              </h2>
+  <div class="page-wrapper">
+    <div class="page-header d-print-none">
+      <div class="container-xl">
+        <div class="row g-2 align-items-center">
+          <div class="col">
+            <div class="page-pretitle">New Leaf Overview</div>
+            <h2 class="page-title">Welcome, {{ request.user.username|capfirst }}</h2>
+            <div class="text-secondary mt-1">School operations, enquiries, and website content at a glance.</div>
+          </div>
+          <div class="col-auto ms-auto d-print-none">
+            <div class="btn-list">
+              <a href="{% url 'newleaf_admin:list_clientenquiry' %}" class="btn btn-primary">
+                <i class="bi bi-headset me-1"></i>Client Enquiries
+              </a>
+              <a href="{% url 'newleaf_admin:list_contactmessage' %}" class="btn btn-outline-primary">
+                <i class="bi bi-envelope me-1"></i>Contact Messages
+              </a>
             </div>
           </div>
         </div>
       </div>
-      <!-- Page body -->
-      <div class="page-body">
-        {% include 'include/flash_message.html' %} <!--  flash message -->
-        <div class="container-xl">
-          <div class="row row-deck row-cards">
-            <div class="col-sm-6 col-lg-3">
-              <div class="card">
-                <div class="card-body">
-                  <div class="d-flex align-items-center">
-                    <div class="subheader">Sales</div>
-                    <div class="ms-auto lh-1">
-                      <div class="dropdown">
-                        <a class="dropdown-toggle text-muted" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Last 7 days</a>
-                        <div class="dropdown-menu dropdown-menu-end">
-                          <a class="dropdown-item active" href="#">Last 7 days</a>
-                          <a class="dropdown-item" href="#">Last 30 days</a>
-                          <a class="dropdown-item" href="#">Last 3 months</a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="h1 mb-3">75%</div>
-                  <div class="d-flex mb-2">
-                    <div>Conversion rate</div>
-                    <div class="ms-auto">
-                      <span class="text-green d-inline-flex align-items-center lh-1">
-                        7% 
-                        <img src="{% static 'icon/svg/trending-up.svg' %}" alt="#" class="icon ms-1" width="24" height="24"/>
-                      </span>
-                    </div>
-                  </div>
-                  <div class="progress progress-sm">
-                    <div class="progress-bar bg-primary" style="width: 75%" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="75% Complete">
-                      <span class="visually-hidden">75% Complete</span>
-                    </div>
+    </div>
+
+    <div class="page-body">
+      {% include 'include/flash_message.html' %}
+      <div class="container-xl">
+
+        <div class="row row-deck row-cards mb-3">
+          <div class="col-sm-6 col-lg-3">
+            <div class="card card-sm">
+              <div class="card-body">
+                <div class="row align-items-center">
+                  <div class="col-auto"><span class="bg-primary text-white avatar"><i class="bi bi-telephone-inbound"></i></span></div>
+                  <div class="col">
+                    <div class="font-weight-medium">{{ enquiries_total }} Total Enquiries</div>
+                    <div class="text-secondary">{{ enquiries_new }} new</div>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="col-sm-6 col-lg-3">
-              <div class="card">
-                <div class="card-body">
-                  <div class="d-flex align-items-center">
-                    <div class="subheader">Revenue</div>
-                    <div class="ms-auto lh-1">
-                      <div class="dropdown">
-                        <a class="dropdown-toggle text-muted" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Last 7 days</a>
-                        <div class="dropdown-menu dropdown-menu-end">
-                          <a class="dropdown-item active" href="#">Last 7 days</a>
-                          <a class="dropdown-item" href="#">Last 30 days</a>
-                          <a class="dropdown-item" href="#">Last 3 months</a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="d-flex align-items-baseline">
-                    <div class="h1 mb-0 me-2">$4,300</div>
-                    <div class="me-auto">
-                      <span class="text-green d-inline-flex align-items-center lh-1">
-                        8%
-                        <img src="{% static 'icon/svg/trending-up.svg' %}" alt="#" class="icon ms-1" width="24" height="24"/>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div id="chart-revenue-bg" class="chart-sm"></div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-lg-3">
-              <div class="card">
-                <div class="card-body">
-                  <div class="d-flex align-items-center">
-                    <div class="subheader">New clients</div>
-                    <div class="ms-auto lh-1">
-                      <div class="dropdown">
-                        <a class="dropdown-toggle text-muted" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Last 7 days</a>
-                        <div class="dropdown-menu dropdown-menu-end">
-                          <a class="dropdown-item active" href="#">Last 7 days</a>
-                          <a class="dropdown-item" href="#">Last 30 days</a>
-                          <a class="dropdown-item" href="#">Last 3 months</a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="d-flex align-items-baseline">
-                    <div class="h1 mb-3 me-2">6,782</div>
-                    <div class="me-auto">
-                      <span class="text-yellow d-inline-flex align-items-center lh-1">
-                        0% 
-                        <img src="{% static 'icon/svg/minus.svg' %}" alt="#" class="icon ms-1" width="24" height="24"/>
-                      </span>
-                    </div>
-                  </div>
-                  <div id="chart-new-clients" class="chart-sm"></div>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 col-lg-3">
-              <div class="card">
-                <div class="card-body">
-                  <div class="d-flex align-items-center">
-                    <div class="subheader">Active users</div>
-                    <div class="ms-auto lh-1">
-                      <div class="dropdown">
-                        <a class="dropdown-toggle text-muted" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Last 7 days</a>
-                        <div class="dropdown-menu dropdown-menu-end">
-                          <a class="dropdown-item active" href="#">Last 7 days</a>
-                          <a class="dropdown-item" href="#">Last 30 days</a>
-                          <a class="dropdown-item" href="#">Last 3 months</a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="d-flex align-items-baseline">
-                    <div class="h1 mb-3 me-2">2,986</div>
-                    <div class="me-auto">
-                      <span class="text-green d-inline-flex align-items-center lh-1">
-                        4%
-                        <img src="{% static 'icon/svg/trending-up.svg' %}" alt="#" class="icon ms-1" width="24" height="24"/>
-                      </span>
-                    </div>
-                  </div>
-                  <div id="chart-active-users" class="chart-sm"></div>
-                </div>
-              </div>
-            </div>
-            <div class="col-12">
-              <div class="row row-cards">
-                <div class="col-sm-6 col-lg-3">
-                  <div class="card card-sm">
-                    <div class="card-body">
-                      <div class="row align-items-center">
-                        <div class="col-auto">
-                          <span class="bg-primary text-white avatar">
-                            <img src="{% static 'icon/svg/currency-dollar.svg' %}" alt="#" class="icon" width="24" height="24"/>
-                          </span>
-                        </div>
-                        <div class="col">
-                          <div class="font-weight-medium">
-                            132 Sales
-                          </div>
-                          <div class="text-muted">
-                            12 waiting payments
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-sm-6 col-lg-3">
-                  <div class="card card-sm">
-                    <div class="card-body">
-                      <div class="row align-items-center">
-                        <div class="col-auto">
-                          <span class="bg-green text-white avatar">
-                            <img src="{% static 'icon/svg/shopping-cart.svg' %}" alt="#" class="icon" width="24" height="24"/>
-                          </span>
-                        </div>
-                        <div class="col">
-                          <div class="font-weight-medium">
-                            78 Orders
-                          </div>
-                          <div class="text-muted">
-                            32 shipped
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-sm-6 col-lg-3">
-                  <div class="card card-sm">
-                    <div class="card-body">
-                      <div class="row align-items-center">
-                        <div class="col-auto">
-                          <span class="bg-twitter text-white avatar">
-                            <img src="{% static 'icon/svg/brand-twitter.svg' %}" alt="#" class="icon" width="24" height="24"/>
-                          </span>
-                        </div>
-                        <div class="col">
-                          <div class="font-weight-medium">
-                            623 Shares
-                          </div>
-                          <div class="text-muted">
-                            16 today
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-sm-6 col-lg-3">
-                  <div class="card card-sm">
-                    <div class="card-body">
-                      <div class="row align-items-center">
-                        <div class="col-auto">
-                          <span class="bg-facebook text-white avatar">
-                            <img src="{% static 'icon/svg/brand-facebook.svg' %}" alt="#" class="icon" width="24" height="24"/>
-                          </span>
-                        </div>
-                        <div class="col">
-                          <div class="font-weight-medium">
-                            132 Likes
-                          </div>
-                          <div class="text-muted">
-                            21 today
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="card card-sm">
+              <div class="card-body">
+                <div class="row align-items-center">
+                  <div class="col-auto"><span class="bg-warning text-white avatar"><i class="bi bi-clock-history"></i></span></div>
+                  <div class="col">
+                    <div class="font-weight-medium">{{ enquiries_follow_up }} Follow-ups</div>
+                    <div class="text-secondary">{{ enquiries_due }} due today/overdue</div>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="col-md-6 col-lg-4">
-              <div class="card">
-                <div class="card-header">
-                  <h3 class="card-title">Social Media Traffic</h3>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="card card-sm">
+              <div class="card-body">
+                <div class="row align-items-center">
+                  <div class="col-auto"><span class="bg-success text-white avatar"><i class="bi bi-check2-circle"></i></span></div>
+                  <div class="col">
+                    <div class="font-weight-medium">{{ enquiries_converted }} Converted</div>
+                    <div class="text-secondary">Client enquiries</div>
+                  </div>
                 </div>
-                <table class="table card-table table-vcenter">
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="card card-sm">
+              <div class="card-body">
+                <div class="row align-items-center">
+                  <div class="col-auto"><span class="bg-azure text-white avatar"><i class="bi bi-envelope"></i></span></div>
+                  <div class="col">
+                    <div class="font-weight-medium">{{ messages_total }} Contact Messages</div>
+                    <div class="text-secondary">{{ messages_unread }} unread</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row row-deck row-cards mb-3">
+          <div class="col-md-6 col-lg-4">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Enquiry Status</h3></div>
+              <div class="card-body">
+                <div class="d-flex justify-content-between mb-2"><span>New</span><span class="fw-semibold">{{ enquiries_new }}</span></div>
+                <div class="progress mb-3"><div class="progress-bar bg-primary" style="width: {% if enquiries_total %}{% widthratio enquiries_new enquiries_total 100 %}{% else %}0{% endif %}%"></div></div>
+                <div class="d-flex justify-content-between mb-2"><span>Follow Up</span><span class="fw-semibold">{{ enquiries_follow_up }}</span></div>
+                <div class="progress mb-3"><div class="progress-bar bg-warning" style="width: {% if enquiries_total %}{% widthratio enquiries_follow_up enquiries_total 100 %}{% else %}0{% endif %}%"></div></div>
+                <div class="d-flex justify-content-between mb-2"><span>Converted</span><span class="fw-semibold">{{ enquiries_converted }}</span></div>
+                <div class="progress"><div class="progress-bar bg-success" style="width: {% if enquiries_total %}{% widthratio enquiries_converted enquiries_total 100 %}{% else %}0{% endif %}%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Website Content</h3></div>
+              <div class="list-group list-group-flush">
+                <div class="list-group-item d-flex justify-content-between align-items-center"><span><i class="bi bi-geo-alt me-2 text-secondary"></i>Branches</span><span class="badge bg-blue-lt">{{ branches_count }}</span></div>
+                <div class="list-group-item d-flex justify-content-between align-items-center"><span><i class="bi bi-person-badge me-2 text-secondary"></i>Specialists</span><span class="badge bg-blue-lt">{{ specialists_count }}</span></div>
+                <div class="list-group-item d-flex justify-content-between align-items-center"><span><i class="bi bi-calendar-check me-2 text-secondary"></i>Sessions</span><span class="badge bg-blue-lt">{{ sessions_count }}</span></div>
+                <div class="list-group-item d-flex justify-content-between align-items-center"><span><i class="bi bi-heart-pulse me-2 text-secondary"></i>Therapy Services</span><span class="badge bg-blue-lt">{{ services_count }}</span></div>
+                <div class="list-group-item d-flex justify-content-between align-items-center"><span><i class="bi bi-diagram-3 me-2 text-secondary"></i>Program Stages</span><span class="badge bg-blue-lt">{{ programs_count }}</span></div>
+                <div class="list-group-item d-flex justify-content-between align-items-center"><span><i class="bi bi-images me-2 text-secondary"></i>Gallery Images</span><span class="badge bg-blue-lt">{{ gallery_count }}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-lg-4">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Quick Actions</h3></div>
+              <div class="card-body">
+                <div class="d-grid gap-2">
+                  <a class="btn btn-outline-primary text-start" href="{% url 'newleaf_admin:list_clientenquiry' %}"><i class="bi bi-headset me-2"></i>Manage Client Enquiries</a>
+                  <a class="btn btn-outline-primary text-start" href="{% url 'newleaf_admin:list_contactmessage' %}"><i class="bi bi-envelope me-2"></i>View Contact Messages</a>
+                  <a class="btn btn-outline-primary text-start" href="{% url 'newleaf_admin:list_session' %}"><i class="bi bi-calendar-check me-2"></i>Manage Sessions</a>
+                  <a class="btn btn-outline-primary text-start" href="{% url 'newleaf_admin:list_event' %}"><i class="bi bi-calendar-event me-2"></i>Manage Events</a>
+                  <a class="btn btn-outline-primary text-start" href="{% url 'newleaf_admin:list_galleryimage' %}"><i class="bi bi-images me-2"></i>Manage Gallery</a>
+                  <a class="btn btn-outline-primary text-start" href="{% url 'newleaf_admin:generic_settings' %}"><i class="bi bi-sliders me-2"></i>Generic Settings</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row row-deck row-cards">
+          <div class="col-lg-7">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Recent Client Enquiries</h3>
+                <div class="card-actions"><a href="{% url 'newleaf_admin:list_clientenquiry' %}" class="btn btn-sm btn-outline-primary">View all</a></div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-vcenter card-table">
                   <thead>
                     <tr>
-                      <th>Network</th>
-                      <th colspan="2">Visitors</th>
+                      <th>Name</th>
+                      <th>Phone</th>
+                      <th>Status</th>
+                      <th>Follow Up</th>
+                      <th>Created</th>
                     </tr>
                   </thead>
                   <tbody>
+                    {% for e in recent_enquiries %}
                     <tr>
-                      <td>Instagram</td>
-                      <td>3,550</td>
-                      <td class="w-50">
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary" style="width: 71.0%"></div>
-                        </div>
+                      <td>
+                        <div class="fw-medium">{{ e.full_name }}</div>
+                        <div class="text-secondary small">{{ e.branch.name|default:"No branch" }}</div>
                       </td>
+                      <td>{{ e.phone }}</td>
+                      <td><span class="badge bg-azure-lt">{{ e.get_status_display }}</span></td>
+                      <td>{{ e.next_follow_up|default:"-" }}</td>
+                      <td class="text-secondary">{{ e.created_at|date:"d M Y" }}</td>
                     </tr>
-                    <tr>
-                      <td>Twitter</td>
-                      <td>1,798</td>
-                      <td class="w-50">
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary" style="width: 35.96%"></div>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Facebook</td>
-                      <td>1,245</td>
-                      <td class="w-50">
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary" style="width: 24.9%"></div>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>TikTok</td>
-                      <td>986</td>
-                      <td class="w-50">
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary" style="width: 19.72%"></div>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Pinterest</td>
-                      <td>854</td>
-                      <td class="w-50">
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary" style="width: 17.08%"></div>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>VK</td>
-                      <td>650</td>
-                      <td class="w-50">
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary" style="width: 13.0%"></div>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Pinterest</td>
-                      <td>420</td>
-                      <td class="w-50">
-                        <div class="progress progress-xs">
-                          <div class="progress-bar bg-primary" style="width: 8.4%"></div>
-                        </div>
-                      </td>
-                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-secondary">No enquiries yet.</td></tr>
+                    {% endfor %}
                   </tbody>
                 </table>
               </div>
             </div>
-            <div class="col-md-12 col-lg-8">
-              <div class="card">
-                <div class="card-header">
-                  <h3 class="card-title">Tasks</h3>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card mb-3">
+              <div class="card-header">
+                <h3 class="card-title">Recent Contact Messages</h3>
+                <div class="card-actions"><a href="{% url 'newleaf_admin:list_contactmessage' %}" class="btn btn-sm btn-outline-primary">View all</a></div>
+              </div>
+              <div class="list-group list-group-flush">
+                {% for m in recent_messages %}
+                <div class="list-group-item">
+                  <div class="d-flex justify-content-between gap-2">
+                    <div>
+                      <div class="fw-medium">{{ m.full_name }}</div>
+                      <div class="text-secondary small">{{ m.phone }}{% if m.email %} · {{ m.email }}{% endif %}</div>
+                    </div>
+                    <div class="text-end">
+                      {% if not m.is_read %}<span class="badge bg-red-lt">Unread</span>{% else %}<span class="badge bg-green-lt">Read</span>{% endif %}
+                      <div class="text-secondary small mt-1">{{ m.created_at|date:"d M" }}</div>
+                    </div>
+                  </div>
                 </div>
-                <div class="table-responsive">
-                  <table class="table card-table table-vcenter">
-                    <tr>
-                      <td class="w-1 pe-0">
-                        <input type="checkbox" class="form-check-input m-0 align-middle" aria-label="Select task" checked >
-                      </td>
-                      <td class="w-100">
-                        <a href="#" class="text-reset">Extend the data model.</a>
-                      </td>
-                      <td class="text-nowrap text-muted">
-                        <img src="{% static 'icon/svg/calendar.svg' %}" alt="#" class="icon" width="24" height="24"/>
-                        August 04, 2021
-                      </td>
-                      <td class="text-nowrap">
-                        <a href="#" class="text-muted">
-                          <img src="{% static 'icon/svg/check.svg' %}" alt="#" class="icon" width="24" height="24"/>
-                          2/7
-                        </a>
-                      </td>
-                      <td class="text-nowrap">
-                        <a href="#" class="text-muted">
-                          <img src="{% static 'icon/svg/message.svg' %}" alt="#" class="icon" width="24" height="24"/>
-                          3</a>
-                      </td>
-                      <td>
-                        <span class="avatar avatar-sm" style="background-image: url(./static/avatars/000m.jpg)"></span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="w-1 pe-0">
-                        <input type="checkbox" class="form-check-input m-0 align-middle" aria-label="Select task" >
-                      </td>
-                      <td class="w-100">
-                        <a href="#" class="text-reset">Verify the event flow.</a>
-                      </td>
-                      <td class="text-nowrap text-muted">
-                        <img src="{% static 'icon/svg/calendar.svg' %}" alt="#" class="icon" width="24" height="24"/>
-                        January 03, 2019
-                      </td>
-                      <td class="text-nowrap">
-                        <a href="#" class="text-muted">
-                          <img src="{% static 'icon/svg/check.svg' %}" alt="#" class="icon" width="24" height="24"/>
-                          3/10
-                        </a>
-                      </td>
-                      <td class="text-nowrap">
-                        <a href="#" class="text-muted">
-                          <img src="{% static 'icon/svg/message.svg' %}" alt="#" class="icon" width="24" height="24"/>
-                          6</a>
-                      </td>
-                      <td>
-                        <span class="avatar avatar-sm">JL</span>
-                      </td>
-                    </tr>
-                  </table>
+                {% empty %}
+                <div class="list-group-item text-secondary">No contact messages yet.</div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Upcoming Events</h3>
+                <div class="card-actions"><a href="{% url 'newleaf_admin:list_event' %}" class="btn btn-sm btn-outline-primary">Manage</a></div>
+              </div>
+              <div class="list-group list-group-flush">
+                {% for ev in upcoming_events %}
+                <div class="list-group-item">
+                  <div class="fw-medium">{{ ev.title }}</div>
+                  <div class="text-secondary small">{{ ev.start_date|date:"d M Y" }}{% if ev.time_text %} · {{ ev.time_text }}{% endif %}</div>
                 </div>
+                {% empty %}
+                <div class="list-group-item text-secondary">No upcoming events.</div>
+                {% endfor %}
               </div>
             </div>
           </div>
         </div>
+
       </div>
-      <!--  footer start  -->
-      {% include 'include/footer.html' %}
-      <!--  footer end -->
     </div>
+
+    {% include 'include/footer.html' %}
   </div>
-
-  <script src="{% static 'dist/libs/apexcharts/dist/apexcharts.min.js' %}" defer></script>
-  <script src="{% static 'dist/js/custom_chart.js' %}" defer></script>
-
+</div>
 {% endblock %}

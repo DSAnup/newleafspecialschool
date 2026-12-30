@@ -1262,4 +1262,39 @@ def dashboard(request):
             'total_users'         : total_users,
         })
     else:
-        return render(request, 'administrator/dashboard.html')
+        from newleaf.models import (
+            ClientEnquiry, ContactMessage, Branch, Specialist, Session, Event,
+            Testimonial, GalleryImage, FAQ, TherapyService, ProgramStage, OpeningHour
+        )
+
+        today = now().date()
+        enquiries = ClientEnquiry.objects.all()
+        messages_qs = ContactMessage.objects.all()
+
+        context = {
+            'enquiries_total': enquiries.count(),
+            'enquiries_new': enquiries.filter(status=ClientEnquiry.Status.NEW).count(),
+            'enquiries_follow_up': enquiries.filter(status=ClientEnquiry.Status.FOLLOW_UP).count(),
+            'enquiries_converted': enquiries.filter(status=ClientEnquiry.Status.CONVERTED).count(),
+            'enquiries_due': enquiries.filter(
+                next_follow_up__isnull=False,
+                next_follow_up__lte=today,
+            ).exclude(status__in=[ClientEnquiry.Status.CLOSED, ClientEnquiry.Status.CONVERTED]).count(),
+            'messages_total': messages_qs.count(),
+            'messages_unread': messages_qs.filter(is_read=False).count(),
+            'branches_count': Branch.objects.filter(is_active=True).count(),
+            'specialists_count': Specialist.objects.filter(is_active=True).count(),
+            'sessions_count': Session.objects.filter(is_active=True).count(),
+            'events_count': Event.objects.filter(is_active=True).count(),
+            'gallery_count': GalleryImage.objects.filter(is_active=True).count(),
+            'testimonials_count': Testimonial.objects.filter(is_active=True).count(),
+            'faqs_count': FAQ.objects.filter(is_active=True).count(),
+            'services_count': TherapyService.objects.filter(is_active=True).count(),
+            'programs_count': ProgramStage.objects.filter(is_active=True).count(),
+            'opening_hours_count': OpeningHour.objects.filter(is_active=True).count(),
+            'recent_enquiries': ClientEnquiry.objects.select_related('branch', 'assigned_to').order_by('-created_at')[:8],
+            'recent_messages': ContactMessage.objects.select_related('branch').order_by('-created_at')[:6],
+            'upcoming_events': Event.objects.filter(is_active=True, start_date__gte=today).order_by('start_date', 'order')[:5],
+            'today': today,
+        }
+        return render(request, 'administrator/dashboard.html', context)
