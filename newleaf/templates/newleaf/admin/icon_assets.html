@@ -62,7 +62,7 @@
                     <div class="mt-2">
                       <label class="form-label small text-secondary mb-1">Copy path</label>
                       <div class="input-group input-group-sm">
-                        <input type="text" class="form-control" value="{{ icon.copy_path }}" readonly onclick="this.select();" title="Path (click to select)">
+                        <input type="text" class="form-control js-icon-path-input" value="{{ icon.copy_path }}" readonly onclick="this.select();" title="Path (click to select)">
                         <button type="button" class="btn btn-outline-secondary js-copy-icon-path" data-copy-path="{{ icon.copy_path }}" title="Copy path">Copy</button>
                       </div>
                     </div>
@@ -82,29 +82,48 @@
     {% include 'include/footer.html' %}
   </div>
 </div>
-{% endblock %}
 
-{% block extra_js %}
 <script>
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('.js-copy-icon-path');
-    if (!btn) return;
-    var text = btn.getAttribute('data-copy-path') || '';
-    if (!text) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
+  (function () {
+    function fallbackCopy(text) {
+      var tmp = document.createElement('textarea');
+      tmp.value = text;
+      tmp.setAttribute('readonly', '');
+      tmp.style.position = 'absolute';
+      tmp.style.left = '-9999px';
+      document.body.appendChild(tmp);
+      tmp.select();
+      tmp.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(tmp);
+      return ok;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () {
+          return fallbackCopy(text);
+        });
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.js-copy-icon-path');
+      if (!btn) return;
+      var text = btn.getAttribute('data-copy-path') || '';
+      var input = btn.parentElement ? btn.parentElement.querySelector('.js-icon-path-input') : null;
+      if (!text && input) text = input.value || '';
+      if (!text) return;
+
+      copyText(text).then(function (ok) {
+        if (input) { input.focus(); input.select(); try { input.setSelectionRange(0, text.length); } catch (err) {} }
         var old = btn.textContent;
-        btn.textContent = 'Copied';
+        btn.textContent = ok ? 'Copied' : 'Copy failed';
         setTimeout(function () { btn.textContent = old; }, 1200);
       });
-      return;
-    }
-    var tmp = document.createElement('textarea');
-    tmp.value = text;
-    document.body.appendChild(tmp);
-    tmp.select();
-    try { document.execCommand('copy'); btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1200); } catch (err) {}
-    document.body.removeChild(tmp);
-  });
+    });
+  })();
 </script>
 {% endblock %}
