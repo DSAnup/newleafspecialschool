@@ -533,6 +533,62 @@
                             }
                         }' aria-label="Popular therapy sessions" role="group" aria-roledescription="carousel">
                     <div class="swiper-wrapper">
+                        {% if featured_sessions %}
+                            {% for session in featured_sessions %}
+                            <div class="swiper-slide">
+                                <div class="course-wrapper-style-2">
+                                    <div class="wrapper-inner {{ session.variant|default:'bg-one' }}">
+                                        <div class="image">
+                                            {% if session.image %}
+                                                <img src="{{ session.image.url }}" width="1600" height="900" loading="lazy" decoding="async" alt="{{ session.title }}">
+                                            {% else %}
+                                                <img src="{% static 'newleaf/assets/images/session/3.jpeg' %}" width="1600" height="900" loading="lazy" decoding="async" alt="{{ session.title }}">
+                                            {% endif %}
+                                            <button type="button" class="wishlist save-icon" data-bs-toggle="modal" data-bs-target="#exampleModal-login" aria-label="Save this session"><i class="fa-regular fa-heart {{ session.variant|default:'bg-one' }}" aria-hidden="true"></i></button>
+                                        </div>
+                                        <div class="content">
+                                            <ul class="meta-wrapper">
+                                                <li class="wrapper-list">
+                                                    <div class="icon"><img src="{% static 'newleaf/assets/images/icon/12.svg' %}" alt=""></div>
+                                                    <p class="desc">{{ session.age_range }}</p>
+                                                </li>
+                                                <li class="wrapper-list">
+                                                    <div class="icon"><img src="{% static 'newleaf/assets/images/icon/13.svg' %}" alt=""></div>
+                                                    <p class="desc">{{ session.duration }}</p>
+                                                </li>
+                                            </ul>
+                                            <a href="#">
+                                                <h5 class="title">{{ session.title }}</h5>
+                                            </a>
+                                            <div class="review-area">
+                                                <ul class="star-rating-area">
+                                                    <li><i class="fa-sharp {% if session.rating >= 1 %}fa-solid{% else %}fa-regular{% endif %} fa-star"></i></li>
+                                                    <li><i class="fa-sharp {% if session.rating >= 2 %}fa-solid{% else %}fa-regular{% endif %} fa-star"></i></li>
+                                                    <li><i class="fa-sharp {% if session.rating >= 3 %}fa-solid{% else %}fa-regular{% endif %} fa-star"></i></li>
+                                                    <li><i class="fa-sharp {% if session.rating >= 4 %}fa-solid{% else %}fa-regular{% endif %} fa-star"></i></li>
+                                                    <li><i class="fa-sharp {% if session.rating >= 5 %}fa-solid{% else %}fa-regular{% endif %} fa-star"></i></li>
+                                                </ul>
+                                                <p class="desc">{{ session.rating }} ({{ session.review_count }} reviews)</p>
+                                            </div>
+                                            <div class="bottom-wrapper">
+                                                <div class="author-area">
+                                                    <div class="autor-image">
+                                                        {% if session.specialist and session.specialist.photo %}
+                                                            <img src="{{ session.specialist.photo.url }}" width="40" alt="{{ session.specialist.name }}">
+                                                        {% else %}
+                                                            <img src="{% static 'newleaf/assets/images/course/author-01.png' %}" width="40" alt="">
+                                                        {% endif %}
+                                                    </div>
+                                                    <p class="author-name">{% if session.specialist %}{{ session.specialist.name }}{% else %}New Leaf Specialist{% endif %}</p>
+                                                </div>
+                                                <h5 class="price">${{ session.price|floatformat:2 }}</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
                         <!-- Session 1 -->
                         <div class="swiper-slide">
                             <div class="course-wrapper-style-2">
@@ -713,6 +769,7 @@
                                 </div>
                             </div>
                         </div>
+                        {% endif %}
                     </div>
                 </div>
                 <div class="swiper-btn swiper-button-next2">
@@ -1039,7 +1096,7 @@
                                         <div class="content">
                                             <h4 class="author">{{ t.author }}</h4>
                                             {% if t.designation %}<p class="desig">{{ t.designation }}</p>{% endif %}
-                                            {% if t.message %}<p class="desc">{{ t.message }}</p>{% endif %}
+                                            {% if t.message %}<div class="desc">{{ t.message|safe }}</div>{% endif %}
                                             <ul class="star-rating-area">
                                                 {% for i in "12345" %}
                                                     {% if forloop.counter <= t.rating %}

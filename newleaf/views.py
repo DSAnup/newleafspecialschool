@@ -3,7 +3,7 @@ from django.db.models import Count, Q
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from newleaf.forms import ContactMessageForm
-from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramStage, TherapyService, FocusArea, Testimonial, HomeOneAboutSection, Event, AboutCounter, AboutStory, AboutValues, AboutOffer, Branch, TeamMilestone, TeamQualified, GalleryCategory, GalleryImage, FAQ, ContactMessage, OpeningHour
+from newleaf.models import Specialist, GenericSettings, HomeOneBanner, ProgramStage, TherapyService, FocusArea, Testimonial, HomeOneAboutSection, Event, AboutCounter, AboutStory, AboutValues, AboutOffer, Branch, TeamMilestone, TeamQualified, GalleryCategory, GalleryImage, FAQ, ContactMessage, OpeningHour, Session
 
 # Create your views here.
 
@@ -59,6 +59,7 @@ def home(request):
     therapy_services = TherapyService.objects.filter(is_active=True).order_by("order")
     focus_areas = FocusArea.objects.filter(is_active=True).order_by("order")
     specialists = Specialist.objects.filter(is_active=True).order_by("order", "name")[:6]
+    featured_sessions = Session.objects.filter(is_active=True, is_featured=True).select_related("specialist", "branch").order_by("order", "id")[:8]
     events = Event.objects.filter(is_active=True).order_by("order", "start_date")[:4]
     testimonials = Testimonial.objects.filter(is_active=True).order_by("order", "id")[:4]
 
@@ -75,6 +76,7 @@ def home(request):
         "therapy_services": therapy_services,
         "focus_areas": focus_areas,
         "specialists": specialists,
+        "featured_sessions": featured_sessions,
         "events": events,
         "testimonials": testimonials,
         "branches": branches,
