@@ -213,7 +213,7 @@
                             <div class="nl-story-card__body">
                                 <p class="nl-story-card__eyebrow">Our Journey</p>
                                 <h3 class="nl-story-card__title">{{ story.title }}</h3>
-                                {% if story.description %}<p class="nl-story-card__text">{{ story.description }}</p>{% endif %}
+                                {% if story.description %}<p class="nl-story-card__text">{{ story.description|safe }}</p>{% endif %}
                             </div>
                         </article>
                     </div>
@@ -302,7 +302,7 @@
                                         {% endif %}
                                     </div>
                                     <h4 class="title">{{ item.title }}</h4>
-                                    {% if item.description %}<p class="desc">{{ item.description }}</p>{% endif %}
+                                    {% if item.description %}<p class="desc">{{ item.description|safe }}</p>{% endif %}
                                     <div class="shape-icon">
                                         <img src="{% static 'newleaf/assets/images/banner/blink.svg' %}" alt="">
                                     </div>
@@ -388,7 +388,7 @@
                                     {% endif %}
                                 </div>
                                 <h4 class="title">{{ item.title }}</h4>
-                                {% if item.description %}<p class="desc">{{ item.description }}</p>{% endif %}
+                                {% if item.description %}<p class="desc">{{ item.description|safe }}</p>{% endif %}
                             </div>
                         </div>
                     </div>
